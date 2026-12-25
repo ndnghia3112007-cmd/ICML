@@ -1,0 +1,5 @@
+os: Ubuntu 26.04.1 LTS
+kernel: 6.18.58.1-microsoft-standard-WSL2
+machine: x86_64
+python: 3.14.4
+numpy: 2.4.6

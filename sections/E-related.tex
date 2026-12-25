@@ -1,0 +1,169 @@
+\section{Extended Related Work}
+\label{app:related}
+\Cref{tab:related-models} separates the observation rules and guarantees behind
+most methods discussed in \cref{sec:related}.
+
+\begin{table}[!t]
+\centering\footnotesize
+\caption{Observation models and established results. Shared betting machinery is
+not claimed as new. Source theorem assumptions remain necessary for each entry.}
+\label{tab:related-models}
+\begin{tabular}{p{.16\textwidth}p{.30\textwidth}p{.43\textwidth}}
+\toprule Method & Observation rule & Guarantee and objective \\
+\midrule
+Active RCPS & Covariate-dependent queries under an expected budget and propensity floor, with predictor-based variance reduction.
+& Anytime control of monotone bounded population risk. Wealth-surrogate regret is betting regret plus cumulative policy and predictor errors. \\
+B-PAC & Loss of the cheap model, measured against the expensive one, seen only when the expensive one runs:
+always above the threshold, with a set probability below it.
+& \citet{yu2026bpac}: average loss at most a budget at every time with probability at least $1-\alpha$ on i.i.d.\ data,
+and a weighted cumulative version on any stream. Logarithmic regret of the bets against the best fixed bet.
+No price per call, no regret bound for the threshold. \\
+Human-checked detection & Label always seen on the human side of the threshold, with a constant probability on the other side.
+& \citet{vishwakarma2024taming}: false positive rate at most a target at every time after a start-up period, with probability
+at least $1-\delta$. Bounds on the time to a feasible and to a near-optimal threshold. No price per label, no lower bound. \\
+Selective auditing & Errors seen only on audited items, which leave automation, at one audit price.
+& \citet{gibbs2026selective}: expected missed errors over expected errors at most $\alpha$ up to a vanishing term.
+In the worst case over i.i.d.\ data, the larger of excess error share and efficiency loss is $\tilde\Theta(T^{-1/3})$. No every-round guarantee. \\
+Safe testing & Labels only for tested items, under a logistic model with one unknown vector.
+& \citet{baharav2026good}: realized error share over all items at most $\alpha$ at every time with probability at least $1-\delta$,
+and $\tilde O(\sqrt T)$ excess tests over the best threshold rule. No lower bound is stated. \\
+Abstention feedback & Labels arrive when abstaining. Abstentions are charged against a comparator.
+& \citet{gangrade2021online}: $T^\mu$ mistakes and $\tilde O(T^{1-\mu})$ excess
+abstentions against the best error-free classifier, $\mu\in(0,1]$. No positive per-round selective-risk budget. \\
+Paid observations & Reward or loss of an arm seen only when paid for, at price $c$.
+& \citet{seldin2014prediction}: regret of order $(cN\log N)^{1/3}T^{2/3}+\sqrt{T\log N}$ for $N$ arms against an oblivious adversary,
+optimal up to logarithms. \citet{tucker2023bandits}: lower bound of order $c^{1/3}T^{2/3}$ for stochastic arms, matched by a batch. No safety constraint. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Selective prediction with guarantees.} The coverage-maximising rule at a
+fixed selective risk thresholds the conditional risk, with boundary randomization
+when needed~\citep{franc2023reject}. The reject option goes back to
+\citet{chow1970optimum}, and \citet{elyaniv2010foundations} study the noise-free case.
+Finite-sample guarantees calibrate a threshold on held-out labelled data:
+selective risk control for deep classifiers~\citep{geifman2017selective},
+risk-controlling prediction sets~\citep{bates2021rcps}, Learn-then-Test for
+non-monotone risks~\citep{angelopoulos2021ltt}, conformal risk
+control~\citep{angelopoulos2024crc}, conformal selection~\citep{jin2023selection},
+and selective LLM judging~\citep{jung2025trust}. LEC~\citep{wang2025lec} calibrates one threshold, or one per model in a routing system, so that the error rate of accepted answers is bounded on average over the calibration sample. \citet{cheng2026risk} calibrate such a threshold for intent routing on
+Banking77 and CLINC150, and contribute a better confidence score, which our setting takes as given.
+All of these assume a labelled calibration sample from the population being
+certified. \citet{candes2025pac} instead buy expert labels for part of a fixed dataset and
+let a model label the rest, so that the overall labelling error is small with high
+probability. In threshold-based auto-labeling, \citet{vishwakarma2023promises} bound the number
+of human-labelled validation points that guarantee the quality of the machine-labelled part,
+and show that this number is optimal up to logarithms. \citet{yu2026joint} certify the
+selective risk, the acceptance rate and the utility of thresholds chosen on one calibration sample, with
+an empirical-Bernstein risk bound that adapts to the variance of the loss, and put no price on the
+labels. \citet{zhou2026falsesense} compare
+bounds for a threshold calibrated once. Such a method run with paid
+labels is rate-optimal when the horizon is known
+(\cref{prop:offline}). Its guarantee does not cover an unmodelled change. \citet{mondal2026old} show that labels
+from past audits can replace fresh ones after a change only if a bound on that change is assumed, and
+that no test without fresh labels can check this assumption.
+
+\paragraph{Online and anytime-valid risk control.} Adaptive conformal
+inference~\citep{gibbs2021aci} and online risk control~\citep{feldman2023risk} give
+long-run guarantees but observe the loss every round. Confidence sequences and betting
+e-processes~\citep{howard2021timeuniform,waudbysmith2024betting} also underlie monitoring of deployed models~\citep{podkopaev2022tracking}.
+\citet{waudbysmith2024offpolicy} give such inference for the value of one policy from importance-weighted data
+logged by another, which may change with the past. Up to the weight $w_s$, our increments \eqref{eq:zeta} are
+the case in which the first policy observes every label and the second is our observation rule, so the
+supermartingale behind \cref{thm:safety} is known machinery.
+The closest anytime-valid work is \citet{xu2024active}, with risk-controlling prediction
+sets, an \emph{active} labelling policy and predictor-based variance reduction.
+There the decision to request a label
+is separate from the prediction, while here deferral reveals the label and automation hides it. We also control a selective
+(ratio) risk and prove lower bounds on the cost.
+\citet{ao2026designing} use selective human audits and anytime-valid confidence sequences to
+find the best of several services when a biased proxy scores every case. CELEUS~\citep{zhou2026celeus} estimates one model's risk on a fixed pool. \citet{gao2026anytime} choose which LLM judgments a person audits and give a confidence sequence for the mean human label. None of the three chooses a threshold. \citet{kiyani2026cheap} let a cheap check accept, reject or pass on an answer, and give no rate for the cost.
+
+\paragraph{Certificates under our observation rule.} \citet{yu2026bpac} and
+\citet{vishwakarma2024taming} observe labels as we do: always on one side of a threshold, and
+with a set probability on the other. B-PAC tests each threshold of a grid with a betting process
+on inverse-propensity increments and selects by fixed-sequence testing. Our IPW certificate uses the
+same two tools. Their
+risk is the loss averaged over all queries, relative to the expensive model, while $\Phi$ sets a
+budget on the average loss inside the automated region, relative to the true label. They recommend a warm-up
+and then a constant exploration rate. \citet{vishwakarma2024taming}
+control the false positive rate of an out-of-distribution detector with an inverse-propensity
+estimate and a confidence sequence that is uniform over a grid of thresholds. Their
+probability of a label on the automated side is a constant. That is enough for safety, but with a price per label it costs at least
+order $T$ (\cref{cor:fixed}), which neither work studies.
+
+\paragraph{Selective auditing.} \citet{gibbs2026selective} study an AI system whose
+decisions are either released or audited by a person, who corrects them. An error is seen
+only in the second case, so their audit plays the role of our deferral. Two things differ.
+
+\emph{Safety.} They bound the expected number of missed errors divided by the expected
+number of errors, over the whole horizon and up to a vanishing term. We bound the risk
+inside the automated region, for every threshold in use, at every round and with
+probability at least $1-\delta$. \emph{Cost and rates.} Their efficiency is the expected share of items that are not audited. We also
+price audits that leave an item automated and labels bought before deployment. Their Proposition~2 shows that, for i.i.d.\ data and a fixed target, every
+algorithm has an excess error share or an efficiency loss of order at least $T^{-1/3}$ on
+some distribution, and their Theorem~5 attains this rate up to logarithms. The proof uses
+three score groups and two distributions that differ only in the error rate of the most
+confident group, which decides whether the next group can be automated. Our pair in
+\cref{fig:hard-pair} has the same structure. \Cref{thm:lower} adds the exponents of $\eps$ and
+$\kappa$ and the factor $\log^{1/3}(1/(4\delta))$, and \cref{thm:full} the benchmark without hidden labels.
+In other respects their results are stronger. Their error control makes no
+distributional assumption, they characterize the best attainable benchmark for arbitrary
+sequences, and they need no margin condition. Their lower bound covers every algorithm. \Cref{thm:lower} allows any rule that automates by
+score, with audits and exploratory deferrals.
+
+Neither lower bound follows directly from the other. A $\delta$-safe learner may use an unsafe threshold
+with probability $\delta$, so its expected share of missed errors can exceed the target by
+an amount that does not shrink with $T$. Their bound then holds through its error term and
+says nothing about our regret. For $\delta$ of order $T^{-1/3}$ or smaller this gap closes,
+but the constraints still differ. Theirs limits missed errors as a share of all errors, ours
+as a share of automated items, and a threshold that meets one need not meet the other. Conversely, a learner that meets theirs in
+expectation need not be $\delta$-safe, as \cref{thm:lower} requires. \Cref{thm:average,cor:realized} also constrain the whole run, but they limit errors relative to accepted items (in the first, population excess loss up to a tolerance), with high probability and not in expectation.
+
+\paragraph{Known steps.} The dependence on $\delta$ in \cref{thm:lower} comes from data
+processing on an event of probability at most $\delta$, the standard tool for lower bounds in
+fixed-confidence best-arm identification~\citep{kaufmann2016complexity}.
+
+\paragraph{Moduli of continuity.} \citet{donoho1991geometrizing} show that the minimax rate of estimating or testing a linear functional over a convex set from $n$ samples is, up to constants, its modulus of
+continuity in Hellinger distance at $n^{-1/2}$, and \citet{donoho1994statistical} shows, for Gaussian noise, that affine estimators are near-optimal. The slack is such a functional, and the test in \cref{app:modulus} follows this route. We add two things. The learner chooses
+where to buy labels, which adds the maximum over $N$ in \eqref{eq:J} and the balance in \eqref{eq:price}. And a certificate for one threshold changes which labels are free for the next, while every
+threshold used on the way has to be safe. The decision-estimation coefficient~\citep{foster2021statistical} plays a similar role for the regret of general interactive problems, without a safety constraint.
+
+\paragraph{Constrained partial monitoring.} The balance of fees and coverage resembles the
+$\Theta(T^{2/3})$ rate of hard partial-monitoring
+games~\citep{bartok2014partial,lattimore2020bandit}. Label-efficient prediction gives the
+same exponent once the number of queries, a fixed budget in \citet{cesabianchi2005label},
+is balanced against regret, and bandits with paid observations give it with a price per
+label~\citep{seldin2014prediction,tucker2023bandits}.
+This is an analogy, not a reduction: without a safety constraint, $\tau=1$ has zero regret.
+
+\paragraph{Limited and one-sided feedback.} Which action reveals the label differs across
+problems. In apple tasting it arrives on
+acceptance~\citep{helmbold2000apple,raman2024apple}, and in online learning with abstention
+it arrives when the learner predicts~\citep{cortes2018abstention}. Selective
+labels~\citep{lakkaraju2017selective} raise the same difficulty when decisions are
+evaluated on past data. \citet{gangrade2021online} study online
+selective classification where the label arrives only on abstention, against the best
+\emph{error-free} classifier, so that one revealed mistake excludes a classifier. \citet{lee2026abstention} study the reverse feedback, where
+correctness is seen only when the system answers, with regret and violation of a long-run
+selective-risk target of order $\sqrt T$ against an adversary.
+\citet{ge2025semibandit} study online conformal prediction
+where the label is seen only if it falls in the set, and target coverage.
+\citet{reveillard2026minimizing} minimise expert calls and \citet{montreuil2026online}
+study online learning-to-defer with bandit feedback, without a risk budget on automated
+decisions. \citet{deng2026fraud} authorise automation in fraud
+operations by randomised audits, with no minimax analysis.
+Conformal Selective Acting~\citep{khosravi2026csa} also handles sparse verification, in its
+Appendix E, with inverse-propensity increments and a propensity bounded away from zero. Other
+2026 certificates cover adaptive audits~\citep{zhou2026adaptive}, private
+score histograms~\citep{akter2026private}, 
+covariate shift~\citep{liu2026certify} and label audits~\citep{lin2026mislabels}, and none of these four charges for the labels that automation hides. Conservative bandits keep reward above a share of a baseline~\citep{wu2016conservative}.
+
+\paragraph{Safe testing under a parametric model.} \citet{baharav2026good} decide online which
+items to test and predict the rest. With i.i.d.\
+contexts and a logistic model they need $\tilde O(\sqrt T)$ more tests than the best
+threshold rule. This does not contradict \cref{thm:lower}. In their model one unknown vector fixes the label probability everywhere, so once the labels of tested items identify it, the risk of untested ones is known. This excludes the pair in \cref{fig:hard-pair}. \Cref{thm:body-link}(a) says how strong a link suffices to lower the price.
+\citet{jiang2020learning} show the same effect in a generalized linear model with labels only after a positive decision. A learner that stops
+updating has a one-sided loss of order at most $T^{2/3}$, and one that keeps updating $\sqrt T$, up to logs.
+\citet{mansouri2026hidden} assumes only a known bound on how the odds of an outcome differ between observed and hidden
+cases, so the tail risk is only partly identified.

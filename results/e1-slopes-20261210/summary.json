@@ -1,0 +1,172 @@
+{
+ "rule": "consistency check on slopes already seen; no pass criterion; etc is left out of the table and the macros",
+ "sources": {
+  "results/rates.json": {
+   "sha256": "ae272f5b5cc5d26e53d9ec6c100949d51099a1a75816ba3bb22d55faac86b872",
+   "matches_archived_sha256": true
+  },
+  "results/slopes.json": {
+   "sha256": "83999305d3ee3ad3f643ba5746907d5145f285f681b016f1fe6327cb93a42975",
+   "matches_archived_sha256": true
+  }
+ },
+ "fit": {
+  "procedure": "make_figures.fig_rates",
+  "n_largest_T": 3,
+  "bootstrap": 500,
+  "seed": 0,
+  "quantiles": [
+   0.025,
+   0.975
+  ]
+ },
+ "reproduction": {
+  "max_abs_diff": 1.2212453270876722e-15,
+  "tol": 1e-09,
+  "ok": true
+ },
+ "full": [
+  "full"
+ ],
+ "one_sided": [
+  "ac",
+  "ac_fs",
+  "xu"
+ ],
+ "excluded": {
+  "etc": "exploration length fixed across T, so the slope reflects that choice, not a rate"
+ },
+ "pools": {
+  "linear": {
+   "label": "LinearRisk",
+   "eps": 0.1,
+   "c": 0.3,
+   "protocol": "P1",
+   "streams": 200,
+   "T_fit": [
+    100000,
+    300000,
+    1000000
+   ],
+   "etc_n0": 22051,
+   "slopes": {
+    "full": {
+     "point": 0.5056966591990925,
+     "lo": 0.4931298286606457,
+     "hi": 0.5164861177129432
+    },
+    "ac": {
+     "point": 0.6830858878598238,
+     "lo": 0.6778951624101227,
+     "hi": 0.687984137081465
+    },
+    "ac_fs": {
+     "point": 0.6863344998034201,
+     "lo": 0.6793553785554193,
+     "hi": 0.6927404517697118
+    },
+    "xu": {
+     "point": 0.6839676661280268,
+     "lo": 0.678650659925418,
+     "hi": 0.6888955644035067
+    },
+    "etc": {
+     "point": 0.6943657176986048,
+     "lo": 0.681710249275192,
+     "hi": 0.7058881488745192
+    }
+   }
+  },
+  "router": {
+   "label": "TicketRouter",
+   "eps": 0.05,
+   "c": 0.3,
+   "protocol": "P1",
+   "streams": 200,
+   "T_fit": [
+    100000,
+    300000,
+    1000000
+   ],
+   "etc_n0": 17502,
+   "slopes": {
+    "full": {
+     "point": 0.47054504158564975,
+     "lo": 0.4591437664767612,
+     "hi": 0.4820447776257378
+    },
+    "ac": {
+     "point": 0.6731275810869847,
+     "lo": 0.6714231412611716,
+     "hi": 0.6747419837524173
+    },
+    "ac_fs": {
+     "point": 0.6628068613704925,
+     "lo": 0.660086483113101,
+     "hi": 0.6654601520864266
+    },
+    "xu": {
+     "point": 0.6731626654646116,
+     "lo": 0.6715035720131801,
+     "hi": 0.6747723747223447
+    },
+    "etc": {
+     "point": 0.36430104941220787,
+     "lo": 0.3565241682721909,
+     "hi": 0.3721735200343413
+    }
+   }
+  },
+  "banking77:bge": {
+   "label": "Banking77/BGE",
+   "eps": 0.03,
+   "c": 0.3,
+   "protocol": "P1",
+   "streams": 200,
+   "T_fit": [
+    100000,
+    300000,
+    1000000
+   ],
+   "etc_n0": 14762,
+   "slopes": {
+    "full": {
+     "point": 0.45408604964844007,
+     "lo": 0.44602516630383277,
+     "hi": 0.46346106928126873
+    },
+    "ac": {
+     "point": 0.6572489607564251,
+     "lo": 0.654980609834285,
+     "hi": 0.6592824159242906
+    },
+    "ac_fs": {
+     "point": 0.6587990010132687,
+     "lo": 0.6565592623165791,
+     "hi": 0.6608155474272697
+    },
+    "xu": {
+     "point": 0.6570096048007875,
+     "lo": 0.654731128282155,
+     "hi": 0.6590323912366793
+    },
+    "etc": {
+     "point": 0.4086666371161618,
+     "lo": 0.39949793312943077,
+     "hi": 0.4201279869946224
+    }
+   }
+  }
+ },
+ "macros": {
+  "SlOneLo": "0.66",
+  "SlOneHi": "0.69",
+  "SlFullLo": "0.45",
+  "SlFullHi": "0.51"
+ },
+ "created_utc": "2026-12-21T04:42:29Z",
+ "git": {
+  "head": "23d0a34e2e5135764957ade176c9eb52cddb604f",
+  "experiments_dirty": false
+ }
+}

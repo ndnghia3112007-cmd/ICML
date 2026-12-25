@@ -1,0 +1,1391 @@
+{
+ "comparisons": 138,
+ "earlier": 130,
+ "over3": 0,
+ "over4": 0,
+ "passed": true,
+ "zero_se": 1,
+ "max_abs_z": 2.902321829029086,
+ "rows": [
+  {
+   "source": "horizon.json",
+   "cell": 1,
+   "method": "ltt",
+   "T": 10000,
+   "e3": 119.02049999999996,
+   "reference": 118.96299999999995,
+   "z": 1.5276123015481111,
+   "zero_se": false
+  },
+  {
+   "source": "horizon.json",
+   "cell": 1,
+   "method": "ltt",
+   "T": 30000,
+   "e3": 40.9125,
+   "reference": 40.8575,
+   "z": 1.43265774154433,
+   "zero_se": false
+  },
+  {
+   "source": "horizon.json",
+   "cell": 1,
+   "method": "ltt",
+   "T": 100000,
+   "e3": 13.574700000000005,
+   "reference": 13.544699999999976,
+   "z": 0.832311739842172,
+   "zero_se": false
+  },
+  {
+   "source": "horizon.json",
+   "cell": 1,
+   "method": "ltt",
+   "T": 300000,
+   "e3": 5.763900000000006,
+   "reference": 5.721399999999934,
+   "z": 1.1705791954059366,
+   "zero_se": false
+  },
+  {
+   "source": "horizon.json",
+   "cell": 1,
+   "method": "ltt",
+   "T": 1000000,
+   "e3": 3.0301200000000055,
+   "reference": 2.987619999999919,
+   "z": 1.1488853611922465,
+   "zero_se": false
+  },
+  {
+   "source": "horizon.json",
+   "cell": 1,
+   "method": "ltt_fs",
+   "T": 10000,
+   "e3": 117.98568499999998,
+   "reference": 117.95139499999998,
+   "z": 0.9331258096165628,
+   "zero_se": false
+  },
+  {
+   "source": "horizon.json",
+   "cell": 1,
+   "method": "ltt_fs",
+   "T": 30000,
+   "e3": 39.877685,
+   "reference": 39.82858,
+   "z": 1.342026750176694,
+   "zero_se": false
+  },
+  {
+   "source": "horizon.json",
+   "cell": 1,
+   "method": "ltt_fs",
+   "T": 100000,
+   "e3": 12.539885000000004,
+   "reference": 12.51078000000001,
+   "z": 0.7969938426754707,
+   "zero_se": false
+  },
+  {
+   "source": "horizon.json",
+   "cell": 1,
+   "method": "ltt_fs",
+   "T": 300000,
+   "e3": 4.729085000000005,
+   "reference": 4.713189999999966,
+   "z": 0.440448649620324,
+   "zero_se": false
+  },
+  {
+   "source": "horizon.json",
+   "cell": 1,
+   "method": "ltt_fs",
+   "T": 1000000,
+   "e3": 1.9953050000000052,
+   "reference": 1.99601499999993,
+   "z": -0.019845411641907135,
+   "zero_se": false
+  },
+  {
+   "source": "horizon.json",
+   "cell": 2,
+   "method": "ltt",
+   "T": 10000,
+   "e3": 102.37349999999998,
+   "reference": 102.39599999999999,
+   "z": -0.23162020353253107,
+   "zero_se": false
+  },
+  {
+   "source": "horizon.json",
+   "cell": 2,
+   "method": "ltt",
+   "T": 30000,
+   "e3": 36.49350000000001,
+   "reference": 36.440999999999974,
+   "z": 0.5691071507908865,
+   "zero_se": false
+  },
+  {
+   "source": "horizon.json",
+   "cell": 2,
+   "method": "ltt",
+   "T": 100000,
+   "e3": 13.4355,
+   "reference": 13.458000000000066,
+   "z": -0.24485374910787158,
+   "zero_se": false
+  },
+  {
+   "source": "horizon.json",
+   "cell": 2,
+   "method": "ltt",
+   "T": 300000,
+   "e3": 6.847499999999999,
+   "reference": 6.905000000000159,
+   "z": -0.603933201733962,
+   "zero_se": false
+  },
+  {
+   "source": "horizon.json",
+   "cell": 2,
+   "method": "ltt",
+   "T": 1000000,
+   "e3": 4.541699999999998,
+   "reference": 4.634199999999753,
+   "z": -0.9801193818665717,
+   "zero_se": false
+  },
+  {
+   "source": "horizon.json",
+   "cell": 2,
+   "method": "ltt_fs",
+   "T": 10000,
+   "e3": 99.9785,
+   "reference": 99.990995,
+   "z": -0.194348057953282,
+   "zero_se": false
+  },
+  {
+   "source": "horizon.json",
+   "cell": 2,
+   "method": "ltt_fs",
+   "T": 30000,
+   "e3": 34.09849999999999,
+   "reference": 34.09848999999999,
+   "z": 0.00016620208695969856,
+   "zero_se": false
+  },
+  {
+   "source": "horizon.json",
+   "cell": 2,
+   "method": "ltt_fs",
+   "T": 100000,
+   "e3": 11.040499999999994,
+   "reference": 11.042999999999983,
+   "z": -0.041829191680407316,
+   "zero_se": false
+  },
+  {
+   "source": "horizon.json",
+   "cell": 2,
+   "method": "ltt_fs",
+   "T": 300000,
+   "e3": 4.452499999999996,
+   "reference": 4.489995000000062,
+   "z": -0.6073540650937832,
+   "zero_se": false
+  },
+  {
+   "source": "horizon.json",
+   "cell": 2,
+   "method": "ltt_fs",
+   "T": 1000000,
+   "e3": 2.146699999999997,
+   "reference": 2.2092000000001524,
+   "z": -1.0262791412837076,
+   "zero_se": false
+  },
+  {
+   "source": "horizon.json",
+   "cell": 3,
+   "method": "ltt",
+   "T": 10000,
+   "e3": 177.63100000000006,
+   "reference": 177.61600000000007,
+   "z": 0.30375528165738236,
+   "zero_se": false
+  },
+  {
+   "source": "horizon.json",
+   "cell": 3,
+   "method": "ltt",
+   "T": 30000,
+   "e3": 60.95100000000002,
+   "reference": 61.011000000000024,
+   "z": -1.2501308832002374,
+   "zero_se": false
+  },
+  {
+   "source": "horizon.json",
+   "cell": 3,
+   "method": "ltt",
+   "T": 100000,
+   "e3": 20.113000000000007,
+   "reference": 20.165499999999955,
+   "z": -1.0423350687476032,
+   "zero_se": false
+  },
+  {
+   "source": "horizon.json",
+   "cell": 3,
+   "method": "ltt",
+   "T": 300000,
+   "e3": 8.445000000000006,
+   "reference": 8.484999999999928,
+   "z": -0.8148773073698029,
+   "zero_se": false
+  },
+  {
+   "source": "horizon.json",
+   "cell": 3,
+   "method": "ltt",
+   "T": 1000000,
+   "e3": 4.3612000000000055,
+   "reference": 4.418699999999942,
+   "z": -1.1751988432653337,
+   "zero_se": false
+  },
+  {
+   "source": "horizon.json",
+   "cell": 3,
+   "method": "ltt_fs",
+   "T": 10000,
+   "e3": 176.06208000000007,
+   "reference": 176.02708000000007,
+   "z": 0.7119349695715651,
+   "zero_se": false
+  },
+  {
+   "source": "horizon.json",
+   "cell": 3,
+   "method": "ltt_fs",
+   "T": 30000,
+   "e3": 59.38208000000002,
+   "reference": 59.38547500000002,
+   "z": -0.07005849136204617,
+   "zero_se": false
+  },
+  {
+   "source": "horizon.json",
+   "cell": 3,
+   "method": "ltt_fs",
+   "T": 100000,
+   "e3": 18.544080000000008,
+   "reference": 18.588895,
+   "z": -0.9260737217607434,
+   "zero_se": false
+  },
+  {
+   "source": "horizon.json",
+   "cell": 3,
+   "method": "ltt_fs",
+   "T": 300000,
+   "e3": 6.876080000000004,
+   "reference": 6.911079999999957,
+   "z": -0.7319559065240836,
+   "zero_se": false
+  },
+  {
+   "source": "horizon.json",
+   "cell": 3,
+   "method": "ltt_fs",
+   "T": 1000000,
+   "e3": 2.7922800000000048,
+   "reference": 2.8654899999999257,
+   "z": -1.4988902287175145,
+   "zero_se": false
+  },
+  {
+   "source": "horizon.json",
+   "cell": 4,
+   "method": "ltt",
+   "T": 10000,
+   "e3": 120.29349999999995,
+   "reference": 120.28849999999994,
+   "z": 0.0720303532538746,
+   "zero_se": false
+  },
+  {
+   "source": "horizon.json",
+   "cell": 4,
+   "method": "ltt",
+   "T": 30000,
+   "e3": 42.18549999999999,
+   "reference": 42.22550000000001,
+   "z": -0.5504740240936258,
+   "zero_se": false
+  },
+  {
+   "source": "horizon.json",
+   "cell": 4,
+   "method": "ltt",
+   "T": 100000,
+   "e3": 14.8477,
+   "reference": 14.845200000000002,
+   "z": 0.03717619150181188,
+   "zero_se": false
+  },
+  {
+   "source": "horizon.json",
+   "cell": 4,
+   "method": "ltt",
+   "T": 300000,
+   "e3": 7.036900000000002,
+   "reference": 7.006900000000053,
+   "z": 0.4454141855975719,
+   "zero_se": false
+  },
+  {
+   "source": "horizon.json",
+   "cell": 4,
+   "method": "ltt",
+   "T": 1000000,
+   "e3": 4.303120000000004,
+   "reference": 4.3481200000002636,
+   "z": -0.6437572894723229,
+   "zero_se": false
+  },
+  {
+   "source": "horizon.json",
+   "cell": 4,
+   "method": "ltt_fs",
+   "T": 10000,
+   "e3": 121.01599999999995,
+   "reference": 120.98099999999995,
+   "z": 0.4585432193031154,
+   "zero_se": false
+  },
+  {
+   "source": "horizon.json",
+   "cell": 4,
+   "method": "ltt_fs",
+   "T": 30000,
+   "e3": 42.907999999999994,
+   "reference": 42.96550000000001,
+   "z": -0.7478004605434844,
+   "zero_se": false
+  },
+  {
+   "source": "horizon.json",
+   "cell": 4,
+   "method": "ltt_fs",
+   "T": 100000,
+   "e3": 15.570200000000007,
+   "reference": 15.555199999999996,
+   "z": 0.2020120945815471,
+   "zero_se": false
+  },
+  {
+   "source": "horizon.json",
+   "cell": 4,
+   "method": "ltt_fs",
+   "T": 300000,
+   "e3": 7.759400000000003,
+   "reference": 7.724399999999963,
+   "z": 0.4735897404298599,
+   "zero_se": false
+  },
+  {
+   "source": "horizon.json",
+   "cell": 4,
+   "method": "ltt_fs",
+   "T": 1000000,
+   "e3": 5.025620000000004,
+   "reference": 5.058120000000043,
+   "z": -0.42210962967283844,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 1,
+   "method": "ltt_cap",
+   "T": 10000,
+   "e3": 20.271000000000008,
+   "reference": 20.11100000000002,
+   "z": 1.340297058785779,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 1,
+   "method": "ltt_cap",
+   "T": 30000,
+   "e3": 10.271000000000008,
+   "reference": 10.105999999999987,
+   "z": 1.3029518516599368,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 1,
+   "method": "ltt_cap",
+   "T": 100000,
+   "e3": 6.771000000000008,
+   "reference": 6.735999999999936,
+   "z": 0.27675253874437566,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 1,
+   "method": "ltt_cap",
+   "T": 300000,
+   "e3": 5.77100000000001,
+   "reference": 5.60599999999992,
+   "z": 1.3330541619386862,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 1,
+   "method": "ltt_cap",
+   "T": 1000000,
+   "e3": 5.421000000000008,
+   "reference": 5.358500000001081,
+   "z": 0.5149815864937632,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 1,
+   "method": "ltt_fs_cap",
+   "T": 10000,
+   "e3": 16.894055,
+   "reference": 16.784580000000002,
+   "z": 1.2118939864598106,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 1,
+   "method": "ltt_fs_cap",
+   "T": 30000,
+   "e3": 6.894055000000005,
+   "reference": 6.729055000000012,
+   "z": 1.7749662521315652,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 1,
+   "method": "ltt_fs_cap",
+   "T": 100000,
+   "e3": 3.394055000000005,
+   "reference": 3.3222649999999785,
+   "z": 0.7716455472962955,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 1,
+   "method": "ltt_fs_cap",
+   "T": 300000,
+   "e3": 2.3940550000000056,
+   "reference": 2.239579999999943,
+   "z": 1.7582407103386613,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 1,
+   "method": "ltt_fs_cap",
+   "T": 1000000,
+   "e3": 2.044055000000006,
+   "reference": 1.9354749999999286,
+   "z": 1.252505695632728,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 1,
+   "method": "ltt_dbl",
+   "T": 10000,
+   "e3": 30.171500000000005,
+   "reference": 30.296749999999996,
+   "z": -0.2645706207923194,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 1,
+   "method": "ltt_dbl",
+   "T": 30000,
+   "e3": 17.05141666666667,
+   "reference": 16.918416666666634,
+   "z": 0.7457981806893966,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 1,
+   "method": "ltt_dbl",
+   "T": 100000,
+   "e3": 12.493475000000005,
+   "reference": 12.48697499999993,
+   "z": 0.08976476311516005,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 1,
+   "method": "ltt_dbl",
+   "T": 300000,
+   "e3": 10.168708333333337,
+   "reference": 10.137924999999917,
+   "z": 0.7922313808384601,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 1,
+   "method": "ltt_dbl",
+   "T": 1000000,
+   "e3": 5.439847500000005,
+   "reference": 5.439629999999914,
+   "z": 0.009984553826421098,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 1,
+   "method": "ltt_fs_dbl",
+   "T": 10000,
+   "e3": 25.555537000000005,
+   "reference": 25.657679,
+   "z": -0.2212744031079996,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 1,
+   "method": "ltt_fs_dbl",
+   "T": 30000,
+   "e3": 14.345859000000004,
+   "reference": 14.468101833333339,
+   "z": -0.6747387972279539,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 1,
+   "method": "ltt_fs_dbl",
+   "T": 100000,
+   "e3": 10.933209200000006,
+   "reference": 10.927075899999963,
+   "z": 0.0904801324121238,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 1,
+   "method": "ltt_fs_dbl",
+   "T": 300000,
+   "e3": 9.196175283333337,
+   "reference": 9.158805966666598,
+   "z": 0.986010751092793,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 1,
+   "method": "ltt_fs_dbl",
+   "T": 1000000,
+   "e3": 4.801127585000005,
+   "reference": 4.791974134999918,
+   "z": 0.4068842749951254,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 2,
+   "method": "ltt_cap",
+   "T": 10000,
+   "e3": 80.59599999999999,
+   "reference": 81.17100000000013,
+   "z": -0.1969551902247821,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 2,
+   "method": "ltt_cap",
+   "T": 30000,
+   "e3": 70.59599999999999,
+   "reference": 66.30850000000015,
+   "z": 1.4019655374181614,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 2,
+   "method": "ltt_cap",
+   "T": 100000,
+   "e3": 67.09599999999999,
+   "reference": 65.81099999999961,
+   "z": 0.43307266384744453,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 2,
+   "method": "ltt_cap",
+   "T": 300000,
+   "e3": 66.09599999999999,
+   "reference": 59.56599999999698,
+   "z": 2.1055342699668156,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 2,
+   "method": "ltt_cap",
+   "T": 1000000,
+   "e3": 65.74599999999998,
+   "reference": 66.05350000000891,
+   "z": -0.10557418873037182,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 2,
+   "method": "ltt_fs_cap",
+   "T": 10000,
+   "e3": 45.665989999999994,
+   "reference": 43.053490000000046,
+   "z": 0.7314971704336305,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 2,
+   "method": "ltt_fs_cap",
+   "T": 30000,
+   "e3": 35.665989999999994,
+   "reference": 32.78848000000006,
+   "z": 0.7937095569965744,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 2,
+   "method": "ltt_fs_cap",
+   "T": 100000,
+   "e3": 32.165989999999994,
+   "reference": 29.7734799999998,
+   "z": 0.6625374719006187,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 2,
+   "method": "ltt_fs_cap",
+   "T": 300000,
+   "e3": 31.165989999999997,
+   "reference": 25.51097499999897,
+   "z": 1.602559158143217,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 2,
+   "method": "ltt_fs_cap",
+   "T": 1000000,
+   "e3": 30.815990000000003,
+   "reference": 25.9484650000026,
+   "z": 1.3678528374311039,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 2,
+   "method": "ltt_dbl",
+   "T": 10000,
+   "e3": 95.42300000000003,
+   "reference": 94.91250000000015,
+   "z": 0.4941424681701453,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 2,
+   "method": "ltt_dbl",
+   "T": 30000,
+   "e3": 74.54833333333332,
+   "reference": 68.17766666666685,
+   "z": 2.902321829029086,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 2,
+   "method": "ltt_dbl",
+   "T": 100000,
+   "e3": 33.58925,
+   "reference": 31.518725000000114,
+   "z": 2.0596753623631647,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 2,
+   "method": "ltt_dbl",
+   "T": 300000,
+   "e3": 17.734516666666664,
+   "reference": 17.124233333332608,
+   "z": 1.6588911150180208,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 2,
+   "method": "ltt_dbl",
+   "T": 1000000,
+   "e3": 8.143244999999997,
+   "reference": 8.00358999999832,
+   "z": 1.1200000684018636,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 2,
+   "method": "ltt_fs_dbl",
+   "T": 10000,
+   "e3": 85.9592485,
+   "reference": 85.72124700000015,
+   "z": 0.11637454165475457,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 2,
+   "method": "ltt_fs_dbl",
+   "T": 30000,
+   "e3": 63.632499499999994,
+   "reference": 60.147749500000174,
+   "z": 1.2789541597949154,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 2,
+   "method": "ltt_fs_dbl",
+   "T": 100000,
+   "e3": 32.08519985,
+   "reference": 28.309599949999896,
+   "z": 2.346240850835154,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 2,
+   "method": "ltt_fs_dbl",
+   "T": 300000,
+   "e3": 16.16164995,
+   "reference": 15.100366666666432,
+   "z": 1.7609398026019862,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 2,
+   "method": "ltt_fs_dbl",
+   "T": 1000000,
+   "e3": 6.997427484999998,
+   "reference": 6.581554984999388,
+   "z": 2.2263871942757882,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 3,
+   "method": "ltt_cap",
+   "T": 10000,
+   "e3": 55.11600000000002,
+   "reference": 55.11100000000002,
+   "z": 0.041880775816800206,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 3,
+   "method": "ltt_cap",
+   "T": 30000,
+   "e3": 21.782666666666675,
+   "reference": 21.772666666666655,
+   "z": 0.07896090270539873,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 3,
+   "method": "ltt_cap",
+   "T": 100000,
+   "e3": 10.116000000000009,
+   "reference": 10.235999999999935,
+   "z": -0.9487950502794034,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 3,
+   "method": "ltt_cap",
+   "T": 300000,
+   "e3": 6.782666666666674,
+   "reference": 6.772666666666586,
+   "z": 0.08078486842280391,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 3,
+   "method": "ltt_cap",
+   "T": 1000000,
+   "e3": 5.6160000000000085,
+   "reference": 5.708500000001082,
+   "z": -0.7621109983770803,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 3,
+   "method": "ltt_fs_cap",
+   "T": 10000,
+   "e3": 51.75066000000002,
+   "reference": 51.78458000000001,
+   "z": -0.3778231365399365,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 3,
+   "method": "ltt_fs_cap",
+   "T": 30000,
+   "e3": 18.41732666666667,
+   "reference": 18.395721666666677,
+   "z": 0.23377235564012344,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 3,
+   "method": "ltt_fs_cap",
+   "T": 100000,
+   "e3": 6.750660000000007,
+   "reference": 6.8222649999999785,
+   "z": -0.7741513001813568,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 3,
+   "method": "ltt_fs_cap",
+   "T": 300000,
+   "e3": 3.4173266666666717,
+   "reference": 3.4062466666666094,
+   "z": 0.12693964697883597,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 3,
+   "method": "ltt_fs_cap",
+   "T": 1000000,
+   "e3": 2.2506600000000057,
+   "reference": 2.2854749999999284,
+   "z": -0.40430687597572873,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 3,
+   "method": "ltt_dbl",
+   "T": 10000,
+   "e3": 67.65175,
+   "reference": 70.12399999999994,
+   "z": -1.572352392517385,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 3,
+   "method": "ltt_dbl",
+   "T": 30000,
+   "e3": 33.48458333333334,
+   "reference": 33.28149999999992,
+   "z": 0.3381836074891445,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 3,
+   "method": "ltt_dbl",
+   "T": 100000,
+   "e3": 20.93652500000001,
+   "reference": 21.240499999999912,
+   "z": -1.4651228554468598,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 3,
+   "method": "ltt_dbl",
+   "T": 300000,
+   "e3": 15.871500000000005,
+   "reference": 15.948741666666578,
+   "z": -0.9023879244705962,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 3,
+   "method": "ltt_dbl",
+   "T": 1000000,
+   "e3": 8.200177500000006,
+   "reference": 8.237507499999937,
+   "z": -0.9353894960885963,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 3,
+   "method": "ltt_fs_dbl",
+   "T": 10000,
+   "e3": 57.351663499999994,
+   "reference": 56.49353699999996,
+   "z": 0.37833525897295894,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 3,
+   "method": "ltt_fs_dbl",
+   "T": 30000,
+   "e3": 28.172887833333345,
+   "reference": 28.927798333333286,
+   "z": -0.6624977425577043,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 3,
+   "method": "ltt_fs_dbl",
+   "T": 100000,
+   "e3": 18.172891350000008,
+   "reference": 18.227728699999926,
+   "z": -0.18418430241492773,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 3,
+   "method": "ltt_fs_dbl",
+   "T": 300000,
+   "e3": 14.222038783333337,
+   "reference": 14.267709566666586,
+   "z": -0.3901180641406386,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 3,
+   "method": "ltt_fs_dbl",
+   "T": 1000000,
+   "e3": 7.215164135000006,
+   "reference": 7.2306091649999145,
+   "z": -0.34130797250859185,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 4,
+   "method": "ltt_cap",
+   "T": 10000,
+   "e3": 27.199,
+   "reference": 28.05400000000001,
+   "z": -1.8395111608536652,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 4,
+   "method": "ltt_cap",
+   "T": 30000,
+   "e3": 17.199,
+   "reference": 17.899,
+   "z": -1.5987969688967199,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 4,
+   "method": "ltt_cap",
+   "T": 100000,
+   "e3": 13.699000000000005,
+   "reference": 14.561499999999965,
+   "z": -1.845975335508557,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 4,
+   "method": "ltt_cap",
+   "T": 300000,
+   "e3": 12.699000000000005,
+   "reference": 13.111500000000005,
+   "z": -0.9807557116880775,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 4,
+   "method": "ltt_cap",
+   "T": 1000000,
+   "e3": 12.349000000000006,
+   "reference": 13.829000000001388,
+   "z": -2.274269867075146,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 4,
+   "method": "ltt_fs_cap",
+   "T": 10000,
+   "e3": 82.15650000000001,
+   "reference": 81.09650000000009,
+   "z": 0.40600867320213374,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 4,
+   "method": "ltt_fs_cap",
+   "T": 30000,
+   "e3": 72.1565,
+   "reference": 73.09900000000017,
+   "z": -0.373805136104253,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 4,
+   "method": "ltt_fs_cap",
+   "T": 100000,
+   "e3": 68.6565,
+   "reference": 66.80150000000005,
+   "z": 0.7039619949926322,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 4,
+   "method": "ltt_fs_cap",
+   "T": 300000,
+   "e3": 67.65650000000001,
+   "reference": 67.73150000000271,
+   "z": -0.02930167590856035,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 4,
+   "method": "ltt_fs_cap",
+   "T": 1000000,
+   "e3": 67.30649999999999,
+   "reference": 68.17899999998794,
+   "z": -0.34341873358213376,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 4,
+   "method": "ltt_dbl",
+   "T": 10000,
+   "e3": 46.76225,
+   "reference": 47.59949999999997,
+   "z": -0.737996943875558,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 4,
+   "method": "ltt_dbl",
+   "T": 30000,
+   "e3": 25.504500000000007,
+   "reference": 26.146833333333362,
+   "z": -1.3963187181512735,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 4,
+   "method": "ltt_dbl",
+   "T": 100000,
+   "e3": 16.727550000000004,
+   "reference": 16.829175000000106,
+   "z": -0.5520842790117233,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 4,
+   "method": "ltt_dbl",
+   "T": 300000,
+   "e3": 12.526725000000004,
+   "reference": 12.602141666666482,
+   "z": -0.8340257056009011,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 4,
+   "method": "ltt_dbl",
+   "T": 1000000,
+   "e3": 6.784635000000003,
+   "reference": 6.864370000000515,
+   "z": -1.79074806039337,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 4,
+   "method": "ltt_fs_dbl",
+   "T": 10000,
+   "e3": 101.4075,
+   "reference": 101.40750000000011,
+   "z": 0.0,
+   "zero_se": true
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 4,
+   "method": "ltt_fs_dbl",
+   "T": 30000,
+   "e3": 86.74875,
+   "reference": 86.21750000000014,
+   "z": 0.4508918688096027,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 4,
+   "method": "ltt_fs_dbl",
+   "T": 100000,
+   "e3": 39.10175,
+   "reference": 37.77862500000079,
+   "z": 2.440033930860138,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 4,
+   "method": "ltt_fs_dbl",
+   "T": 300000,
+   "e3": 21.560816666666668,
+   "reference": 21.348608333332695,
+   "z": 1.060130312539331,
+   "zero_se": false
+  },
+  {
+   "source": "horizon_dbl.json",
+   "cell": 4,
+   "method": "ltt_fs_dbl",
+   "T": 1000000,
+   "e3": 10.458222500000003,
+   "reference": 10.478892499998972,
+   "z": -0.26363351562796017,
+   "zero_se": false
+  },
+  {
+   "source": "adaptive_horizon.json",
+   "cell": 1,
+   "method": "ac2",
+   "T": 10000,
+   "e3": 23.504019999999926,
+   "reference": 23.22077999999993,
+   "z": 0.8617728706802319,
+   "zero_se": false
+  },
+  {
+   "source": "adaptive_horizon.json",
+   "cell": 1,
+   "method": "ac2",
+   "T": 30000,
+   "e3": 13.320341666666586,
+   "reference": 13.267113333333254,
+   "z": 0.33544992327492545,
+   "zero_se": false
+  },
+  {
+   "source": "adaptive_horizon.json",
+   "cell": 1,
+   "method": "ac2",
+   "T": 100000,
+   "e3": 7.966497499999914,
+   "reference": 8.017047999999914,
+   "z": -0.6124635496756002,
+   "zero_se": false
+  },
+  {
+   "source": "adaptive_horizon.json",
+   "cell": 1,
+   "method": "ac2",
+   "T": 300000,
+   "e3": 5.28642716666658,
+   "reference": 5.2893886666665795,
+   "z": -0.0588449115343014,
+   "zero_se": false
+  },
+  {
+   "source": "adaptive_horizon.json",
+   "cell": 1,
+   "method": "ac2",
+   "T": 1000000,
+   "e3": 3.5251349999999126,
+   "reference": 3.5731135999999126,
+   "z": -1.4165461565466968,
+   "zero_se": false
+  },
+  {
+   "source": "adaptive_horizon.json",
+   "cell": 1,
+   "method": "ac2_fs",
+   "T": 10000,
+   "e3": 24.38319949999993,
+   "reference": 25.403180649999925,
+   "z": -1.1759942495478735,
+   "zero_se": false
+  },
+  {
+   "source": "adaptive_horizon.json",
+   "cell": 1,
+   "method": "ac2_fs",
+   "T": 30000,
+   "e3": 11.976968166666586,
+   "reference": 11.928437183333253,
+   "z": 0.17304985659566555,
+   "zero_se": false
+  },
+  {
+   "source": "adaptive_horizon.json",
+   "cell": 1,
+   "method": "ac2_fs",
+   "T": 100000,
+   "e3": 6.527046449999915,
+   "reference": 6.524124154999916,
+   "z": 0.02421320017120193,
+   "zero_se": false
+  },
+  {
+   "source": "adaptive_horizon.json",
+   "cell": 1,
+   "method": "ac2_fs",
+   "T": 300000,
+   "e3": 4.19921031666658,
+   "reference": 4.181806833333247,
+   "z": 0.25092547448237185,
+   "zero_se": false
+  },
+  {
+   "source": "adaptive_horizon.json",
+   "cell": 1,
+   "method": "ac2_fs",
+   "T": 1000000,
+   "e3": 2.7792763854999136,
+   "reference": 2.8109508529999134,
+   "z": -0.6536638950153245,
+   "zero_se": false
+  },
+  {
+   "source": "e2 cell 11 ltt_fs_nh_fixed",
+   "cell": 1,
+   "method": "ltt_fs_nh_t0",
+   "T": 100000,
+   "e3": 3.539170000000005,
+   "reference": 3.413275000000005,
+   "z": 1.494624083123483,
+   "zero_se": false
+  },
+  {
+   "source": "e2 cell 11 ltt_nh_fixed",
+   "cell": 1,
+   "method": "ltt_nh_t0",
+   "T": 100000,
+   "e3": 6.279800000000007,
+   "reference": 6.224800000000007,
+   "z": 0.6659065858509787,
+   "zero_se": false
+  },
+  {
+   "source": "e2 cell 13 ltt_fs_nh_fixed",
+   "cell": 2,
+   "method": "ltt_fs_nh_t0",
+   "T": 100000,
+   "e3": 32.16289,
+   "reference": 27.34039,
+   "z": 1.3545827411152018,
+   "zero_se": false
+  },
+  {
+   "source": "e2 cell 13 ltt_nh_fixed",
+   "cell": 2,
+   "method": "ltt_nh_t0",
+   "T": 100000,
+   "e3": 55.46639999999999,
+   "reference": 53.761399999999995,
+   "z": 0.488389198794932,
+   "zero_se": false
+  },
+  {
+   "source": "e2 cell 12 ltt_fs_nh_fixed",
+   "cell": 3,
+   "method": "ltt_fs_nh_t0",
+   "T": 100000,
+   "e3": 5.366135000000006,
+   "reference": 5.549870000000006,
+   "z": -0.2956705335807532,
+   "zero_se": false
+  },
+  {
+   "source": "e2 cell 12 ltt_nh_fixed",
+   "cell": 3,
+   "method": "ltt_nh_t0",
+   "T": 100000,
+   "e3": 9.965000000000007,
+   "reference": 10.060000000000008,
+   "z": -0.5649182942036236,
+   "zero_se": false
+  },
+  {
+   "source": "e2 cell 15 ltt_fs_nh_fixed",
+   "cell": 4,
+   "method": "ltt_fs_nh_t0",
+   "T": 100000,
+   "e3": 51.98179999999999,
+   "reference": 54.76429999999999,
+   "z": -0.8494704663625927,
+   "zero_se": false
+  },
+  {
+   "source": "e2 cell 15 ltt_nh_fixed",
+   "cell": 4,
+   "method": "ltt_nh_t0",
+   "T": 100000,
+   "e3": 10.260300000000006,
+   "reference": 10.205300000000006,
+   "z": 0.2397703112972773,
+   "zero_se": false
+  }
+ ]
+}

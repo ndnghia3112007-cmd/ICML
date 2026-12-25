@@ -1,0 +1,42 @@
+% Figure 1: the slack of the automated region. Drawn by hand; the curves come from the
+% TicketRouter simulator and are rewritten by experiments/fig1_slack.py.
+% BEGIN data (experiments/fig1_slack.py)
+\def\drawRouterHidden#1{\draw[#1] plot coordinates {(0,0.0) (50,1.1) (100,2.1) (150,3.1) (200,4.0) (250,4.9) (300,5.8) (350,6.7) (400,7.6) (450,8.6) (500,9.6) (550,10.6) (600,11.5) (650,12.5) (700,13.9)};}
+\def\drawRouterFree#1{\draw[#1] plot coordinates {(700,13.9) (710,14.3) (720,14.7) (730,15.3) (740,15.8) (750,16.5) (760,17.4) (770,18.2) (780,19.2) (790,20.4) (800,21.8) (810,23.4) (820,25.4) (830,27.6) (840,30.0) (850,32.7) (860,35.8) (870,39.4) (880,42.9) (890,46.9) (900,51.2) (910,56.0)};}
+\def\drawTwiceHidden#1{\draw[#1] plot coordinates {(0,0.0) (50,2.2) (100,4.3) (150,6.2) (200,7.9) (250,9.8) (300,11.6) (350,13.5) (400,15.2) (450,17.2) (500,19.3) (550,21.1) (600,22.9) (650,25.1) (700,27.9)};}
+\def\drawTwiceFree#1{\draw[#1] plot coordinates {(700,27.9) (710,28.2) (720,28.6) (730,29.2) (740,29.8) (750,30.5) (760,31.3) (770,32.2) (780,33.2) (790,34.3) (800,35.7) (810,37.4) (820,39.4) (830,41.6) (840,43.9) (850,46.6) (860,49.8) (870,53.3)};}
+\def\limitRouter{883,44.2}
+\def\limitRouterX{883}
+\def\limitTwice{830,41.5}
+\def\limitTwiceX{830}
+% END data
+\begin{tikzpicture}[x=.069mm,y=.56mm,font=\scriptsize]
+\fill[black!7] (0,0) rectangle (700,57);
+\fill[cCertBg!70] (700,0) rectangle (1000,57);
+\node[anchor=south,align=center] at (350,57) {\textbf{automated}: labels hidden};
+\node[anchor=south,align=center] at (850,57) {\textbf{deferred}: labels free};
+\draw[->] (0,0)--(1030,0);
+\draw[->] (0,0)--(0,60);
+\node[rotate=90,anchor=south] at (-8,28) {misroutes per $1{,}000$};
+\draw[black!60] (0,0)--(1000,50);
+\node[black!70,rotate=22,anchor=south] at (330,17) {risk budget ($5\%$)};
+\drawTwiceHidden{thick,cIn,densely dashed}
+\drawRouterHidden{thick,cMon,densely dashed}
+\drawTwiceFree{very thick,cIn}
+\drawRouterFree{very thick,cMon}
+\draw[black!50] (700,0)--(700,57);
+\draw[<->] (700,14.6)--(700,34.4);
+\node[anchor=east] at (692,18.2) {slack $21$};
+\node[anchor=east] at (692,39.5) {$35$ allowed};
+\node[anchor=east] at (692,6) {$14$ hidden};
+\draw[cIn,densely dotted] (\limitTwice)--(\limitTwiceX,0);
+\draw[cMon,densely dotted] (\limitRouter)--(\limitRouterX,0);
+\fill[cIn] (\limitTwice) circle (1.4pt);
+\fill[cMon] (\limitRouter) circle (1.4pt);
+\node[below] at (0,0) {$0$};
+\node[below] at (700,0) {$.70$};
+\node[below,cIn] at (822,0) {$.83$};
+\node[below,cMon!80!black] at (893,0) {$.88$};
+\node[below] at (1000,0) {$1$};
+\node[below] at (350,0) {tickets, easiest first};
+\end{tikzpicture}

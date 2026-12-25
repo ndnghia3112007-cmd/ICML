@@ -1,0 +1,137 @@
+{
+ "code_commit": "434884d23947eb668182a344eeeb6886f8aca378",
+ "m_star": 1000,
+ "n_min": 500,
+ "n_max": 50000,
+ "config": {
+  "seed": 20261208,
+  "T": 100000,
+  "streams": 200,
+  "delta": 0.05,
+  "K": 200,
+  "k0": 50,
+  "J": 20,
+  "m_grid": [
+   500,
+   1000,
+   2000
+  ],
+  "n_min": 500,
+  "n_max": 50000,
+  "pilot_max": 2000,
+  "cert_max": 50000,
+  "rho": 0.05,
+  "kap_lo": 0.05,
+  "kap_hi": 1.0,
+  "kappa_fixed": 0.2,
+  "methods": [
+   "ltt_fs_nh",
+   "ltt_nh",
+   "ltt_fs_nh_fixed",
+   "ltt_nh_fixed",
+   "ltt_fs_cap",
+   "ltt_cap",
+   "ltt_fs",
+   "ltt",
+   "ltt_fs_nh_or",
+   "ltt_nh_or"
+  ]
+ },
+ "cells": {
+  "1": {
+   "pool": "banking77:tfidf",
+   "eps": 0.03,
+   "c": 0.3
+  },
+  "2": {
+   "pool": "banking77:tfidf",
+   "eps": 0.03,
+   "c": 1.0
+  },
+  "3": {
+   "pool": "banking77:bge",
+   "eps": 0.03,
+   "c": 0.3
+  },
+  "4": {
+   "pool": "banking77:bge",
+   "eps": 0.03,
+   "c": 1.0
+  },
+  "5": {
+   "pool": "clinc150:tfidf",
+   "eps": 0.03,
+   "c": 0.3
+  },
+  "6": {
+   "pool": "clinc150:tfidf",
+   "eps": 0.03,
+   "c": 1.0
+  },
+  "7": {
+   "pool": "clinc150:bge",
+   "eps": 0.03,
+   "c": 0.3
+  },
+  "8": {
+   "pool": "clinc150:bge",
+   "eps": 0.03,
+   "c": 1.0
+  },
+  "9": {
+   "pool": "civil:tfidf",
+   "eps": 0.03,
+   "c": 0.3
+  },
+  "10": {
+   "pool": "civil:tfidf",
+   "eps": 0.03,
+   "c": 1.0
+  },
+  "11": {
+   "pool": "router",
+   "eps": 0.05,
+   "c": 0.3
+  },
+  "12": {
+   "pool": "router",
+   "eps": 0.05,
+   "c": 1.0
+  },
+  "13": {
+   "pool": "router",
+   "eps": 0.03,
+   "c": 0.3
+  },
+  "14": {
+   "pool": "router",
+   "eps": 0.03,
+   "c": 1.0
+  },
+  "15": {
+   "pool": "workflow",
+   "eps": 0.05,
+   "c": 0.3
+  },
+  "16": {
+   "pool": "workflow",
+   "eps": 0.05,
+   "c": 1.0
+  }
+ },
+ "primary": {
+  "family": "fs",
+  "main": "ltt_fs_nh@m1000",
+  "tol": 0.5,
+  "wins_needed": 12
+ },
+ "pilot_summary_sha256": "73145580f86bcfacf38a5760d60d7f946694b521b1ee39966238856928d6f923",
+ "environment": {
+  "python": "3.14.4",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "system": "Linux",
+  "release": "6.18.58.1-microsoft-standard-WSL2",
+  "machine": "x86_64"
+ }
+}

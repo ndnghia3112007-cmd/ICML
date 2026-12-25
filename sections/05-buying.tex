@@ -1,0 +1,99 @@
+\section{Buying Labels}
+\label{sec:buying}
+These rules trust no link. \Cref{app:upper} lists what is proved.
+
+\subsection{A certificate that stays safe}
+\label{sec:certificates}
+\algname (\AC, \cref{alg:ac}) starts by deferring every item. For each $\tau$ in
+$\grid=\{k/K:k=0,\dots,K\}$ it tests the null ``$\tau$ is unsafe''. It uses the largest certified~$\tau$.
+
+\begin{algorithm}[t]
+\caption{\algname (\AC), one run}\label{alg:ac}
+\begin{algorithmic}[1]
+\REQUIRE budget $\eps$, confidence $\delta$, grid size $K$, bets $\Lambda$, audit scale $\gamma$
+\STATE $\mathcal C\gets\{0\}$; $\tau_1\gets0$; $W_0(\tau)\gets1$ for all $\tau\in\grid$
+\FOR{$t=1,2,\dots$}
+  \STATE $q_t\gets\min\{1,\gamma t^{-1/3}\}$; $w_t\gets1$ if $\tau_t=0$, else $q_t$; observe $V_t$
+  \IF{$\tau_t=0$ or $V_t>\tau_t$} \STATE defer; observe $L_t$ \COMMENT{free label}
+  \ELSE \STATE automate; with prob.\ $q_t$ audit $L_t$ \COMMENT{cost $c$}
+  \ENDIF
+  \STATE for all $\tau\in\grid$: update $W_t(\tau)$ by \eqref{eq:zeta} and \eqref{eq:eproc}
+  \STATE $\mathcal C\gets\mathcal C\cup\{\tau\in\grid:W_t(\tau)\ge K/\delta\}$; $\tau_{t+1}\gets\max\mathcal C$
+\ENDFOR
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Evidence.} As in B-PAC~\citep{yu2026bpac}, inverse-propensity weighting (IPW)
+corrects for the labels that were not observed. For a grid point $\tau$, round $s$ and a predictable weight
+$0<w_s\le\min_v\pi_s(v)$, let
+\begin{equation}\label{eq:zeta}
+\zeta_s(\tau)=w_s\cdot\frac{(L_s-\eps)\1\{V_s\le\tau\}O_s}{\pi_s(V_s)}\in[-1,1].
+\end{equation}
+Given the history $\cF_{s-1}$ before round $s$, its mean is $w_s\Phi(\tau)$. The learner
+does not know how far below the budget $\tau$ lies, so the evidence averages bets of
+several sizes $\Lambda=\{2^{-1},\dots,2^{-J}\}$:
+\begin{equation}\label{eq:eproc}
+W_t(\tau)=\frac{1}{|\Lambda|}\sum_{\lambda\in\Lambda}\prod_{s\le t}\big(1-\lambda\,\zeta_s(\tau)\big).
+\end{equation}
+If $\Phi(\tau)>0$, each factor is non-negative with conditional mean
+$1-\lambda w_s\Phi(\tau)\le1$. Then $W_t(\tau)$ is a non-negative supermartingale (an \emph{e-process}). \AC certifies $\tau$ once
+$W_t(\tau)\ge K/\delta$, by Ville's inequality and a \emph{union} bound.
+
+\begin{theorem}[Anytime safety \status{proved here}]\label{thm:safety}
+Assume only \cref{as:iid} and the observation model of \cref{sec:setting}. Let $(w_s)$ be predictable weights with
+$0<w_s\le\min_v\pi_s(v)$ in \eqref{eq:zeta} ($w_s=q_s$ in deployment rounds with $p_s=0$, $w_s=1$ while $\tau_s=0$, and $w_s=1$ for offline labels drawn i.i.d.\ from the deployment distribution).
+Then, for any fixed grid, audit
+schedule and stopping rule, also if certificates are checked only after blocks of rounds, \algname satisfies
+$\P\big(\exists t:\Phi(\tau_t)>0\big)\le\delta$.
+\end{theorem}
+\subsection{One run of audits}
+\label{sec:online}
+The audit rate of \AC falls like $t^{-1/3}$. Its best scale $\gamma$ depends on the slope $\kappa$ of A3, which has to be guessed.
+
+\begin{theorem}[Upper bounds \status{proved here}]\label{thm:body-upper}
+\begin{enumerate}[label=(\alph*),leftmargin=1.7em,itemsep=1pt,topsep=2pt]
+\item \emph{One run} (\cref{thm:one-run}). Fix a cap $N\ge2$ on the horizon and a guess $\hat\kappa>0$. In \cref{alg:ac} take $K\ge\sqrt N$,
+$J\ge\frac12\log_2N$ and $\gamma=(3.5\,\fbar(\eps\lbar)^{1/2}/(c\hat\kappa))^{2/3}$ with now $\lbar=\log(4KN^3J/\delta)$. It is safe at all rounds
+with probability at least $1-\delta$ under \cref{as:iid}. Under \cref{as:iid,as:density,as:margin} and $K\ge2/\rho$, for $T\le N$,
+\[
+\Reg_T\le3.5\,(c\,\eps\lbar)^{1/3}\fbar^{2/3}\Big(\frac{2\hat\kappa^{1/3}}{\kappa}+\frac1{\hat\kappa^{2/3}}\Big)T^{2/3}+R_T,
+\]
+where $R_T$ is of order $\sqrt T$ up to logarithms plus a burn-in, polynomial in $1/(\kappa\rho)$ and at most linear in $c\hat\kappa$.
+\item \emph{Restarts} (\cref{thm:adaptive}). \Cref{alg:restart} runs \AC with $w_t=q_t$ throughout on epochs of doubling length, each with a scale set from a slope measured on the
+previous one. It needs neither $N$ nor $\hat\kappa$. For $\delta\le\frac12$ it is safe as in (a), and
+$\Reg_T=\tilde O(T^{2/3})$ under \cref{as:iid,as:density,as:margin}.
+\end{enumerate}
+\end{theorem}
+\noindent\emph{Proof idea.} After $t$ rounds the audit rates sum to order $\gamma t^{2/3}$, which certifies slack of
+order $(\eps\lbar/(\gamma t^{2/3}))^{1/2}$. After a burn-in, A3 bounds the shortfall by $\fbar/\kappa$ times this. Shortfall and audit fees both sum to order $T^{2/3}$, and $\gamma$ balances them.
+
+A guess that is off by a factor of $10$ on
+either side multiplies the leading term by at most $1.9$. The theorem describes
+growth, not cost: in the settings of \cref{sec:experiments}, with the right guess and $\rho=.05$, the bound in (a) is below the cost of full deferral only from $T=\BhOneLo\cdot10^7$ to $\BhOneHi\cdot10^9$, depending on the setting
+(\cref{app:precise}), and for $c\ge.3$ the burn-in of (b) exceeds $2\cdot10^6$ rounds (\cref{app:restart}).
+
+\begin{table*}[t]
+\centering\footnotesize\setlength{\tabcolsep}{9pt}\renewcommand{\arraystretch}{.92}
+\caption{Range (median) over the $\LhCells$ cells ($\LpCells$ for the restarts). \emph{Top:} cost in points, each side with its cheapest test, and the batch at its cheapest size. All runs of \cref{alg:ac} use smaller audit scales than \cref{thm:body-upper}, except the two rows ``as proved''. The row with $\hat\kappa$ off covers five guesses, $\kappa/10$ to $10\kappa$, with $\kappa$ itself. Means over $200$ streams ($100$ in the last two parts), after as many others chose the size.}
+\label{tab:price-main}
+\begin{tabular}{lccc}
+\toprule
+ & $T=10^5$ & $T=10^6$ & $T=3\cdot10^6$\\
+\midrule
+\multicolumn{4}{l}{\emph{Cost in points}}\\
+\inputrows{results/tables/main_points.tex}
+\midrule
+\multicolumn{4}{l}{\emph{Best batch, divided by full feedback}}\\
+\inputrows{results/tables/main_price.tex}
+\midrule
+\multicolumn{4}{l}{\emph{Rules that one can run, divided by the best batch}}\\
+\inputrows{results/tables/main_rules.tex}
+\midrule
+\multicolumn{4}{l}{\emph{Audits without a pilot, divided by the best batch with the same e-process and union}}\\
+\inputrows{results/tables/main_tuning.tex}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Other ways to buy.} With $T$ and $\kappa$ known, one batch of order $T^{2/3}$ labels attains this exponent
+(\cref{prop:offline}). Deciding once from a batch of fixed size, or a fixed positive audit rate, costs order $T$ in the worst case (\cref{cor:fixed}).

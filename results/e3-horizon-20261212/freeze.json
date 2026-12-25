@@ -1,0 +1,79 @@
+{
+ "code_commit": "7575839eab195a2aaa2cd2f57cda32ff65731b1d",
+ "config": {
+  "seed": 20261212,
+  "horizons": [
+   10000,
+   30000,
+   100000,
+   300000,
+   1000000
+  ],
+  "T0": 100000,
+  "streams": 200,
+  "delta": 0.05,
+  "K": 200,
+  "k0": 50,
+  "J": 20,
+  "kappa": 0.2,
+  "n_min": 500,
+  "T1": 1000,
+  "cert_max": 125000,
+  "chunk": 500,
+  "tol": 2.0,
+  "methods": [
+   "ltt_fs_nh_t0",
+   "ltt_nh_t0",
+   "ltt_fs_nh_dbl",
+   "ltt_nh_dbl",
+   "ltt_fs_nh_known",
+   "ltt_nh_known",
+   "ltt_fs_cap",
+   "ltt_cap",
+   "ltt_fs",
+   "ltt",
+   "ltt_fs_dbl",
+   "ltt_dbl",
+   "ac2_fs",
+   "ac2"
+  ]
+ },
+ "cells": {
+  "1": {
+   "pool": "router",
+   "eps": 0.05,
+   "c": 0.3
+  },
+  "2": {
+   "pool": "router",
+   "eps": 0.03,
+   "c": 0.3
+  },
+  "3": {
+   "pool": "router",
+   "eps": 0.05,
+   "c": 1.0
+  },
+  "4": {
+   "pool": "workflow",
+   "eps": 0.05,
+   "c": 0.3
+  }
+ },
+ "primary": {
+  "family": "fs",
+  "main": "ltt_fs_nh_dbl",
+  "tol": 2.0,
+  "cells_needed": 3
+ },
+ "engine_check_sha256": "d4dfeac4e7db2db9f3122ff8ea05ecab1c97159464b7d7993dba868936535cb6",
+ "readme_sha256": "02db60bac71ead3488512ae75dcd1e63286f11b4c646168bd7d3207f3d1882c8",
+ "environment": {
+  "python": "3.14.4",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "system": "Linux",
+  "release": "6.18.58.1-microsoft-standard-WSL2",
+  "machine": "x86_64"
+ }
+}

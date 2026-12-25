@@ -1,0 +1,700 @@
+{
+  "inputs": {
+    "adaptive.json": "fbc65621cd1edaec75f87b576ebda4c6eb5104a7d9fccc31bb9f0f02011a6687",
+    "adaptive_P2.json": "97007b21a909719f1db3b1e29be8c312664e64177cc4bd0bfd0c4d1c6e0233d5",
+    "adaptive_P2_tuning.json": "7d6a017e5f7aa8c73875bafca8878763ef4a1643922fca248c72d1f313b465c7",
+    "adaptive_delta.json": "59910bc69f687cefce81db50c604677dfb21ac56c0caf5b19829a94e3e432165",
+    "adaptive_horizon.json": "6c84146285be075668d80544b7420b9c12ac2ef5191fd2eeda987918273485f9",
+    "cost.json": "7706b2390beb41661730e803ee2733f7046ac337f70f7292197a68373623cfa7",
+    "delta.json": "fd6d48d61f21f3a446e085da97e0c6d04e12050dfc070dbe40f161632c440fc1",
+    "delta_naive.json": "922824e0c953ccee1aca351f9e79027e4d65a4ff2764b1d97458c27cc1705c53",
+    "figure_provenance.json": "f8c513869e3977c6285a660a2913003f7ac42d74fdb5c4c18e4963f691ff9187",
+    "grid.json": "17591fc516d8dda030f64f954d3125edaa7a0390f9975e75125446f7e341227d",
+    "headline_macro_changes.json": "7e8bf56fbbb9851e5929446ef7d97f5850f7362031c3c3f8ed6fe05c67ef0dd8",
+    "horizon.json": "23cbd266c5d41ab13f5b4221ee1134040b80b2bbd1ecd4eba4207d6148e0e101",
+    "horizon_dbl.json": "2f8e4e972d7429e98f21fcf3fa51f6b66c179b599dbd965ba432f4a8637d7d28",
+    "horizon_winners_router_0.03_0.3.json": "fe1604a1a4f9ca39cd829311fa675f83da6606067ac2d2f86a5335c653c4ce68",
+    "horizon_winners_router_0.05_0.3.json": "883c2b7fd070f0b05d7d64a6ed101d7eef8ef9f2ca01aecb9cac66ae00ad05fd",
+    "horizon_winners_router_0.05_1.0.json": "883c2b7fd070f0b05d7d64a6ed101d7eef8ef9f2ca01aecb9cac66ae00ad05fd",
+    "horizon_winners_workflow_0.05_0.3.json": "82ed3d0852a42f45ee92a35794782515292e40d0be4b05d8aa0df7bcfec1be02",
+    "input_validation.json": "8c212e1a769412d0fb09cd0f03883fa7332e5566d0a4693d136fb9670d5196f0",
+    "lb.json": "97767860b8878de38fc81b002a2e61b2863b3077a9f63ffe2f96863d866570ed",
+    "lb_traj.json": "f7b360914013d9604b14bf822d1e71033a4ad04caf17a19dfa1eb8809a5b7d98",
+    "main.json": "4ceb9feb10c978d7c8b5d4f9229e6deb8f9d37d217bcb496955925d81a8c15f4",
+    "main_tuned.json": "177426ce60811b5987f2bcc0eb8f94dab822f401e0460e902510f72ff72e76b5",
+    "noise.json": "a105dca28c1a8e4d707811e71b1840ab6a7a95e2404df4c1add669bd85acffad",
+    "noise2.json": "eddbb32500ed5df11ecf65fe24fd8080563cba0799c458a4d159a0f90ffc3b86",
+    "noise_civil.json": "6ebe11473c2bde5c45d0801f44adc34774832b9bca53728b761414e9da7b6295",
+    "noise_sym_v1.json": "8241887164b1be8962409135e1a7670c33f7468590100cd9204bb11fb5325a84",
+    "rates.json": "ae272f5b5cc5d26e53d9ec6c100949d51099a1a75816ba3bb22d55faac86b872",
+    "real.json": "b6284366865d416a175027418ee8fe189173c60d409b2d2ce062483cc78e741e",
+    "real_dbl.json": "4dc75669ac0f7246677e6232ee564fe74ecdb73156f258bad413751ce6d1838d",
+    "real_naive.json": "d82213357e4e0338d48f09c6225e7fa5b819a0f368b80259d9e8c2105f08acf4",
+    "real_stats.json": "7597574e554484a781d6990389ed45c894cc25f3cbe49c00f017386b135f529d",
+    "real_tuned.json": "cfd778f05aff413c759511850c41444827a220ab1e59918df13735c731840ef8",
+    "real_winners_P1.json": "0a6cc7a0a43dba4fc042bab257fb627c7fa6c3c16b5e787037037d5b6a6ae2ce",
+    "result_validation.json": "86fbb7e8ac70b770e8ba773b016d53611c3e1ccb937b45473384660ded20c069",
+    "sim_stats.json": "baded306903637147d7968383668673e2b9846a054ef1dc37d8b021675ba45b9",
+    "slopes.json": "83999305d3ee3ad3f643ba5746907d5145f285f681b016f1fe6327cb93a42975",
+    "slopes_decomp.json": "9e896b2642c56ef898b9482eff3e63826b21bfc1abf10efe4b44e1df07f4f33d",
+    "transfer_cache.json": "35b5e2964d212f79b1d94b09e020602fe92769c88fc56bd2d9b59558febce456"
+  },
+  "tables": {
+    "safety_counts_0.tex": [
+      {
+        "source": "real.json",
+        "row": 30
+      },
+      {
+        "source": "real.json",
+        "row": 103
+      },
+      {
+        "source": "real.json",
+        "row": 176
+      },
+      {
+        "source": "real.json",
+        "row": 31
+      },
+      {
+        "source": "real.json",
+        "row": 104
+      },
+      {
+        "source": "real.json",
+        "row": 177
+      },
+      {
+        "source": "real.json",
+        "row": 32
+      },
+      {
+        "source": "real.json",
+        "row": 105
+      },
+      {
+        "source": "real.json",
+        "row": 178
+      },
+      {
+        "source": "adaptive.json",
+        "row": 8
+      },
+      {
+        "source": "adaptive.json",
+        "row": 42
+      },
+      {
+        "source": "adaptive.json",
+        "row": 76
+      },
+      {
+        "source": "adaptive.json",
+        "row": 7
+      },
+      {
+        "source": "adaptive.json",
+        "row": 41
+      },
+      {
+        "source": "adaptive.json",
+        "row": 75
+      },
+      {
+        "source": "adaptive.json",
+        "row": 14
+      },
+      {
+        "source": "adaptive.json",
+        "row": 48
+      },
+      {
+        "source": "adaptive.json",
+        "row": 82
+      },
+      {
+        "source": "real_naive.json",
+        "row": 2
+      },
+      {
+        "source": "real_naive.json",
+        "row": 8
+      },
+      {
+        "source": "real_naive.json",
+        "row": 14
+      },
+      {
+        "source": "real.json",
+        "row": 41
+      },
+      {
+        "source": "real.json",
+        "row": 114
+      },
+      {
+        "source": "real.json",
+        "row": 187
+      },
+      {
+        "source": "real.json",
+        "row": 42
+      },
+      {
+        "source": "real.json",
+        "row": 115
+      },
+      {
+        "source": "real.json",
+        "row": 188
+      },
+      {
+        "source": "real.json",
+        "row": 43
+      },
+      {
+        "source": "real.json",
+        "row": 116
+      },
+      {
+        "source": "real.json",
+        "row": 189
+      },
+      {
+        "source": "real_dbl.json",
+        "row": 0
+      },
+      {
+        "source": "real_dbl.json",
+        "row": 4
+      },
+      {
+        "source": "real_dbl.json",
+        "row": 8
+      },
+      {
+        "source": "real_dbl.json",
+        "row": 1
+      },
+      {
+        "source": "real_dbl.json",
+        "row": 5
+      },
+      {
+        "source": "real_dbl.json",
+        "row": 9
+      },
+      {
+        "source": "real_dbl.json",
+        "row": 2
+      },
+      {
+        "source": "real_dbl.json",
+        "row": 6
+      },
+      {
+        "source": "real_dbl.json",
+        "row": 10
+      },
+      {
+        "source": "real_dbl.json",
+        "row": 3
+      },
+      {
+        "source": "real_dbl.json",
+        "row": 7
+      },
+      {
+        "source": "real_dbl.json",
+        "row": 11
+      },
+      {
+        "source": "real.json",
+        "row": 44
+      },
+      {
+        "source": "real.json",
+        "row": 117
+      },
+      {
+        "source": "real.json",
+        "row": 190
+      }
+    ],
+    "safety_counts_1.tex": [
+      {
+        "source": "real.json",
+        "row": 249
+      },
+      {
+        "source": "real.json",
+        "row": 322
+      },
+      {
+        "source": "main.json",
+        "row": 164
+      },
+      {
+        "source": "real.json",
+        "row": 250
+      },
+      {
+        "source": "real.json",
+        "row": 323
+      },
+      {
+        "source": "main.json",
+        "row": 165
+      },
+      {
+        "source": "real.json",
+        "row": 251
+      },
+      {
+        "source": "real.json",
+        "row": 324
+      },
+      {
+        "source": "main.json",
+        "row": 166
+      },
+      {
+        "source": "adaptive.json",
+        "row": 110
+      },
+      {
+        "source": "adaptive.json",
+        "row": 144
+      },
+      {
+        "source": "adaptive.json",
+        "row": 212
+      },
+      {
+        "source": "adaptive.json",
+        "row": 109
+      },
+      {
+        "source": "adaptive.json",
+        "row": 143
+      },
+      {
+        "source": "adaptive.json",
+        "row": 211
+      },
+      {
+        "source": "adaptive.json",
+        "row": 116
+      },
+      {
+        "source": "adaptive.json",
+        "row": 150
+      },
+      {
+        "source": "adaptive.json",
+        "row": 218
+      },
+      {
+        "source": "real_naive.json",
+        "row": 20
+      },
+      {
+        "source": "real_naive.json",
+        "row": 26
+      },
+      {
+        "source": "delta_naive.json",
+        "row": 12
+      },
+      {
+        "source": "real.json",
+        "row": 260
+      },
+      {
+        "source": "real.json",
+        "row": 333
+      },
+      {
+        "source": "main.json",
+        "row": 175
+      },
+      {
+        "source": "real.json",
+        "row": 261
+      },
+      {
+        "source": "real.json",
+        "row": 334
+      },
+      {
+        "source": "main.json",
+        "row": 176
+      },
+      {
+        "source": "real.json",
+        "row": 262
+      },
+      {
+        "source": "real.json",
+        "row": 335
+      },
+      {
+        "source": "main.json",
+        "row": 177
+      },
+      {
+        "source": "real_dbl.json",
+        "row": 12
+      },
+      {
+        "source": "real_dbl.json",
+        "row": 16
+      },
+      {
+        "source": "horizon_dbl.json",
+        "row": 8
+      },
+      {
+        "source": "real_dbl.json",
+        "row": 13
+      },
+      {
+        "source": "real_dbl.json",
+        "row": 17
+      },
+      {
+        "source": "horizon_dbl.json",
+        "row": 9
+      },
+      {
+        "source": "real_dbl.json",
+        "row": 14
+      },
+      {
+        "source": "real_dbl.json",
+        "row": 18
+      },
+      {
+        "source": "horizon_dbl.json",
+        "row": 10
+      },
+      {
+        "source": "real_dbl.json",
+        "row": 15
+      },
+      {
+        "source": "real_dbl.json",
+        "row": 19
+      },
+      {
+        "source": "horizon_dbl.json",
+        "row": 11
+      },
+      {
+        "source": "real.json",
+        "row": 263
+      },
+      {
+        "source": "real.json",
+        "row": 336
+      },
+      {
+        "source": "main.json",
+        "row": 178
+      }
+    ],
+    "safety_coverage_P1.tex": [
+      {
+        "source": "adaptive.json",
+        "row": 170
+      },
+      {
+        "source": "adaptive.json",
+        "row": 171
+      },
+      {
+        "source": "adaptive.json",
+        "row": 178
+      },
+      {
+        "source": "adaptive.json",
+        "row": 177
+      },
+      {
+        "source": "adaptive.json",
+        "row": 172
+      },
+      {
+        "source": "adaptive.json",
+        "row": 173
+      },
+      {
+        "source": "adaptive.json",
+        "row": 175
+      },
+      {
+        "source": "adaptive.json",
+        "row": 176
+      },
+      {
+        "source": "adaptive.json",
+        "row": 174
+      },
+      {
+        "source": "adaptive.json",
+        "row": 187
+      },
+      {
+        "source": "adaptive.json",
+        "row": 188
+      },
+      {
+        "source": "adaptive.json",
+        "row": 195
+      },
+      {
+        "source": "adaptive.json",
+        "row": 194
+      },
+      {
+        "source": "adaptive.json",
+        "row": 189
+      },
+      {
+        "source": "adaptive.json",
+        "row": 190
+      },
+      {
+        "source": "adaptive.json",
+        "row": 192
+      },
+      {
+        "source": "adaptive.json",
+        "row": 193
+      },
+      {
+        "source": "adaptive.json",
+        "row": 191
+      },
+      {
+        "source": "adaptive.json",
+        "row": 238
+      },
+      {
+        "source": "adaptive.json",
+        "row": 239
+      },
+      {
+        "source": "adaptive.json",
+        "row": 246
+      },
+      {
+        "source": "adaptive.json",
+        "row": 245
+      },
+      {
+        "source": "adaptive.json",
+        "row": 240
+      },
+      {
+        "source": "adaptive.json",
+        "row": 241
+      },
+      {
+        "source": "adaptive.json",
+        "row": 243
+      },
+      {
+        "source": "adaptive.json",
+        "row": 244
+      },
+      {
+        "source": "adaptive.json",
+        "row": 242
+      },
+      {
+        "source": "adaptive.json",
+        "row": 255
+      },
+      {
+        "source": "adaptive.json",
+        "row": 256
+      },
+      {
+        "source": "adaptive.json",
+        "row": 263
+      },
+      {
+        "source": "adaptive.json",
+        "row": 262
+      },
+      {
+        "source": "adaptive.json",
+        "row": 257
+      },
+      {
+        "source": "adaptive.json",
+        "row": 258
+      },
+      {
+        "source": "adaptive.json",
+        "row": 260
+      },
+      {
+        "source": "adaptive.json",
+        "row": 261
+      },
+      {
+        "source": "adaptive.json",
+        "row": 259
+      }
+    ],
+    "safety_coverage_P2.tex": [
+      {
+        "source": "adaptive_P2.json",
+        "row": 90
+      },
+      {
+        "source": "adaptive_P2.json",
+        "row": 91
+      },
+      {
+        "source": "adaptive_P2.json",
+        "row": 98
+      },
+      {
+        "source": "adaptive_P2.json",
+        "row": 97
+      },
+      {
+        "source": "adaptive_P2.json",
+        "row": 92
+      },
+      {
+        "source": "adaptive_P2.json",
+        "row": 93
+      },
+      {
+        "source": "adaptive_P2.json",
+        "row": 95
+      },
+      {
+        "source": "adaptive_P2.json",
+        "row": 96
+      },
+      {
+        "source": "adaptive_P2.json",
+        "row": 94
+      },
+      {
+        "source": "adaptive_P2.json",
+        "row": 99
+      },
+      {
+        "source": "adaptive_P2.json",
+        "row": 100
+      },
+      {
+        "source": "adaptive_P2.json",
+        "row": 107
+      },
+      {
+        "source": "adaptive_P2.json",
+        "row": 106
+      },
+      {
+        "source": "adaptive_P2.json",
+        "row": 101
+      },
+      {
+        "source": "adaptive_P2.json",
+        "row": 102
+      },
+      {
+        "source": "adaptive_P2.json",
+        "row": 104
+      },
+      {
+        "source": "adaptive_P2.json",
+        "row": 105
+      },
+      {
+        "source": "adaptive_P2.json",
+        "row": 103
+      },
+      {
+        "source": "adaptive_P2.json",
+        "row": 126
+      },
+      {
+        "source": "adaptive_P2.json",
+        "row": 127
+      },
+      {
+        "source": "adaptive_P2.json",
+        "row": 134
+      },
+      {
+        "source": "adaptive_P2.json",
+        "row": 133
+      },
+      {
+        "source": "adaptive_P2.json",
+        "row": 128
+      },
+      {
+        "source": "adaptive_P2.json",
+        "row": 129
+      },
+      {
+        "source": "adaptive_P2.json",
+        "row": 131
+      },
+      {
+        "source": "adaptive_P2.json",
+        "row": 132
+      },
+      {
+        "source": "adaptive_P2.json",
+        "row": 130
+      },
+      {
+        "source": "adaptive_P2.json",
+        "row": 135
+      },
+      {
+        "source": "adaptive_P2.json",
+        "row": 136
+      },
+      {
+        "source": "adaptive_P2.json",
+        "row": 143
+      },
+      {
+        "source": "adaptive_P2.json",
+        "row": 142
+      },
+      {
+        "source": "adaptive_P2.json",
+        "row": 137
+      },
+      {
+        "source": "adaptive_P2.json",
+        "row": 138
+      },
+      {
+        "source": "adaptive_P2.json",
+        "row": 140
+      },
+      {
+        "source": "adaptive_P2.json",
+        "row": 141
+      },
+      {
+        "source": "adaptive_P2.json",
+        "row": 139
+      }
+    ]
+  }
+}

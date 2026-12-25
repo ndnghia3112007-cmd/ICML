@@ -1,0 +1,133 @@
+\documentclass{article}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage{icml2027}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{xspace}
+\usepackage{tikz}
+\usepackage{pifont}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,calc,decorations.pathreplacing,patterns,plotmarks}
+\usepackage[capitalise,noabbrev]{cleveref}
+\usepackage{aliascnt}
+
+\definecolor{cIn}{HTML}{2563EB}\definecolor{cInBg}{HTML}{DBEAFE}
+\definecolor{cMon}{HTML}{D97706}\definecolor{cMonBg}{HTML}{FEF3C7}
+\definecolor{cCert}{HTML}{0D9488}\definecolor{cCertBg}{HTML}{CCFBF1}
+\definecolor{cAud}{HTML}{059669}\definecolor{cAudBg}{HTML}{D1FAE5}
+\definecolor{cVer}{HTML}{CA8A04}\definecolor{cVerBg}{HTML}{FEF9C3}
+\definecolor{cNote}{HTML}{7C3AED}\definecolor{cNoteBg}{HTML}{F5F3FF}
+\definecolor{cOk}{HTML}{16A34A}\definecolor{cBad}{HTML}{DC2626}
+\definecolor{cCite}{HTML}{1D4ED8}
+
+\input{results/macros}
+\input{results/macros_studies}
+\makeatletter
+\newcommand*{\inputrows}[1]{\@@input #1 }
+\makeatother
+\hypersetup{colorlinks=true,linkcolor=cIn,citecolor=cCite,urlcolor=cCite}
+\newcommand{\algname}{\textsc{Audit-and-Climb}\xspace}
+\newcommand{\AC}{\textsc{AC}\xspace}
+\newcommand{\ACtwo}{\textsc{AC}$^{+}$\xspace}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\Reg}{\mathrm{Reg}}
+\newcommand{\ceff}{c_{\mathrm{eff}}}
+\newcommand{\lbar}{\bar\ell}
+\newcommand{\fbar}{f_{\max}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\grid}{\mathcal{G}_K}
+\newcommand{\pending}{\textcolor{cBad}{\textsf{\small pending}}}
+\newcommand{\status}[1]{\textcolor{cCert}{\textsf{[#1]}}}
+\newcommand{\cmark}{\textcolor{cOk}{\ding{51}}}
+\newcommand{\xmark}{\textcolor{cBad}{\ding{55}}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newaliascnt{lemma}{theorem}\newtheorem{lemma}[lemma]{Lemma}\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}\newtheorem{proposition}[proposition]{Proposition}\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}\newtheorem{corollary}[corollary]{Corollary}\aliascntresetthe{corollary}
+\newaliascnt{conjecture}{theorem}\newtheorem{conjecture}[conjecture]{Conjecture}\aliascntresetthe{conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\renewcommand{\theassumption}{A\arabic{assumption}}
+\newtheorem{example}{Running example}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\crefname{assumption}{Assumption}{Assumptions}
+\crefname{example}{Running example}{Running examples}
+\crefname{conjecture}{Conjecture}{Conjectures}
+\crefname{remark}{Remark}{Remarks}
+\crefname{definition}{Definition}{Definitions}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{corollary}{Corollary}{Corollaries}
+
+\begin{document}
+\icmltitlerunning{When Automation Hides Labels: The Cost of Safe Threshold Selection}
+\twocolumn[
+  \icmltitle{When Automation Hides Labels:\\
+    The Cost of Safe Threshold Selection}
+  \begin{icmlauthorlist}
+    \icmlauthor{Anonymous Authors}{anon}
+  \end{icmlauthorlist}
+  \icmlaffiliation{anon}{Anonymous Institution}
+  \icmlcorrespondingauthor{Anonymous Authors}{anon@anon.org}
+  \icmlkeywords{selective prediction, partial monitoring, anytime-valid inference, risk control}
+  \vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+
+\input{sections/00-abstract}
+\input{sections/01-introduction}
+\input{sections/02-related-work}
+\input{sections/03-setting}
+\input{sections/04-lower-bound}
+\input{sections/05-buying}
+\input{sections/06-experiments}
+\input{sections/07-discussion}
+
+% DRAFT: AI Use Statement required by ICML 2027; must be checked and signed off by the authors before submission.
+% PROVISIONAL AUTHOR-REQUESTED WORDING: verify the scope before submission.
+% Earlier disclosures also described ideation, drafting, experiment execution,
+% and simulated reviews; reconcile those records before retaining "only".
+\section*{AI Use Statement}
+Large language models were used for manuscript polishing and code assistance only.
+The authors take responsibility for the content of the paper.
+
+\section*{Impact Statement}
+Selective automation decides which customer requests, moderation flags or financial
+actions receive human attention. A guarantee that silently fails, as the policy that
+trusts a wrong link did in \cref{fig:link}, can shift errors onto people who are never told. Our
+results argue for budgeting audits explicitly and reporting them. A population-level
+selective-risk guarantee does not protect subgroups, and an aggregate $\eps$ can hide
+concentrated harm. Group-conditional certificates (one e-process per group) are a
+direct extension we have not evaluated.
+
+\bibliographystyle{icml2027}
+\bibliography{refs}
+
+\clearpage
+\appendix
+\crefalias{section}{appendix}\crefalias{subsection}{subappendix}\crefalias{subsubsection}{subsubappendix}
+\onecolumn
+\input{sections/A-proofs-upper}
+\input{sections/B-proofs-lower}
+\input{sections/C-experimental-details}
+\input{sections/D-extensions}
+\input{sections/E-related}
+
+\end{document}

@@ -1,0 +1,615 @@
+\section{Experimental Details and Additional Results}
+\label{app:details}
+
+The supplement contains the code, the six numerical files that define the real pools, and the
+per-stream records behind every table and figure. One script repeats the first experiments, with their tuning, tables and figures. E2, E3 and the later comparisons
+have their own drivers. The README lists the
+commands. The records also cover runs that we do not tabulate here: other values of $\eps$ and $c$,
+tuned multipliers, horizon sweeps with fitted slopes, a stress test over $\delta$, the lower-bound pair and noisy
+deferral labels.
+Everything runs on CPUs, with no GPU or paid API. Rebuilding the pools from the public
+data and models is a separate step.
+
+\subsection{Populations}
+\paragraph{Finite-pool oracle and ties.}\label{app:oracle-diagnostic} When a pool is built, equal raw
+scores are ordered once by a fixed seeded random permutation, and each item keeps its rank $i/N$ on every
+resampling. This discrete rank distribution differs from the fresh tie-breaking uniforms of the continuous
+theory, and a finite pool does not satisfy A2 literally. The evaluator maximizes safe coverage over attainable prefixes (complete score groups if ties
+remain) and uses the result as $C^\star$ in \cref{def:regret}. The supremum of the safe numerical thresholds
+would not do: if all score mass is at $v=.5$ with loss $1$, every threshold below $.5$ is safe but $.5$ is
+not. The coverage of a grid point is counted from the pool, not approximated by $\tau$.
+
+The largest safe coverages are $.84415$, $.92632$, $.97271$, $1$ and $.92712$ for the real pools at
+$\eps=3\%$ (Banking77 and CLINC150, each with TF-IDF and then BGE, and CivilComments), and $.81501$, $.88321$ and $.800865$ for TicketRouter at
+$\eps=3\%$, TicketRouter at $5\%$ and TicketWorkflow at $5\%$.
+On the grid with $K=200$ they are at most $.005$ lower. The regret is measured against the first set, so it charges a policy for its grid.
+
+\paragraph{Simulated} (labelled \emph{simulated} everywhere).
+\emph{TicketRouter} ($N=200{,}000$, 12 departments) has department prior $\propto
+k^{-0.8}$ and clarity $\sim\mathrm{Beta}(1.8,1)$. Logits are $\mathcal N(0,1)$ plus
+$7\cdot$clarity on the true department. Up to $3\cdot$clarity of evidence leaks between
+billing and refunds, and the $2\%$ of misleading tickets receive
+$7\cdot\mathrm{Beta}(2,1)+7\cdot\mathrm{clarity}\cdot U$ for a wrong department.
+Logits are multiplied by $2.2$, probabilities are rounded to 3 decimals and
+$p_{\max}\ge.995$ is reported as $1.0$. The error is $11.3\%$, and $55.6\%$ of outputs are
+exactly $1.0$ (the tie block $V\le.556$), with error $1.9\%$ among them. The optimal
+thresholds are $\tau^\star=.815$ ($\eps=3\%$) and $.883$ ($\eps=5\%$). Audits of typed decision APIs report such saturated outputs~\citep{jevcertify2026}, confident errors in subgroups~\citep{liu2026systemone} and violated probability axioms~\citep{li2026beyond}. \emph{TicketWorkflow}
+adds a binary urgency question ($18\%$ urgent, evidence $\mathcal N(\pm2.2,1)$, logistic slope
+$1.6$). The loss is $1$ for a wrong department and $.5$ for a missed urgent ticket. The score is
+$1-\min$ of the two native confidences. \emph{LinearRisk} has $r(u)=4\eps u$.
+
+\paragraph{Real} (public data, local models, cross-fitted). For each dataset we pool
+all labelled splits and score every item with a model trained on the other four of
+five stratified folds, so each item carries an out-of-sample probability vector. The
+pool is then a finite population: streams sample it i.i.d.\ with replacement, so
+$\Phi$ and $\tau^\star$ are exact. Datasets: Banking77~\citep{casanueva2020efficient}
+($13{,}083$ queries, 77 intents), CLINC150~\citep{larson2019evaluation}, in-scope
+queries only ($22{,}500$, 150 intents) and CivilComments~\citep{borkan2019nuanced},
+validation and test splits ($194{,}640$ comments, toxic $=$ toxicity $\ge.5$). Banking77 is
+released under CC BY 4.0, CLINC150 under CC BY 3.0 and CivilComments under CC0 1.0. We
+distribute only derived numerical arrays, and collected no new data. Models:
+(i) term frequency-inverse document frequency (TF-IDF) features (word 1- to 2-grams and
+character 3- to 5-grams) with multinomial logistic
+regression ($C=10$) and (ii) frozen BGE-base sentence embeddings~\citep{xiao2023bge} with
+logistic regression ($C=20$). The loss is 0-1 on the argmax, the score is $1-$ native Choice
+confidence. The supplement has the size, error rate, safe limit and fitted margin of each pool. At $\eps=3\%$, $\tau^\star<1$ on four of the five pools. On CLINC150/BGE every threshold is safe ($\tau^\star=1$).
+
+\FloatBarrier
+\subsection{Methods}
+\label{app:methods}
+All certified methods use the same e-process ($K=200$, $J=20$, $\delta=.05$, updates
+every $B=100$ rounds, all independent of $T$) unless stated. This grid is coarser than the $K\ge\sqrt T$ of the theorems, which costs some coverage (\cref{app:price}).
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt,topsep=1pt]
+\item \textbf{Full feedback} (reference, not available to a learner that automates): the loss of
+every item is observed at no charge, and the threshold is certified as in \AC, with weight $1$,
+dyadic bets and the \emph{union} certificate ($K/\delta$). \Cref{app:price} also certifies it
+with FS ($1/\delta$, start $k_0$).
+\item \textbf{\AC, \AC-FS}: see \cref{app:algorithm}. \AC-FS starts its sequence
+at $k_0=K/4$ and never operates below $\tau_{k_0}$ (it operates at $0$ until
+$\tau_{k_0}$ is certified).
+\item \textbf{\ACtwo, \ACtwo-FS}: the audit protocol of \AC with the average of four processes (IPW or
+full weight, dyadic or plug-in bets) described in \cref{app:algorithm}. The audit schedule is
+$q_t=\min\{1,\gamma_Ht^{-1/3}\}$ with the scale
+$\gamma_H=((\ell\eps/3)^{1/2}/(c\hat\kappa))^{2/3}$ of \cref{prop:gammaH}. The deployed algorithm never
+consults population safety to stop a process. Only the proof stops them, just before the first unsafe
+operation. Population truth is used solely to evaluate cost and violations.
+\item \textbf{Offline calibration (union)}: buy $n$ labels, certify with the e-process, fix.
+\textbf{Offline calibration (LTT-FS)}: Learn-then-Test with fixed-sequence testing
+over $\tau_{k_0},\tau_{k_0+1},\dots$ ($k_0=K/4$), exact binomial $p$-values (Hoeffding
+for bounded losses) for $H_k:R(\tau_k)>\eps$. The \textbf{capped batch} is offline calibration with
+$n=\min\{n^\star,T_{\min}/2\}$ for a stated lower bound $T_{\min}=10^4$ on the horizon, that is
+$n=5{,}000$ at every setting we use.
+\end{itemize}
+
+\paragraph{Defaults.} Unless stated, every result uses
+$\gamma^\star$ from \cref{thm:upper}, $n^\star$ from \cref{prop:offline} and $\gamma_H$
+from \cref{prop:gammaH}, with the stated guess $\hat\kappa=0.2$ and $\lbar$ evaluated at
+$T_0=10^5$ ($\lbar=\lbarVal$). The constants of \ACtwo
+come from the theory, but we fixed them after the first results of \AC and the batch methods were known.
+
+\paragraph{Earlier comparison.}\label{app:sim-real} An exploratory comparison at $T=10^5$ and $c=.3$ on six populations, with more methods, is in the supplement: labelling separate from the decision in the style of \citet{xu2024active}, audits that depend on the score, warm starts, constant audit rates and bounds without a time-uniform correction. There \AC with the constants of \cref{thm:upper} and $\hat\kappa=.2$ was dearer than \ACtwo, a batch of $5{,}000$ labels and full feedback on every population. A plug-in estimate without a certificate was unsafe in most streams on four of the five real pools. The bounds without a time-uniform correction were unsafe in few streams, at most $7$ of $200$, so the every-round guarantee rests on the proof, not on such counts.
+
+\subsection{Growth of the cost up to $T=10^8$}
+\label{app:growth}
+In the pools the ratio of the best batch to full feedback grows faster than $T^{1/6}$ up to
+$3\cdot10^6$ (\cref{app:price}). To see whether this persists, we ran both, with the same e-process and a union bound, on instances of \cref{thm:lower} with $\eps=.1$, $\kappa=.2$ and
+$\Delta/\eps\in\{\frac14,\frac1{16},\frac1{64}\}$, both signs, $K=10{,}000$ and $100$ streams each. At each $T$ we take the
+largest cost over the six populations, and the batch has the size that makes this cost smallest on half of the streams,
+measured on the other half. From $10^7$ to $10^8$, the last decade, the slope of the ratio is $\ApGrowRatioCLo$ to $\ApGrowRatioCHi$, above $\frac16$, while
+the batch grows with a slope of $\ApGrowBatchCLo$ to $\ApGrowBatchCHi$ and full feedback with $\ApGrowFullC$ (the supplement has all slopes). We had predicted slopes
+within $.05$ of $\frac23$, $\frac12$ and $\frac16$ in the last decade. This held for the batch and failed narrowly for full feedback and for the ratio.
+A fourth prediction, that the slope of the ratio exceeds $\frac16$ from $10^5$ to $10^6$, failed at $c=1$.
+
+\subsection{Batch sizing by the first-order rule (E2)}
+\label{app:e2}
+\paragraph{The first-order size.} To first order and on the coverage scale, a test that needs
+log-evidence $\ell$ leaves the threshold $\sqrt{2\eps\ell/n}/\kappa$ below $\tau^\star$ after $n$ labels
+(\cref{prop:gammaH}). The batch then costs $cn$ in labels and $T\sqrt{2\eps\ell/n}/\kappa$ in coverage.
+This is the balance of \cref{sec:related} with $a=\sqrt{2\eps\ell}/\kappa$, and it is smallest at
+\begin{equation}\label{eq:nH}
+n_H=\Big(\frac{T\,(2\eps\ell)^{1/2}}{2c\kappa}\Big)^{2/3}.
+\end{equation}
+Here $\ell=\log(K/\delta)$ for union and $\ell=\log(1/\delta)$ for FS, $\kappa$ is the slope of $\Phi$ at $\tau^\star$, of
+which \cref{as:margin} gives only a lower bound, and $\eps$ stands for the variance of the loss. In this model a batch of $r\,n_H$ labels costs $(r+2/\sqrt r)/3$ times the minimum, so
+misjudging $\kappa$ by a factor of two adds at most $6\%$. This is a derivation, not a bound.
+
+\paragraph{Protocol.} An internal contract, committed before any code but not publicly registered, fixed the cells, methods,
+analysis plan, five predictions and the wording for either outcome. A development pilot, on
+LinearRisk only, chose the pilot size $m$ from $\{500,1{,}000,2{,}000\}$ by a rule fixed in
+advance (the smallest $m$ within $0.05$ points of the best mean cost, $m^\star=\EpMStar$). The code was then frozen, and no evaluation cell ran before that. Seeds are new.
+
+\paragraph{Methods.} The rule buys
+$n_H(\kappa,\ell)=\lceil(T\sqrt{2\eps\ell}/(2c\kappa))^{2/3}\rceil$ labels, clipped to
+$[500,T/2]$, with $\ell=\log(1/\delta)$ for FS and $\log(K/\delta)$ for union. Its
+$\hat\kappa$ is a plug-in slope, computed once on the pilot:
+with $P_k=\sum_{i:b_i\le k}(L_i-\eps)$ over pilot items in score bins $b_i$,
+$\hat k=\max\{k:P_k\le0\}$ and $\hat\kappa=\mathrm{clip}(-P_{\hat k-10}/(0.05m),0.05,1)$,
+or $\hat\kappa=1$ if $\hat k\le10$. Pilot labels are charged ($cm$) and discarded:
+certification uses fresh labels, because the binomial $p$-values of FS need a sample size
+that does not depend on the same data. Each family has three controls that need no pilot
+(the capped batch of $5{,}000$ labels, the $n^\star$ batch and $n_H(0.2)$) and one reference
+that uses the pool's secant slope $\kappa$ (\cref{tab:e2-fs}) and is not ranked. Within a stream, every method uses the first
+$n$ items of one certification sequence, and the pilot sequence is independent of it. A
+method is unusable in a cell if the Clopper-Pearson 95\% lower bound on its unsafe rate
+exceeds $\delta$. No method is unusable in any cell, and the largest of these lower bounds is
+$\EpUnsafeCPLoMax\%$. FS starts at index $k_0=50$
+($\tau=0.25$) and uses exact binomial $p$-values for binary losses and Hoeffding
+$p$-values otherwise.
+
+\paragraph{Criterion.} The rule meets the tolerance in a cell if it costs at most $\EpTol$
+points more than the cheapest control of its family. The wording of the claim follows the
+FS family. Meeting the tolerance in at least $\EpWinsNeed$ cells would have supported
+``near-optimal without knowing the results''. With fewer cells, as observed, the finding is that constants
+and the quality of $\hat\kappa$ decide the batch size at a finite horizon. \Cref{tab:e2-fs} gives every FS method
+in every cell. The table for union is in the supplement. Four of the five predictions held, that is, in more than half of their cells. The failed one said that the pilot rule
+is cheaper than the fixed guess $\hat\kappa=.2$ wherever the slope differs from $.2$ by at least $.05$ ($4$ of $10$ cells).
+
+\begin{table}[!htb]
+\centering\scriptsize\renewcommand{\arraystretch}{0.85}\setlength{\tabcolsep}{3pt}
+\caption{E2, FS family: cost $100\Reg_T/T$ ($T=10^5$, $\EpStreams$ streams). Red brackets
+count streams that ever used an unsafe threshold. $\kappa$: the pool's secant slope
+$(\Phi(\tau^\star)-\Phi(\tau^\star-0.05))/0.05$ (undefined on CLINC150/BGE, where
+$\tau^\star=1$). $\hat\kappa$ and $n$: medians for the rule. The rule
+pays for a pilot of $\EpMStar$ labels. The controls and the reference do not.}
+\label{tab:e2-fs}
+\begin{tabular}{rlccccc|ccccc}
+\toprule
+Cell & Population & $\eps$ & $c$ & $\kappa$ & $\hat\kappa$ & $n$ & Rule & $n_H(0.2)$ & Capped & $n^\star$ & $n_H(\kappa)$\\
+\midrule
+\inputrows{results/tables/e2_fs.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Secondary analyses (fixed in the contract).} The FS rule meets the tolerance in
+$\EpWinsSmallM$, $\EpWins$ and $\EpWinsLargeM$ cells at $m=500$, $1{,}000$ and $2{,}000$, and
+in $\EpWinsTrue$ with the pool's slope and no pilot, all short of the target of
+$\EpWinsNeed$. With the pool's slope the rule still misses the tolerance on TicketRouter at $\eps=3\%$ and on TicketWorkflow, where
+the gap is $\EpGapBTrueLo$ to $\EpGapBTrueHi$ points, and on CLINC150/BGE at $c=1$,
+where $\kappa$ is undefined and the reference uses $\kappa=1$. In cells 2, 4, 6, 10 and 12, all at
+$c=1$, the pilot costs $\EpPilotCost$ point and the gap is $\EpGapALo$ to
+$\EpGapAHi$ points, against $\EpGapATrueLo$ to $\EpGapATrueHi$ with the pool's slope and no pilot. In all $\EpFails$ cells that miss the tolerance, the paired bootstrap 95\% interval of the gap to the cheapest control lies above $\EpTol$.
+Of the $\EpWins$ cells that meet it, $\EpCiNear$ have an interval that contains $\EpTol$. In cells 7 and 8 (CLINC150/BGE) every threshold is safe, and
+without them the rule meets the tolerance in $\EpWinsIn$ of $\EpCellsIn$ cells and is cheaper than all three controls in none.
+
+\paragraph{Exploratory diagnosis (after the official run).} In the four cells on TicketRouter at $\eps=3\%$ and TicketWorkflow the median $\hat\kappa$, $\EpKhatBLo$ to $\EpKhatBHi$, is close to the pool slopes $\EpKapRouThree$ and $\EpKapWork$, so the estimate is
+not the cause. At $n_H$, $\EpZeroLo$ to $\EpZeroHi\%$ of the FS streams certify nothing there, against at most $\EpZeroRegMax\%$ in the other twelve cells, because the first test, at
+$\tau=.25$, does not reject. The rule prices the margin near $\tau^\star$, not the gate that a sequential test must pass first.
+
+\FloatBarrier
+\subsection{E3: unknown horizon}
+\label{app:e3}
+\paragraph{Protocol.} An internal contract, not publicly registered, fixed the cells, methods,
+criterion, predictions and the wording for each outcome before the official evaluation run, after the results of E2
+and of an exploratory horizon sweep (in the supplement) were known. The $\HzCells$ cells are TicketRouter at $(\eps,c)=(5\%,0.3)$, $(3\%,0.3)$ and $(5\%,1)$ and
+TicketWorkflow at $(5\%,0.3)$, that is, four E2 cells with new seeds, not new domains. The horizons are
+$T\in\{10^4,3\cdot10^4,10^5,3\cdot10^5,10^6\}$, with $\HzStreams$ streams per cell. Each
+family, FS and union, has seven methods: one batch of
+$n_H(T_0)$ labels with $T_0=10^5$, doubling with epochs sized by $n_H$, the reference batch
+$n_H(T)$ (which knows $T$), the capped batch of $5{,}000$ labels, the batch $n^\star(T_0)$,
+doubling with $n^\star$ of \cref{prop:offline} in place of $n_H$, and \ACtwo. Every $n_H$ uses $\hat\kappa=0.2$
+and no pilot. Epoch $j=0,1,\dots$ of doubling covers $1{,}000\cdot2^j$ rounds, certifies at level
+$\delta/((j+1)(j+2))$ on all labels bought so far, and takes $n_H$ at that epoch's length and
+level, at least $500$.
+
+\paragraph{Criterion.} For a method in a cell, $W$ is the largest ratio, over the five horizons,
+of its mean cost to that of the cheapest of the $\HzMethods$ methods at the same horizon. A
+method is robust to the horizon in a cell if $W\le\HzTol$. Support for doubling or for \ACtwo
+required FS robustness in at least three of the four cells (for doubling, also a smaller $W$ than
+the batch $n_H(T_0)$ in three). Neither reached it: doubling is robust in $\HzDblRobust$ cells
+and \ACtwo-FS in $\HzAcRobust$, as many as the batch $n_H(T_0)$ ($\HzTzRobust$) and the capped
+batch ($\HzCapRobust$), whose largest $W$ are $\HzTzW$ and $\HzCapW$. No method is unusable in any cell in the sense of
+\cref{app:e2}, and at most $\HzUnsafeMax$ of $\HzStreams$ streams are unsafe. This is $\UnMaxPct\%$, above
+$\delta=5\%$, with 95\% Clopper-Pearson interval $[\UnMaxLo\%,\UnMaxHi\%]$, and the largest of
+$\UnMaxCount$ counts over methods, cells and horizons. The supplement
+has every cost and $W$ for both families. Only $\HzPredHeld$ of the $\HzPredAll$ predictions held. The other four concerned the horizon at which the batch $n_H(T_0)$ is worst, a
+factor of at most $2$ for FS doubling, doubling with $n_H$ being cheaper than with $n^\star$, and a factor above $2$ for \ACtwo-FS in most cells.
+
+\paragraph{Analyses after the official run (exploratory).} At the horizon where its $W$ is attained,
+$\HzShortLo$ to $\HzShortHi\%$ of the cost of FS doubling is coverage shortfall, not labels. \ACtwo-FS and \ACtwo have the smallest worst-case $W$ of the $\HzMethods$
+methods, $\HzAcW$ and $\HzAcWU$, which does not meet the criterion.
+
+\subsection{\ACtwo and the weight of deferral labels}
+\label{app:acplus}
+\ACtwo averages IPW processes with full-weight processes. In exploratory runs the average was cheaper than IPW alone in $\FwPBetter$ of $\FwRuns$ pairs of cell and certificate. The saving comes from the rounds before the first certificate, where every item is deferred and
+\cref{thm:safety} already allows $w_s=1$, so the stopping argument of \cref{thm:acplus} is not needed for it.
+
+On new streams we compared \textbf{(i)} IPW with $w_s=q_s$, \textbf{(ii)} IPW with $w_s=1$ while $\tau_s=0$ and $q_s$
+afterwards, \textbf{(iii)} \ACtwo, and \textbf{(iv)} \ACtwo with the weight of (ii) in its IPW part. We fixed before the run that no saving is claimed for \cref{thm:acplus} if (ii) costs at most $\WrMargin$ points more than
+(iii), and than (iv), by the upper end of the paired 95\% interval, in at least $\WrNeed$ of $\WrRuns$ pairs. This holds in $\WrInPlus$ pairs for (iii) and in $\WrInMix$ for (iv).
+The one clear exception is TicketRouter at $\eps=3\%$ and $c=1$ with FS, where (iv) is $\WrOddGain$ points cheaper than (ii) ($[\WrOddLo,\WrOddHi]$). Rule (ii) saves $\WrSaveLo$ to $\WrSaveHi\%$ against (i), each at its cheaper setting, and at most $\WrUnsafeMax$ of $200$ streams are unsafe in any run. \Cref{alg:ac} therefore uses rule (ii). The runs of \AC in the earlier comparison (\cref{app:methods}) and in \cref{app:noise} and the row ``\AC, one epoch'' in \cref{app:policy-run} use $w_s=q_s$, for which \cref{thm:upper} is
+stated.
+
+\subsection{The price of hidden labels at four horizons}
+\label{app:price}
+\paragraph{Protocol.} An internal contract, not publicly registered, fixed the cells, methods, seeds, questions,
+predictions and the wording for each outcome before any evaluation cell ran. The results of a first, exploratory comparison on the same populations, with one price, two horizons and batches sized by a formula, were known, so this is a planned repetition on new streams and
+not a blind test. Before the contract, this code had run only on LinearRisk, and of the other populations we had computed only
+their risk curves.
+
+\paragraph{Design.} The cells are the five real pools at $\eps=3\%$ with $c\in\{.1,.3,1\}$ and TicketRouter at
+$5\%$ with $c=.1$. TicketRouter at the other two prices belongs to E3, where we run no new method. Some threshold
+is unsafe in $\LpCells$ of these cells. The supplement reports CLINC150/BGE, where every threshold is safe, and
+LinearRisk at $\eps=3\%$, a control. Each cell has $400$ streams of $3\cdot10^6$ items, and all methods, prices and
+horizons share them. A batch labels the first $n$ items of the stream, with $n$ on a grid of ratio $2^{1/4}$ from
+$500$ to $T/2$. The first $200$ streams choose its size and, where each side uses its cheapest test, the test of each side. Every ratio comes from the other $200$, so no ratio
+profits from these choices, and the intervals are conditional on them. The 95\% intervals are percentile intervals of $10{,}000$ bootstrap samples of whole streams,
+paired across methods.
+
+\paragraph{Tests on the two sides.} In the two main comparisons both sides use the dyadic e-process of \AC, with
+union or with FS. Full feedback evaluates it after every block and a batch once. The binomial comparison gives full
+feedback an exact test at $500\cdot2^i$ items at level $\delta/((i+1)(i+2))$, and the batch one test at level $\delta$.
+A fourth comparison lets each side use its cheapest test, and a fifth sets the binomial batch against the
+e-process, as the first comparison did. The main grid has $K=2{,}000$ thresholds, since \cref{thm:upper} asks for
+$K\ge\sqrt T$. The default $K=200$ loses up to $\LpGridCoarseHi$ points of coverage to the grid on both sides,
+which hides part of the price.
+
+\paragraph{Results.} With the same test on both sides and the best batch size, hiding the labels raised the cost in
+all $\LpCells$ cells with an unsafe threshold, at every horizon from $10^5$ to $3\cdot10^6$ (\cref{tab:lp-main}; the supplement has every cell).
+The batch costs $\LpBothALo$ to $\LpBothAHi$ times as much as full feedback at $T=10^5$ and $\LpBothDLo$ to $\LpBothDHi$
+times at $3\cdot10^6$, and all $\LpAll$ intervals lie above $1$. The factor grew with $T$ in every cell. The slope of
+its logarithm in $\log T$ is $\LpBothSlopeLo$ to $\LpBothSlopeHi$, with all $\LpBothRising$ intervals above $0$, but
+four horizons do not test the exponents. The default grid gives the same two answers, with ratios of $\LpCoarseALo$
+to $\LpCoarseAHi$ and $\LpCoarseDLo$ to $\LpCoarseDHi$.
+
+\begin{table}[!htbp]
+\centering\scriptsize\renewcommand{\arraystretch}{0.9}
+\caption{Ratio of the cost of the best batch to the cost of full feedback: smallest to largest, and in parentheses the number of cells whose 95\% interval lies above $1$. Slope (top part only): range for the log ratio in $\log T$ ($K=2{,}000$). The same e-process means that e-process on both sides, and the cheapest test is the best test. Top: the $\LpCells$ cells that we ran first. Bottom: all $\LhCells$ cells, with the two populations added later. The rows on constant rates put such audits in the
+place of the batch, against full feedback with FS and the same e-process.}
+\label{tab:lp-main}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lccccc}
+\toprule
+Comparison & $T=10^5$ & $T=3\cdot10^5$ & $T=10^6$ & $T=3\cdot10^6$ & Slope\\
+\midrule
+\inputrows{results/tables/lp_main.tex}
+\midrule[\heavyrulewidth]
+\inputrows{results/tables/lh_main.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+The price is smaller when each side uses its cheapest test: $\LpBestALo$ to $\LpBestAHi$ times at $T=10^5$ and
+$\LpBestDLo$ to $\LpBestDHi$ times at $3\cdot10^6$. It is then clear in only $\LpBestAClear$ of $\LpCells$ cells at $10^5$,
+and in all of them from $3\cdot10^5$ on. At $10^5$ the batch is clearly the cheaper side in $\LpBestBelow$ cells,
+CivilComments and TicketRouter at $c=.1$.
+
+\paragraph{Where the cost goes.} The cost of the batch splits into the label fee, the coverage
+lost to certification and the coverage lost to the grid. We added this split and the differences in points after the
+contract, before reading any result. The fee is $\LpShareLo$ to $\LpShareHi\%$ of the cost of the batch. The price is not only the fee: the lost coverage alone clearly exceeds the whole cost
+of full feedback in $\LpCovAlone$ of $\LpAll$ comparisons. The batch costs $\LpDiffALo$ to $\LpDiffAHi$ points more than
+full feedback at $T=10^5$ and $\LpDiffDLo$ to $\LpDiffDHi$ points more at $3\cdot10^6$, clearly above $0$ in every
+comparison.
+
+\paragraph{Constant audit rates.} The last rows of the top part of \cref{tab:lp-main} audit automated items at a rate that does not
+change, with the e-process of full feedback. Rate $.05$ costs $\LpRateALo$ to $\LpRateAHi$ times as much as full feedback
+at $T=10^5$ and $\LpRateDLo$ to $\LpRateDHi$ times at $3\cdot10^6$. The best of seven rates from $.0125$ to $.8$, chosen for
+each cell and horizon like the batch size, costs $\LpRateBestALo$ to $\LpRateBestAHi$ and $\LpRateBestDLo$ to
+$\LpRateBestDHi$ times as much. With the schedule and the bets that \citet{yu2026bpac} use in their experiments, rate $.7$ for
+$200$ rounds, then $.05$, and one bet per threshold, the factors are $\LpBetALo$ to $\LpBetAHi$ and $\LpBetDLo$ to
+$\LpBetDHi$. In each of the $\LpCells$ cells, at $10^5$ and at $3\cdot10^6$, all three cost more than the best FS
+batch. Over all $\LhCells$ cells of \cref{tab:price-main} the last of the three costs $\XbBpacDLo$ to $\XbBpacDHi$ times as much as that batch at $3\cdot10^6$. These rows follow B-PAC but are not B-PAC: our budget applies to the automated region, the
+sequence starts at $k_0$, thresholds are updated once per block and a certified threshold stays certified.
+
+\paragraph{Safety.} The largest count of unsafe streams over all methods, both grids, all cells and horizons is
+$\LpUnsafeMax$ of $200$, for binomial batches on CLINC150/TF-IDF. This is $\LpUnsafePct\%$, above $\delta=5\%$, with
+95\% Clopper-Pearson interval $[\LpUnsafeLo\%,\LpUnsafeHi\%]$, and the largest of many counts.
+
+\paragraph{Two harder populations, added later.} The design leaves out TicketRouter at $\eps=3\%$ and TicketWorkflow, where the sizing rules
+of \cref{app:e2} miss by most. We ran them after reading the results above, with the same design, new
+seeds and a contract written before the run. The prices are $.1$ and $1$, since $c=.3$ belongs to E3 on both. This
+code counts binary losses, so an item of TicketWorkflow with loss $\frac12$ gets a fair coin at each draw, which leaves $\Phi$, $\tau^\star$
+and $\kappa$ as they are.
+
+With the same e-process on both sides, the batch costs clearly more in all four cells from $T=10^6$ on, and the ratio grows with $T$ in all eight
+comparisons (cells in the supplement). On TicketRouter at $c=.1$ the batch is clearly the cheaper side at $10^5$ with both tests, at $3\cdot10^5$ with FS, and up
+to $10^6$ when each side uses its cheapest test. Of the $\LhPredictions$ predictions in this contract $\LhHeld$ held. The one that failed asked for at least six of the
+eight ratios at $10^6$ to lie between $2.2$ and $7.3$, the range over the first $\LpCells$ cells. Five do, and the other three are smaller. The largest count of unsafe
+streams is $\LhUnsafeMax$ of $200$, for binomial batches. \Cref{tab:price-main} and the lower part of \cref{tab:lp-main} cover all $\LhCells$ cells. The other ranges in this section are over the first $\LpCells$.
+
+\paragraph{Predictions.} Of the $\LpPredictions$ predictions in the contract of the first $\LpCells$ cells $\LpHeld$ held. The one that failed is about
+the growth. If a test loses $\sqrt{2\eps\ell/n}/\kappa$ of coverage after $n$ labels, as in \cref{app:e2}, the ratio with
+the best size is about $.945\,(c\kappa/\sqrt{2\eps\ell})^{1/3}\,T^{1/6}$. We therefore expected a median slope between
+$.12$ and $.20$, and it is $\LpSlopeMed$. The ratios are $\LpRelLo$ to $\LpRelHi$ times the formula over all horizons and $\LpRelDLo$ to $\LpRelDHi$ times at $3\cdot10^6$, so we do not read the slopes as
+estimates of an exponent.
+
+\subsection{A policy that knows neither $T$ nor $\kappa$}
+\label{app:policy-run}
+\paragraph{Protocol.} An internal contract, not publicly registered, fixed the cells, methods, seeds, questions,
+predictions and the wording for each outcome before any evaluation run, and the analysis code was committed before any
+result existed. The costs of batches and of full feedback on these populations were known (\cref{app:price}). The policy of
+\cref{thm:main-upper} had run only on one step population, as a numerical check of its proof.
+
+\paragraph{Design.} The cells and horizons are those of \cref{app:price}, with $200$ new streams of $3\cdot10^6$ items
+per cell. Every row certifies with the e-process of \AC and a union bound. The rows differ in how they buy
+labels, in the weight of the evidence before automation starts and, for the restarts, in the grid and the level of each epoch. The first $100$ streams choose the size of the best batch, every cost comes from the other $100$, and unsafe
+streams are counted on all $200$. Thresholds are updated every $100$ rounds in epochs shorter than $2^{17}$ and every
+$1{,}000$ rounds in longer ones. The rows are:
+(i) \cref{alg:restart} as stated.
+(ii) The same epochs, certificates and slope estimate with first-order constants. With $\ell=\log(K_j/\delta_j)$, epoch
+$j$ has audit scale $(\sqrt{\eps\ell/3}/(c\hat\kappa_j))^{2/3}$ and resolution $\sqrt{2\eps\ell/Q_j}$, and evidence has weight one
+while every item is deferred. This rule is $\delta$-safe, because the safety proof of \cref{thm:adaptive} allows any audit
+rate chosen from the past and \cref{thm:acplus} allows the weight. We have not proved its rate and do not recommend it.
+(iii) \AC in a single epoch with $K=2{,}000$ and the scale $\gamma_H$ at $\hat\kappa=.2$, with weight $q_t$ throughout or
+weight one before automation starts.
+(iv) Batches that know $T$: the best size, and $n_H$ with $\hat\kappa=.2$.
+
+\paragraph{Results.} The policy of \cref{thm:main-upper} is within a factor of two of the best batch in no cell and at no horizon
+(\cref{tab:ap-main}). Its cost per round is lower at $3\cdot10^6$ than at $10^5$ in all $\ApFalls$ cells, but that of the batch falls more, so the factor
+is larger there in every cell. The bound says nothing at these horizons (\cref{app:restart}), so the run neither contradicts nor supports the rate. With first-order constants the
+factor is within two in $\ApFoDIn$ of $\LpCells$ cells at $3\cdot10^6$. By our contract the paper therefore makes no claim that this policy is close to the best batch.
+
+\AC in one epoch with weight one before automation stays within a factor of two of the best batch in all cells at every horizon, a claim that we had not planned (\cref{app:guess} tests it).
+
+On CLINC150/BGE, where every threshold is safe, the policy of \cref{thm:main-upper} costs $\ApThmSafeLo$ to $\ApThmSafeHi$ points at $3\cdot10^6$, and $\ApFoSafeLo$ to
+$\ApFoSafeHi$ with first-order constants. No stream used an unsafe threshold in any method, cell or horizon (of $200$ per cell, 95\% upper limit
+$\ApUnsafeHi\%$). All five predictions about this part held, and
+$\ApHeld$ of the $\ApPredictions$ of the whole contract. The three that failed are about growth (\cref{app:growth}).
+
+\begin{table}[!htbp]
+\centering\scriptsize\renewcommand{\arraystretch}{0.8}
+\caption{Cost divided by the cost of the best batch, over the $\LpCells$ cells with an unsafe threshold: smallest to
+largest, and in parentheses the number of cells within a factor of two. All rows use a union bound and the same kind of e-process.}
+\label{tab:ap-main}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lcccc}
+\toprule
+Rule & $T=10^5$ & $T=3\cdot10^5$ & $T=10^6$ & $T=3\cdot10^6$\\
+\midrule
+\inputrows{results/tables/ap_main.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{One run of \AC with a wrong guess of $\kappa$}
+\label{app:guess}
+\paragraph{Protocol.} The row for \AC with weight one in \cref{tab:ap-main} was cheap, but its guess $\hat\kappa=.2$ lies within a factor
+of two of every slope there. This run asks how much a worse guess costs. An internal contract fixed it in advance, as in \cref{app:price}. The pools are not new, so this is a sensitivity analysis and not a blind test.
+
+\paragraph{Design.} The rule is \cref{alg:ac} with $K=2{,}000$, bets $2^{-1},\dots,2^{-20}$, a union bound and the scale $\gamma_H$ of \cref{prop:gammaH}, that is
+$(\sqrt{\eps\ell/3}/(c\hat\kappa))^{2/3}$ with $\ell=\log(K/\delta)$. We set $\hat\kappa=m\kappa$ with $m\in\{\frac1{10},\frac15,1,5,10\}$, where $\kappa$ is the slope of $\Phi$ on
+the pool in the slice of width $.05$ below $\tau^\star$ ($\GsKappaLo$ to $\GsKappaHi$). A deployed learner does not know it. The cells are the $\GsCells$ of
+\cref{tab:price-main}, with $200$ new streams of $3\cdot10^6$ items each. \Cref{thm:one-run} covers
+this rule with $N=4\cdot10^6$ and $B=1{,}000$. Its safety part holds on the pools, and its regret part assumes A2 and A3. The best batch uses the same streams, e-process and union bound. The first $100$ streams choose the size of the batch, every cost and paired interval comes from the other
+$100$, and unsafe streams are counted on all $200$. Thresholds are updated every $100$ rounds up to round $2^{17}$ and every $1{,}000$ rounds after it.
+
+\paragraph{Results.} With the right guess one run costs $\GsOneBALo$ to $\GsOneBAHi$ times as much as the best batch at $T=10^5$ and $\GsOneBDLo$ to $\GsOneBDHi$ times at
+$3\cdot10^6$ (\cref{tab:gs-ratio}). It is clearly cheaper than the batch in one cell and horizon, TicketRouter at $\eps=3\%$ and $c=1$ at $10^5$. Relative to the right guess, the cost at $3\cdot10^6$ is $\GsLowTenLo$ to $\GsLowTenHi$ times as high at $\hat\kappa=\kappa/10$, $\GsLowFiveLo$ to $\GsLowFiveHi$ at $\kappa/5$, $\GsHighFiveLo$ to
+$\GsHighFiveHi$ at $5\kappa$ and $\GsHighTenLo$ to $\GsHighTenHi$ at $10\kappa$. The first-order factors $\frac13(2x^{1/3}+x^{-2/3})$ of \cref{cor:kappa} are $1.86$, $1.36$, $1.25$ and $1.51$. A guess that is too low by a factor of
+$10$ is dearer than one that is too high by $10$ in all $\GsLowDearer$ cells there. No stream of any guess used an unsafe threshold.
+
+\paragraph{Predictions.} $\GsHeld$ of the $\GsPredictions$ predictions held, among them at most three times the best batch with every guess at $3\cdot10^6$. The
+one that failed said that a guess off by $10$ costs at most twice the right guess from $10^6$ on. In $\GsMiss$ cells, all on Banking77/BGE at $\hat\kappa=\kappa/10$ and $T=3\cdot10^6$, it costs slightly more.
+
+\paragraph{The scale of the theorem.} The scale $\gamma_H$ comes from a first-order formula. A later run, again with its own contract, uses exactly the constants of \cref{thm:body-upper}(a): $N=4\cdot10^6$, $K=2{,}000\ge\sqrt N$, $J=20\ge\frac12\log_2N$ and $\gamma=(3.5(\eps\lbar)^{1/2}/(c\hat\kappa))^{2/3}$ with $\lbar=\log(4KN^3J/\delta)$, which is $\PsScaleHi$ times $\gamma_H$. Everything else is as above, with $200$ new streams per cell. The pools and the result for $\gamma_H$ were known, so this is not a blind test either.
+With the right guess it costs $\PsBALo$ to $\PsBAHi$ times as much as the best batch at $T=10^5$ and $\PsBDLo$ to $\PsBDHi$ times at $3\cdot10^6$ (\cref{tab:ps-ratio}), and $\PsHDLo$ to $\PsHDHi$ times as much there as with $\gamma_H$. Audit fees are $\PsFeeLo\%$ to $\PsFeeHi\%$ of this cost at $3\cdot10^6$: the theorem buys more labels than these pools need. For the same reason a guess that is ten times too large, which lowers the scale, costs less here than the right one, and a guess that is ten times too small costs $\PsLowDLo$ to $\PsLowDHi$ times as much as the best batch.
+With the right guess the rule is cheaper than deferring every item in all $\GsCells$ cells at all four horizons, although the bound says so only from $T=\BhOneLo\cdot10^7$ to $\BhOneHi\cdot10^9$ on, depending on the cell (with $\rho=.05$). With $\hat\kappa=\kappa/10$ it is dearer than full deferral in $\PsLowDeferWorseA$ cells at $10^5$ and in none later. No stream used an unsafe threshold (of $200$ per cell, 95\% upper limit $\PsSafeHi\%$). $\PsHeld$ of $\PsPredictions$ predictions held, among them at most three times the cost with $\gamma_H$ at $3\cdot10^6$.
+
+\begin{table}[!htbp]
+\centering\scriptsize\renewcommand{\arraystretch}{0.9}
+\caption{Cost of one run of \cref{alg:ac} divided by the cost of the best batch, smallest to largest over the $\GsCells$ cells. All use union and the
+same e-process.}
+\label{tab:gs-ratio}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lcccc}
+\toprule
+Guess & $T=10^5$ & $T=3\cdot10^5$ & $T=10^6$ & $T=3\cdot10^6$\\
+\midrule
+\inputrows{results/tables/gs_main.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\scriptsize\renewcommand{\arraystretch}{0.9}
+\caption{As \cref{tab:gs-ratio}, on new streams, for the scale of \cref{thm:body-upper}(a). First row: the scale $\gamma_H$ on the same streams.}
+\label{tab:ps-ratio}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lcccc}
+\toprule
+Scale and guess & $T=10^5$ & $T=3\cdot10^5$ & $T=10^6$ & $T=3\cdot10^6$\\
+\midrule
+\inputrows{results/tables/ps_main.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Rules that one can run}
+\label{app:runnable}
+\paragraph{Protocol.} Here each rule pays for every label that it buys, pilots and first batches included. Deferral labels are free, as in \cref{sec:setting}, and the audit rules and the B-PAC schedule use them as evidence. The batches do not. Again an internal contract fixed rules, cells, seeds, analysis, predictions and wording before any evaluation cell ran. The batch and
+B-PAC rules had run on these pools before, and we designed the rules that start from a batch after seeing those results.
+
+\paragraph{Rules.} All use $K=2{,}000$ and $\delta=.05$. Four know at most a cap on $T$ and audit at $q_t=\min\{1,\gamma_Ht^{-1/3}\}$ (with union, $\gamma_H$ is about $\XbScale$ times smaller than the scale of \cref{thm:body-upper}(a)). \emph{Pilot, then \cref{alg:ac}} buys $1{,}000$ labels, takes $\hat\kappa$ from the plug-in
+rule of \cref{app:e2}, on the $200$ score bins used there and not on the $2{,}000$ thresholds, and discards them. \emph{Batch first} buys $5{,}000$ labels and follows \cref{prop:start}, and these labels also give $\hat\kappa$. Each runs with union and with FS from $k_0=K/4$. We compare them with a batch of $4{,}800$ labels (planned as $5{,}000$, as \cref{tab:rr} still calls it, but $4{,}800$ is the closest size that we store) with a binomial FS test, with the schedule and bets of B-PAC as in \cref{app:price}, and, for $T$ known, with a binomial batch of
+$n_H$ labels (\cref{prop:gammaH}) with $\hat\kappa=.2$ or with the pilot. The reference is the best batch over three tests and all sizes, found on the first $100$ streams at no charge.
+
+\paragraph{Cells.} We use the $\RrCells$ cells of \cref{tab:price-main} and $\RrNew$ cells at $\eps=4\%$, on its pools except TicketWorkflow, with $c\in\{.1,1\}$. We had never run this budget, but the pools are the same, so this is not a
+blind test. Each cell has $200$ new streams that all rules share. Costs come from the last $100$.
+
+\paragraph{Results.} \Cref{tab:rr} has the ratios. The batch of $4{,}800$ labels has a lower mean cost than the five other rules without $T$ in $\RrFixBothA$, $\RrFixBothB$, $\RrFixBothC$ and $\RrFixBothD$ of the $\RrCells$ cells at the four horizons. On TicketRouter at $3\%$ its FS test certifies nothing in $\RrFixNone$ of $200$ streams, and these cells give its largest ratios. At $3\cdot10^6$ the run that starts from a batch with FS is cheaper in $\RrStartWonD$ cells, $\RrStartWonOne$ of them among the $\RrOne$ with $c=1$. There fees are at most $\RrFeeFixHi\%$ of the cost of the batch and $\RrFeeStartLo\%$ to $\RrFeeStartHi\%$ of the cost of that run. FS left full deferral later than union in $\RrFsLater$ of $\RrFsStreams$ streams, with similar medians, and ended below it in $\RrFsLower$ of $\RrFsRuns$ runs. The largest count of unsafe streams is $\RrUnsafeOwn$ of $200$ for the four audit
+rules, $\RrUnsafeBpac$ for B-PAC and $\RrUnsafeBatch$ for the batches. No 95\% interval of these counts lies above $\delta$. At $\eps=4\%$ the batch of $4{,}800$ labels costs at most $\RrFixNDHi$ times as much as the best one.
+
+\paragraph{Predictions and wording.} All $\RrPredictions$ predictions held, among them that the run that starts from a batch with FS stays within $2.5$ times the best batch at $3\cdot10^6$ and is dearer than the batch of $4{,}800$ labels in most of the
+$\RrCells$ cells at $10^5$ but cheaper in most at $3\cdot10^6$. Two conditions for a recommendation failed. The run that starts from a batch had to stay within
+$1.5$ times the batch of $4{,}800$ labels, and it reaches $\RrStartFixM$. The formula $n_H$ had to stay within $1.25$ times the best batch from $10^6$ on, and it reaches $\RrNhMCHi$ on
+TicketRouter at $3\%$ with $c=1$ and $T=10^6$, so we do not offer it. 
+
+\paragraph{Where the cost comes from (counted after the run).} \Cref{tab:cp} splits the costs into fees and lost coverage. At the scale $\gamma_H$, fees are a third of the first-order cost, which is what balances them against the lost coverage (\cref{prop:gammaH}(b)). With the pilot counted as a fee, \cref{alg:ac} with union spends $\CpFeeULo\%$ to $\CpFeeUHi\%$ of its cost on fees from $T=10^6$ on, and $\CpFeeFLo\%$ to $\CpFeeFHi\%$ with FS. At $10^5$ the shares are as low as $\CpFeeShort\%$, since full deferral before the first certificate makes up $\CpStartLo\%$ to $\CpStartHi\%$ of the cost there, against at most $\CpStartLate\%$ at $3\cdot10^6$.
+The audit rate of the B-PAC schedule is constant after its warm-up. From $T=3\cdot10^5$ to $3\cdot10^6$ its fee per round grows by a factor of $\CpBpacGrowLo$ to $\CpBpacGrowHi$, while that of \cref{alg:ac} with union falls to $\CpAcGrowLo$ to $\CpAcGrowHi$ of its value ($10^{-1/3}$ is $.46$). The schedule costs more than \cref{alg:ac} with union after a pilot in $\CpBpacDearA$, $\CpBpacDearB$, $\CpBpacDearC$ and $\CpBpacDearD$ of the $\RrCells$ cells at the four horizons. The two also differ in their bets, so this does not measure the schedule alone. \Cref{app:price} has constant rates with our e-process, against full feedback and the best batch.
+
+\begin{table}[!htbp]
+\centering\scriptsize\renewcommand{\arraystretch}{0.9}
+\caption{Fees plus lost coverage, in points, each a median over the $17$ cells. In parentheses, for the four audit rules only, the part of the lost coverage before the first certificate, when every item is deferred. The records do not hold it for the B-PAC schedule.}
+\label{tab:cp}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+ & $T=10^5$ & $T=3\cdot10^5$ & $T=10^6$ & $T=3\cdot10^6$\\
+\midrule
+\inputrows{results/tables/cp_main.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The same pilot for a batch and for audits (counted after the run).} The batch of $n_H$ labels knows $T$. With $\hat\kappa=.2$ it is cheaper than the four audit rules and the B-PAC schedule in $\RrNhWonA$, $\RrNhWonB$, $\RrNhWonC$ and $\RrNhWonD$ of the $\RrCells$ cells at the four horizons, and with $\hat\kappa$ from a pilot of $1{,}000$ labels, whose price it pays, in $\RrPilotWonA$, $\RrPilotWonB$, $\RrPilotWonC$ and $\RrPilotWonD$. In the second form it costs at most $\RrPilotLate$ times as much as the best batch from $10^6$ on and at most $\RrPilotShort$ times at the shorter horizons. One run of \cref{alg:ac} after the same pilot, with union or with FS, costs $\RrPilotLo$ to $\RrPilotHi$ times as much as this batch from $10^6$ on. The two sides differ in more than how they buy: the batch knows $T$ and uses a binomial test, while the audit rules know a cap on $T$ and use an e-process, which allows a look at every round.
+
+\paragraph{The same pilot and the same test.} A further study separates the test from the other two differences, with $400$ new streams in each of the $17$ cells and predictions fixed before the run. The pools and closely related ratios were known, so this is not a blind test. Five rules pay for one pilot of $1{,}000$ labels, which only sets $\hat\kappa$: \cref{alg:ac} at the scale $\gamma_H$ of \cref{prop:gammaH}, with union or FS, a batch of $n_H$ labels with the same e-process, with union or FS, and a batch of $n_H$ labels with the binomial FS test. Batch sizes are rounded to the closest one that we store. \Cref{tab:mp} has the results. All $\MpPredictions$ predictions held.
+
+With the same e-process and union bound, audits cost $\MpUDLo$ to $\MpUDHi$ times as much as the batch at $3\cdot10^6$ (median $\MpUDMed$), and with FS $\MpFDLo$ to $\MpFDHi$ times (median $\MpFDMed$). The medians are a little below the $1.31$ of \cref{prop:gammaH}, which leaves out the coverage lost before the first certificate and the price of the pilot. At $10^5$ audits are clearly cheaper in $\MpUABelow$ cells with union and in $\MpFABelow$ with FS, all with $c=1$ except TicketRouter at $3\%$ with $c=.1$ and FS. TicketRouter at $3\%$ with $c=1$ stands out, since the e-process batch often certifies nothing there (with FS in $\MpOddNone$ of $400$ streams at $10^6$). With union, audits cost $\MpOddA$, $\MpOddB$, $\MpOddC$ and $\MpOddD$ times as much there at the four horizons, and with FS they are clearly cheaper at every horizon. The e-process batches certify nothing in up to $\MpNoneU$ (union) and $\MpNoneF$ (FS) of $400$ streams of a cell and the binomial batch in up to $\MpNoneB$. Audits, which can go on buying, always certify something.
+
+Changing the test of the batch from an e-process with union to a binomial test with FS, and its size with it, saves more than changing how labels are bought. With FS on both sides, where the size is the same, the e-process still costs a median of $\MpSCMed$ times as much at $10^6$. With the binomial test the batch costs up to $\MpBestC$ times as much as the best batch at $10^6$, on TicketRouter at $3\%$ with $c=1$, against at most $\RrPilotLate$ in the earlier run. The binomial test looks once, at a size fixed in advance, and in up to $\MpUnsafeB$ of $400$ streams of a cell it admits an unsafe threshold, against $\MpUnsafeAudit$ for the audits and $\MpUnsafeSame$ for the e-process batches. No 95\% interval of these counts lies above $\delta$. We do not name a default rule.
+
+\begin{table}[!htbp]
+\centering\scriptsize\renewcommand{\arraystretch}{0.9}
+\caption{Five rules after the same paid pilot. \emph{Top:} ratio of mean costs, smallest to largest over the $17$ cells, with the median in parentheses and in brackets the numbers of cells whose 95\% interval lies above and below one. \emph{Bottom:} median fee (with the pilot) plus median lost coverage, in points. In parentheses, out of $400$ streams and largest over the cells: first the streams that certify nothing, then those that use an unsafe threshold.}
+\label{tab:mp}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+ & $T=10^5$ & $T=3\cdot10^5$ & $T=10^6$ & $T=3\cdot10^6$\\
+\midrule
+\inputrows{results/tables/mp_main.tex}
+\midrule
+\inputrows{results/tables/mp_rules.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{First labels from deferred rounds.} The batches above are bought. A learner can instead defer every item in the first $n$ rounds and learn from these $n$ free labels (explore-then-commit, \cref{prop:offline}). Each such round costs the best safe coverage $C^\star$ and no fee, so a batch of $n$ labels that loses $D$ per round afterwards costs $C^\star n+(T-n)D$ in place of $cn+TD$. On the pools of these cells $C^\star$ is $\BtStarLo$ to $\BtStarHi$, so among our prices this pays only at $c=1$. There, on the streams of the study below and over the four horizons, the best batch from deferred rounds costs $\BtFirstOneLo$ to $\BtFirstOneHi$ times as much as the best bought batch. The binomial batch of $n_H$ labels with its pilot costs $\BtFirstFormLo$ to $\BtFirstFormHi$ times as much as when it is bought, and over all four batches of that study the range is $\BtFirstTestsLo$ to $\BtFirstTestsHi$.
+If the pilots of both sides also come from deferred rounds, audits cost $\BtFirstMixLo$ to $\BtFirstMixHi$ times as much as the batch with the same mixture and union, $\BtFirstMixFLo$ to $\BtFirstMixFHi$ times with FS, and audits with union cost $\BtFirstBinLo$ to $\BtFirstBinHi$ times as much as the binomial batch. At $c\le.3$ the best batch from deferred rounds costs $\BtFirstLowLo$ to $\BtFirstLowHi$ times as much as the best bought one. The ranges for the best batch had been computed on the streams of \cref{tab:mp} before the contract of the study below was fixed, and the code that repeats them on its streams was written after its run.
+
+\paragraph{Other bets, starts and ties.} Two choices in the comparisons above could favor one side: the mixture of bets in the e-process and the point $k_0=K/4$ from which the fixed sequence starts. A last study changes them, with $400$ new streams per cell, the same pilot, scale $\gamma_H$ and sizes $n_H$, and predictions fixed before the run. The ratios with the mixture and a short development run were known, so this is not a blind test. \Cref{tab:bt} has the results.
+
+The \emph{plug-in bet} replaces the mixture by one bet per threshold, computed from earlier blocks as in \ACtwo (\cref{app:algorithm}), for the audits and for the e-process batch, which updates it every $100$ labels. Of $\BtPredictions$ predictions, $\BtHeld$ held. The one that failed said that at $10^6$ this bet lowers the cost of audits with union by $3\%$ to $20\%$ in the median cell and clearly in at least nine cells. The median ratio there is $\BtBetUCMed$, clearly above one in $\BtBetUCAbove$ cells and below in $\BtBetUCBelow$. With FS the bet does save (median $\BtBetFCMed$). For the batch it is dearer in every cell from $10^6$ on, but at $10^5$ clearly cheaper in all six cells with $c=1$.
+
+With union on both sides, the bet changes little: audits cost a median of $\BtMixUCMed$ times as much as the batch at $10^6$ with the mixture and $\BtSameUCMed$ with the plug-in bet, and at $3\cdot10^6$ they are clearly dearer in all $\BtSameUDAbove$ cells. At shorter horizons they are clearly cheaper in one to four cells, all with $c=1$. With FS on both sides the bet matters. The median at $10^6$ falls from $\BtMixFCMed$ to $\BtSameFCMed$, and the price decides: audits are clearly dearer in all $\BtSameFCAbove$ cells with $c=.1$ and clearly cheaper in all $\BtSameFCBelow$ with $c=1$. At $3\cdot10^6$ they are dearer in $\BtSameFDAbove$ cells and cheaper in $\BtSameFDBelow$. If each side uses the bet that is better for it with FS at long horizons (chosen after the run: plug-in for audits, the mixture for the batch), the median is $\BtOwnFCMed$ at $10^6$, clearly above one in $\BtOwnFCAbove$ cells and below in $\BtOwnFCBelow$, and $\BtOwnFDMed$ at $3\cdot10^6$, clearly above one in $\BtOwnFDAbove$.
+So with union the mixture does not explain why the batch wins, and with FS it explains part of it. The binomial batch is clearly cheaper than the audits with either bet, with union or FS, in all $\BtBinWonC$ cells at $10^6$.
+
+The \emph{start} matters most on TicketRouter at $3\%$. There the slack at $\tau=\frac18$, $\frac14$ and $\frac12$ is only $\BtSlackEight$, $\BtSlackFour$ and $\BtSlackTwo$ per $1{,}000$ items, and $5{,}000$ labels with the binomial FS test certify nothing in $\BtNoneEight$, $\BtNoneFour$ and $\BtNoneTwo$ of $400$ streams. A start at $\frac12$ would cut their cost to $\BtFixTwoLo$ to $\BtFixTwoHi$ of that from $\frac14$, so the largest entries of the batch of $4{,}800$ labels in \cref{tab:price-main} depend on the start, although they would stay the largest. In the other cells the start changes the binomial batch of $n_H$ labels and the audits by at most $\BtStartOther\%$ from $10^6$ on, but a start at $\frac18$ makes $5{,}000$ labels cost up to $\BtFixOther$ times as much. We fixed $\frac14$ before any run and keep it. Audits always certify something, from every start.
+
+The raw scores of TicketRouter have \emph{ties}, broken by one random order. With ten other orders, $50$ streams each, the binomial batch of $n_H$ labels is the cheapest at $10^6$, then come audits with union, then $5{,}000$ labels, in $\BtTiesLow$ of $10$ orders at $c=.1$ and in $\BtTiesOne$ of $10$ at $c=1$. The $5{,}000$ labels certify nothing in $\BtTiesNoneLo$ to $\BtTiesNoneHi$ of $50$ streams, depending on the order. The largest count of unsafe streams in the $17$ cells is $\BtUnsafeAudit$ of $400$ for the audits and $\BtUnsafeBatch$ for the batches, and no 95\% interval lies above $\delta$.
+
+\begin{table}[!htbp]
+\centering\scriptsize\renewcommand{\arraystretch}{0.9}
+\caption{Other bets (top) and other starts of the fixed sequence (bottom): ratio of mean costs, smallest to largest over the $17$ cells, with the median in parentheses and in brackets the numbers of cells whose 95\% interval lies above and below one. The batches have $n_H$ labels unless $5{,}000$ is stated. The pair in the fifth row was chosen after the run.}
+\label{tab:bt}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+ & $T=10^5$ & $T=3\cdot10^5$ & $T=10^6$ & $T=3\cdot10^6$\\
+\midrule
+\inputrows{results/tables/bt_bets.tex}
+\midrule
+\inputrows{results/tables/bt_starts.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{A larger batch (exploratory, after the run).} The records hold batches of $\RrSizes$ sizes at $3\cdot10^6$. With FS, $\RrLaterSize$ labels are cheaper than the four audit rules and the B-PAC schedule in all $\RrAll$ cells at $10^6$ and at $3\cdot10^6$, and cost at most $\RrLaterCHi$ times as much as the best batch at both. No other size does this, although the two next to it miss one cell each. At $10^5$ and $3\cdot10^5$ these labels beat every audit rule in only $\RrLaterWonA$ and $\RrLaterWonB$ cells, and cost up to $\RrLaterAHi$ times as much as the best batch. So the wins of the run that starts from $5{,}000$ labels at $3\cdot10^6$ show that such a batch is small for that horizon, not that audits pay there.
+
+\paragraph{One rule for all horizons (exploratory, after the run).} If the same rule must serve all four horizons, its largest factor over the best batch matters. It is $\RrAllStart$ over the $\RrAll$ cells for the run that starts from a batch with FS. With hindsight, the best single batch size reaches $\RrAllSize$ and the best batch of $n_H$ labels, computed for one horizon with $\hat\kappa=.2$, reaches $\RrAllForm$. In the median cell the first two are equal ($\RrAllMedLo$) and the third reaches $\RrAllMedHi$.
+
+\begin{table}[!htbp]
+\centering\scriptsize\renewcommand{\arraystretch}{0.9}
+\caption{Cost divided by the cost of the best batch, smallest to largest over the $\RrCells$ cells of \cref{tab:price-main}. In parentheses: cells where the rule is cheaper than
+the batch of $4{,}800$ labels. The last two rows know $T$. The supplement has the cells at $\eps=4\%$.}
+\label{tab:rr}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lcccc}
+\toprule
+Rule & $T=10^5$ & $T=3\cdot10^5$ & $T=10^6$ & $T=3\cdot10^6$\\
+\midrule
+\inputrows{results/tables/rr_main.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\subsection{A controlled study of links}
+\label{app:link-control}
+\paragraph{Protocol.} The populations here are built by us, so that the link is known to hold or to fail. They illustrate \cref{thm:main-link,thm:body-link} and say nothing about real scores. An internal contract, not publicly registered, fixed them,
+the rules, seeds, predictions and wording before the run. Trial runs with $20$ streams on two families had been seen.
+
+\paragraph{Populations.} The score takes $2{,}000$ equally likely values and the risk is $a+bv+s(1-v/.3)_+$, with binary losses. The families $(\eps,a,b)$ are $(.2,.04,.64)$, $(.2,.08,.60)$ and $(.1,.02,.32)$.
+At $s=0$ the risk is a line. With $s\in\{.01,.02,.03\}$ only the risk of the easiest $30\%$ changes. Once the threshold is above $.3$, the four populations of a family have the same deferral labels but different safe limits.
+
+\paragraph{Rules.} \textsc{Link}$(\xi)$ of \cref{app:explicit}, with sums over the score values for the integrals and the sharper $\sup|h|$ for $H_u$, buys no label. Its weights $g_u$ solve the two linear equations $\sum_{v>u}g_u(v)\ell(v)=\sum_{v\le u}\ell(v)$ for $\ell=1$ and $\ell(v)=v$, so \eqref{eq:link-mean} holds exactly for these scores. They can be solved as long as two score values lie above $u$, which was so in every run. \Cref{alg:ac} runs with union, audit scale $\gamma_H$ and the true slope as the guess. The best batch and full feedback
+are as in \cref{sec:experiments}, with union. All use $K=2{,}000$, $J=14$ and $\delta=.05$, and thresholds move after each block of $\max\{50,.03t\}$ rounds. Each cell has $200$ streams of $10^8$ items per rule, and the size of the best batch comes from $200$ others. The standard error of each mean cost is at most $\BtLinkSe\%$ of the mean.
+
+\paragraph{When the risk is a line.} \Cref{tab:lk} has the costs. At $c=1$, \cref{alg:ac} costs $\LkGainALo$ to $\LkGainAHi$ times as much as \textsc{Link}$(0)$ at $T=10^5$ and $\LkGainDLo$ to $\LkGainDHi$ times at $10^8$. From $10^7$ to $10^8$ the total cost, averaged over the families, grows with log-log slope
+$\LkSlopeLine$ for \textsc{Link}$(0)$ and $\LkSlopeFull$ for full feedback, against $\LkSlopeAc$ for \cref{alg:ac} and $\LkSlopeBatch$ for the best batch. Still, \textsc{Link}$(0)$ costs $\LkLineFullALo$ to $\LkLineFullAHi$ times as much as full feedback at $10^5$ and $\LkLineFullDLo$ to $\LkLineFullDHi$ times at $10^8$. When labels are cheaper the gain comes later: at $c=.3$ the factors are $\LkCheapALo$ to $\LkCheapAHi$ and $\LkCheapDLo$ to $\LkCheapDHi$.
+Room for an error is expensive. At $c=1$, \textsc{Link}$(.001)$ costs $\LkOneAcBLo$ to $\LkOneAcBHi$ times as much as \cref{alg:ac} at $10^6$, but \textsc{Link}$(.01)$ costs $\LkCentAcBLo$ to $\LkCentAcBHi$ times as much there and $\LkCentAcDLo$ to $\LkCentAcDHi$ times at $10^8$.
+
+\paragraph{When it is not.} \textsc{Link}$(0)$ had used an unsafe threshold by $T=10^7$ in $\LkBadOneC$, $\LkBadTwoC$ and $\LkBadThreeC$ of $\LkStreams$ streams for $s=.01$, $.02$ and $.03$, and by $10^8$ in all of them. Too small an allowance fails too: by $10^8$, \textsc{Link}$(.001)$ had failed in $\LkSmallOneD$ streams at $s=.01$ and \textsc{Link}$(.003)$ in $\LkSmallTwoD$ at $s=.02$. The cost gives no warning. At $s=.03$ that of \textsc{Link}$(0)$ is below that of full feedback from $10^7$ on, since \cref{def:regret} charges
+lost coverage and not the harm above $\tau^\star$. No stream was ever unsafe under \cref{alg:ac}, the best batch, full feedback or \textsc{Link}$(\xi)$ with $\xi\ge s$ (of $200$ per cell, 95\% upper limit $\LkSafeHi\%$).
+
+\paragraph{Predictions.} $\LkHeld$ of $\LkPredictions$ held. We had also predicted that \cref{alg:ac} is never more than $10\%$ cheaper than the best batch at $s=0$ and $c=1$. It costs $\LkBatchALo$ to $\LkBatchAHi$ times as much at $10^5$ and $\LkBatchDLo$ to $\LkBatchDHi$ times at $10^8$. Both use the union
+e-process and the algorithm is told the true slope. On the pools of \cref{app:guess} that is so too, and there it costs $\GsOneBDLo$ to $\GsOneBDHi$ times as much as the batch at $3\cdot10^6$, so this advantage belongs to the populations built here.
+
+\begin{table}[!htbp]
+\centering\scriptsize\renewcommand{\arraystretch}{0.85}
+\caption{Cost in points at $c=1$, smallest to largest over the three families. In brackets: how many of the $\LkStreams$ streams had used an unsafe threshold by $T$, if any. \emph{Top:} the risk is a line. \emph{Bottom:} $s=.03$, so the risk of the easiest $30\%$ is up to three points higher.}
+\label{tab:lk}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lcccc}
+\toprule
+Rule & $T=10^5$ & $T=10^6$ & $T=10^7$ & $T=10^8$\\
+\midrule
+\inputrows{results/tables/lk_line.tex}
+\midrule[\heavyrulewidth]
+\inputrows{results/tables/lk_bump.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\subsection{The computed policy on the same populations}
+\label{app:plan-run}
+\paragraph{Protocol.} Again the populations are built by us and say nothing about real scores. An internal contract, not publicly registered, fixed sets, rules, seeds, predictions and wording. Trial runs with at most six streams on two of the three families came first, and the costs of \cref{app:link-control} were known. Two starts of the run were stopped within minutes, before any result was read, to give the code the budgets and the number of bets that the proof of \cref{thm:plan} asks for.
+
+\paragraph{Sets and rule.} \textsc{Plan} of \cref{app:plan} runs with sums over the $2{,}000$ score values for the integrals, $J=27$, $\delta=.05$, audits at $c=1$, and $\chi=1/\kappa$ for the true slope $\kappa$, one number more than the set says, which \cref{alg:ac} is told as well. At $10^7$ and $10^8$ the number of thresholds, $K=2{,}000$, is below $\sqrt T$. Epochs have at least $100$ rounds and otherwise about $.3$ times as many as came before, cut to end at the horizons, and $n_j\ge.18N_j$ in all of them. The budgets are $0$ and $N_ju/4^i$, and the cuts stop at $\sqrt{J^u(g)}\le1.25$. Products from starting epochs that did not test $\tau$ are left out of $W(\tau)$, which only lowers it. Apart from this cut, the horizon enters only through $K$ and $J$: the proof needs $K$ of order $\sqrt T$ and $2^J\ge T$. The $30$ cells of $\PlCellStreams$ streams took $21$ minutes with $27$ processes, linear programs included.
+Each of the six sets holds non-decreasing risks in $[0,1]$ with slack at least $.003$ at the threshold $.1$ and none at $1$, linear between the multiples of $.1$. We did not try other spacings of the kinks. The sets put no bound $d<1$ on the safe limit. In five of them the risk is within $\xi$ of a line, $\xi\in\{0,.001,.003,.01,.03\}$. The sixth asks only for slope at most $1$. Every cell has $\PlCellStreams$ streams of $10^8$ items. The rules to compare with are the runs of \cref{app:link-control}.
+
+\paragraph{When the set is right.} \Cref{tab:plan} has the costs when the risk is a line. At $T=10^8$, \textsc{Plan} costs $\PlTrackLo$ to $\PlTrackHi$ times as much as the cheaper of \textsc{Link}$(\xi)$ and \cref{alg:ac}, over five $\xi$ and three families ($\PlTrackAllLo$ to $\PlTrackAllHi$ over all four horizons). For $\xi=0$, \cref{alg:ac} costs $\PlLineAcLo$ to $\PlLineAcHi$ times as much as \textsc{Plan} there, and \textsc{Plan} $\PlLineLinkLo$ to $\PlLineLinkHi$ times as much as \textsc{Link}$(0)$. For $\xi\ge.01$, \textsc{Link}$(\xi)$ has to allow for an error that it cannot check. \textsc{Plan} buys labels instead, and at $T=10^8$ \textsc{Link}$(\xi)$ costs $\PlSaveLo$ to $\PlSaveHi$ times as much.
+But only the exact line pays here. For every $\xi>0$ and for the sixth set, \cref{alg:ac}, which is told only the slope, is cheaper than \textsc{Plan} in $\PlWideCells$ of $\PlWideOf$ cells at $10^8$, where \textsc{Plan} costs $\PlWideLo$ to $\PlWideHi$ times as much.
+In the cells whose set contains the population, no stream ever used an unsafe threshold (of $\PlCellStreams$ per cell, 95\% upper limit $\PlSafeHi\%$). These cells include the sets with $\xi=.01$ at $s=.02$ (the line may lie $.01$ above that of the population), and $\xi=.03$ and the sixth set at $s=.03$.
+
+\paragraph{When it is wrong, and by how much.} With $\xi=0$ at $s=.03$, \textsc{Plan} had used an unsafe threshold by $T=10^7$ in $\PlBadC$ of $\PlStreams$ streams and by $10^8$ in $\PlBadD$. Neither \textsc{Plan} nor \textsc{Link} ever lowers its threshold, so a stream that breaks the budget stays above it. We also looked, after the runs, at how far. At $T=10^8$ the risk under \textsc{Link}$(0)$ was above the budget by $\PlOverOneLo$ to $\PlOverOneHi$ points on average at $s=.01$, by $\PlOverTwoLo$ to $\PlOverTwoHi$ at $s=.02$ and by $\PlOverThreeLo$ to $\PlOverThreeHi$ at $s=.03$, and by at most $\PlOverMax$ in any stream.
+
+\paragraph{The cost of the sets.} The programs also evaluate $\mathcal R_{\mathcal P}(T)$, with $\Omega_T(B)$ up to a tenth, $\tau$ on the multiples of $.05$ and $B$ on a grid of ratio $2$. At $T=10^8$, \textsc{Plan} costs $\PlOverSetLo$ to $\PlOverSetHi$ times this value. Averaged over the families, the value grows from $10^7$ to $10^8$ with log-log slope $\PlSetSlopeLo$ to $\PlSetSlopeHi$ for all six sets, lines included. This is what \cref{cor:modulus}(ii) says (its proof does not use the bound $b$ on the risks): these sets hold curves with safe limit $1$ and others with a smaller one, so their cost is of order $T^{2/3}$, even for exact lines. The example in \cref{sec:link} excludes such curves. So, after the runs, we also computed the value with the condition that every safe limit is at most $d$. With $d=.8$ the slope is $\PlLimZero$ for $\xi=0$ and $\PlLimLo$ to $\PlLimHi$ for the other sets, and with $d=.6$ it is $\PlSixZero$ and $\PlSixLo$ to $\PlSixHi$, close to the $\frac12$ and $\frac23$ of \cref{cor:modulus}. With $d=.9$ it is still $\PlLimNine$ for $\xi=0$ at these horizons. This agrees with the bound after \cref{cor:modulus}, which improves on order $T^{2/3}$ only if $1-d$ is above order $T^{-1/9}$, and this is $.13$ at $T=10^8$.
+On our populations, whose safe limits are $.4$ and $.5$, the cost of \textsc{Plan} itself grows with slope $\PlGrowZero$ for $\xi=0$ and $\PlGrowLo$ to $\PlGrowHi$ for the other sets.
+
+\paragraph{An allowance that is too small.} What if the set leaves some room for error, but not enough? A later run, with its own contract, takes $\xi$ below the distance $.35s$ of the risk from the nearest line: nine sets, none of which holds its population (\cref{tab:plan-small}). With $\xi=0$, \textsc{Plan} had used an unsafe threshold by $T=10^8$ in $\PxZeroOne$ of $\PxStreams$ streams at $s=.01$ and in $\PxZeroTwo$ at $s=.02$. We had predicted at least $95$ of $100$ in every family for each set that misses by $.0025$ or more. This prediction failed. It held in $\PxFarMet$ of $\PxFarCells$ cells, all with $\xi=0$. With $\xi=.001$ there was $\PxOneTwo$ such stream at $s=.02$, but there were $\PxOneThree$ at $s=.03$, where the distance is ten times as large as $\xi$, all of them in one family. In the other $\PxClean$ sets no stream used an unsafe threshold by $10^8$. Among them are the two that miss by only $.0005$, as predicted. The third prediction, that at the same $s$ a larger $\xi$ does not raise the mean overshoot, held as well.
+A likely reason, which we did not test, is in the label counts, read after the run: with $\xi=0$ \textsc{Plan} buys at most $\PxFreeHi$ labels on average and then trusts the line, while with $\xi>0$ it buys $\PxPaidLo{,}000$ to $\PxPaidHi{,}000$ by $10^8$ where the risk may bend, and these labels can also see part of the bump. This does not explain why one family failed with $\xi=.001$ at $s=.03$ and the other two did not, and it is no reason to choose a small $\xi$: \cref{thm:plan} says nothing about these runs, as the population is outside the set.
+
+\paragraph{Predictions.} $\PlHeld$ of $\PlPredictions$ of the first contract held. After the runs we made the code confirm by weak duality each target that the solver calls clear. A repeat of the whole study with that code gave the same records.
+
+\begin{table}[!htbp]
+\centering\scriptsize\renewcommand{\arraystretch}{0.85}
+\caption{Cost of \textsc{Plan} in points at $c=1$ when the risk is a line, smallest to largest over the three families, for six sets that contain it. \emph{Last columns:} \textsc{Link}$(\xi)$ at $T=10^8$, and the log-log slope of the total cost of \textsc{Plan} from $10^7$ to $10^8$, averaged over the families.}
+\label{tab:plan}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lcccccc}
+\toprule
+Set & $T=10^5$ & $T=10^6$ & $T=10^7$ & $T=10^8$ & \textsc{Link}$(\xi)$, $10^8$ & Growth\\
+\midrule
+\inputrows{results/tables/pl_main.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\scriptsize\renewcommand{\arraystretch}{0.85}
+\caption{\textsc{Plan} with sets that do not hold the population, at $c=1$. The risk of the easiest $30\%$ rises above a line by up to $s$. \emph{Middle:} streams of $\PxStreams$, over three families, with an unsafe threshold by $T$. \emph{Last column:} by how many points the risk at the threshold after the last round is above the budget, mean over the streams where it is, which can be a few more than in the column before, smallest to largest over the families with such streams.}
+\label{tab:plan-small}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lccccccc}
+\toprule
+$s$ & Distance & $\xi$ & $T=10^5$ & $T=10^6$ & $T=10^7$ & $T=10^8$ & Above the budget\\
+\midrule
+\inputrows{results/tables/pl_small.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+

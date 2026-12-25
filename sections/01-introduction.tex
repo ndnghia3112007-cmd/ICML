@@ -1,0 +1,60 @@
+\section{Introduction}
+\label{sec:intro}
+
+A support desk lets a classifier route its tickets~\citep{gupta2026cost}. Confident cases are automated, and
+the rest go to a person. Selective prediction~\citep{geifman2017selective}, fraud
+review~\citep{deng2026fraud} and typed decision
+APIs~\citep{typesafe2026docs,deusser2026jev} follow the same pattern. When a person
+handles a ticket, the desk also learns whether the classifier would have been wrong.
+When the classifier handles it, nobody finds out unless someone pays for an audit.
+Automation thus hides the labels that would show whether it is safe to automate more.
+We ask:
+
+\begin{figure}[t]
+\centering
+\input{figures/fig1-slack}
+\caption{A router (orange) and a copy hiding twice the errors (blue) show the same free
+labels but have different safe limits.}
+\label{fig:slack}
+\end{figure}
+
+\begin{quote}
+\emph{When automation hides labels, what does it cost to stay safe at every round, and when does
+this cost disappear?}
+\end{quote}
+
+\paragraph{What stays hidden is the slack.} The simulated router in \cref{fig:slack} ranks
+tickets from easiest to hardest and automates the first $700$ of every $1{,}000$. About $14$
+of these are misrouted. A risk budget of $5\%$ allows $35$. The difference of $21$ is the
+\emph{slack}, the part of the budget that the automated region leaves unused. To automate
+more tickets, the desk must know how many errors the next ones add and how much slack there
+is to absorb them. The
+first answer is free: those tickets are deferred today, so their labels arrive anyway. The second is not. If the automated tickets hid twice as many errors, every free
+label would look the same, yet the largest safe share of automated tickets, the safe
+\emph{coverage}, would drop from $.88$ to $.83$. Audits can tell the two cases apart, but
+slowly: auditing one ticket in twenty finds about $0.7$ errors per $1{,}000$
+tickets in the first case and $1.4$ in the second.
+
+\paragraph{Safety and cost.} We require that, with probability at least $1-\delta$, every
+threshold in use keeps the population-average loss of the region eligible for automation
+at or below a budget $\eps$. Calibration certifies a threshold
+with labels from the region below it \citep{bates2021rcps,angelopoulos2024crc}. Here
+automation hides these labels, so we charge for every way to get them: audits,
+\emph{exploratory deferrals}, which send an eligible item to a person only for its label, and coverage lost against the largest safe threshold.
+
+\paragraph{Contributions.} We make four contributions:
+\begin{enumerate}[leftmargin=1.5em]
+\item \textbf{The price of hidden labels (\S\ref{sec:price}).} We study i.i.d.\ streams with a
+linear margin, where the slack grows at least linearly just below the safe limit. The best
+worst-case (minimax) cost over $T$ rounds is $\tilde\Theta(T^{2/3})$, and it would be $\tilde\Theta(\sqrt T)$ if
+every round also revealed its label for free (\cref{cor:sep}). \citet{gibbs2026selective} prove the same exponent for a constraint on expected missed errors. Our lower bound holds for every safe
+rule that selects items by score, even if the score orders them by risk or only the run as a whole must be safe.
+\item \textbf{When it disappears (\S\ref{sec:link}).} Suppose the population is known to lie in a suitable convex set. For binary losses and non-decreasing risk, we give the best worst-case cost of threshold rules up to logarithms, between order $\sqrt T$ and $T^{2/3}$ if the safe limits differ (\cref{thm:main-link}). On polytopes, linear programs choose the labels to buy and attain it, up to a cap on $T$ (\cref{thm:plan}).
+A smaller power than $T^{2/3}$ needs a \emph{link}: the free labels above a candidate threshold must fix its slack (\cref{thm:body-link}(a), \cref{prop:sharp-link}). No other way to select by score gets around this at order $\sqrt T$ if risk increases strictly (\cref{thm:rules}). On populations that we built, trusting an exact line pays if risk is linear and breaks the budget if easy items are a few points riskier (\cref{fig:link}).
+\item \textbf{How to buy labels without trust (\S\ref{sec:buying}).} One run of audits at a rate that falls like $t^{-1/3}$ is safe on any i.i.d.\ stream and attains the exponent of $T$ under a linear
+margin. It needs a fine enough grid, a cap on the horizon and a guess of one slope, and a wrong guess changes the constant, not the rate. A version with restarts needs no cap and no guess
+(\cref{thm:body-upper}).
+\item \textbf{The price at a given horizon (\S\ref{sec:experiments}).} In $\LhCells$ settings where some threshold is unsafe, the best bought batch of labels, sized by search, costs $\LhBestCLo$ to $\LhBestCHi$ times as
+much at $T=10^6$ as a learner that sees every label, each with its cheapest test. With the same pilot and e-process, audits there cost $\BtMedLo$ to $\BtMedHi$ times as much as a batch that knows $T$ in the median setting, depending on the test.
+\end{enumerate}
+

@@ -1,0 +1,22 @@
+os: Ubuntu 26.04.1 LTS
+kernel: 6.18.58.1-microsoft-standard-WSL2
+machine: x86_64
+cpu: Intel(R) Core(TM) i7-14700HX
+logical cpus: 28
+memory: 7.6 GiB
+python: 3.14.4
+workers: JEV_PROCS=6
+packages (pip freeze):
+  contourpy==1.4.0
+  cycler==0.12.1
+  fonttools==4.69.1
+  kiwisolver==1.5.1
+  matplotlib==3.10.9
+  numpy==2.4.6
+  packaging==26.4
+  pillow==13.0.0
+  pip==26.3
+  pyparsing==3.3.3
+  python-dateutil==4.0.0
+  scipy==1.17.1
+  tzdata==2026.6

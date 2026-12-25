@@ -1,0 +1,44 @@
+\section{Score Choice and Noisy Labels}
+\label{app:extensions}
+This appendix covers the choice of the score and noisy deferral labels.
+
+\subsection{Choosing the score}
+\begin{remark}[$F$ need not be known for safety]\label{rem:F}
+Fix the grid as raw-score quantiles estimated on unlabelled pre-deployment traffic,
+and break ties with fresh uniforms drawn at decision time. Then
+$\{V\le\tau\}$ is a fixed event for every grid point, and \cref{thm:safety}
+holds verbatim with no knowledge of $F$. $F$ enters only the regret (through the
+coverage of each grid point). Re-estimating $F$ online would change these events over
+time and is not covered.
+\end{remark}
+
+\begin{remark}[which score?]\label{rem:score}
+\Cref{thm:safety} holds for any fixed score, however bad. The policies of \cref{sec:link} are proved safe only if, under the score in use, the population lies in the assumed set, whose risks do not decrease. The upper bounds of \cref{sec:buying} on regret need A2 and A3 for this score, with its own $\tau^\star$, $\fbar$ and $\kappa$. Changing the score changes these constants and can break A3, and then we have no rate.
+Among randomized acceptance rules, a rule that maximizes coverage at risk $\eps$ accepts outputs $z$ with a smaller conditional risk $r(z)=\E[L\mid Z=z]$ first and
+randomizes at a boundary atom when needed~\citep{franc2023reject}. If $Z$ is a vector of canonically calibrated class probabilities, $\P(Y=k\mid Z)=Z_k$, and the loss is 0-1 on
+the argmax, then $r(z)=1-\max_kz_k$, so thresholding the native confidence is optimal.
+
+\end{remark}
+
+\subsection{Noisy deferral labels}
+\label{app:noise}
+Deferral labels carry the evidence, so we ask what happens when a human reviewer errs. Suppose that the error
+indicator of a deferred item is flipped with probability $\eta_V$ and that audit labels are clean. While the
+learner operates at $\tau_t$ and tests $\tau_k>\tau_t$, the IPW increment of \AC has conditional
+mean $w\,\tilde\Phi(\tau_k)$ with
+\begin{equation}\label{eq:failsafe}
+\tilde\Phi(\tau_k)-\Phi(\tau_k)=\E\big[\eta_V\,(1-2L)\,\1\{\tau_t<V\le\tau_k\}\big].
+\end{equation}
+The certificate stays valid for the true loss whenever this term is non-negative, that is, whenever the
+$\eta$-weighted error rate of the deferred slice $(\tau_t,\tau_k]$ is at most $1/2$. The noise then inflates
+the observed risk and shrinks the certifiable set. Above $1/2$ the noise hides errors and the proof no longer applies, as
+when reviewers only miss errors ($\tilde\Phi-\Phi=-\E[\eta_VL\1\{\cdot\}]\le0$). An unsafe $\tau_k$ with $\Phi(\tau_k)$ below the size of this term then looks safe, and the evidence for it grows while the learner stays at $\tau_t$. The condition is not
+universal: on TicketRouter at $\eps=5\%$ the error rate above $\tau^\star$ is $\routerDeferredRiskFive\%$.
+
+We ran union \AC with constant $\eta$ on TicketRouter ($\eps=5\%$), Banking77/BGE and CivilComments/TF-IDF
+($\eps=3\%$) at $c=0.3$ and $T=10^5$, with $\nzStreams$ streams at the audit scale $\gamma^\star$ and $1{,}000$ at
+$\gamma^\star/8$. With symmetric noise its cost rises with $\eta$, and at $\eta=5\%$ no
+stream automates anything in any of the three pools, so the cost is the full safe coverage. This is general: if every label is flipped independently with probability $\eta\in[\eps,\frac12]$, each item has observed risk
+$\eta+(1-2\eta)\,\P(L=1\mid V)\ge\eps$. While every item is deferred, no threshold has observed slack, the processes of all thresholds are supermartingales, and by the proofs of \cref{thm:safety,thm:fs} the learner ever leaves full deferral with probability at most $\delta$. When errors are only
+missed, \AC-FS at $\gamma^\star$ was unsafe in $\nzUnsacfsmissEZ$, $\nzUnsacfsmissAZZ$ and
+$\nzUnsacfsmissBZZ$ of $3\cdot\nzStreams$ streams at $\eta=5$, $10$ and $20\%$. The supplement has the records.

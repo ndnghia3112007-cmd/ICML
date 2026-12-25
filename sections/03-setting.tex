@@ -1,0 +1,63 @@
+\section{Problem Setting}
+\label{sec:setting}
+
+\paragraph{Data and actions.} Items $(X_t,Y_t)_{t\ge1}$ arrive independently from the same
+unknown distribution (i.i.d.). A fixed decision model maps $X_t$ to an output $Z_t$, and a fixed rule maps $Z_t$ to an action
+$A_t=g(Z_t)$ with loss $L_t=\ell(A_t,Y_t)\in[0,1]$. A label-free score ranks the items, the
+easiest first. We convert a raw score $U$ (e.g.\ $1-$native confidence) to its percentile
+$V=F_U(U^-)+W[F_U(U)-F_U(U^-)]$, where $F_U$ is the distribution function of $U$ and
+$W\sim\mathrm{Unif}[0,1]$ breaks ties independently. The transform is fixed before deployment,
+with $F_U$ treated as known (\cref{rem:F} allows an estimate from unlabelled traffic). Then
+$V_t\sim\mathrm{Unif}[0,1]$, and \emph{a threshold $\tau$ makes a fraction $\tau$ of items
+eligible for automation}. Safety and the upper bounds of \cref{sec:buying} also hold for a score distribution $F$
+with density at most $\fbar$, which we keep in those statements.
+
+\paragraph{Protocol (one-sided feedback).} At round $t$ the learner chooses, from the past, a
+threshold $\tau_t\in[0,1]$, an audit probability $q_t$ and an exploration probability $p_t$, and
+then observes $V_t$. If $V_t>\tau_t$, the item is \emph{deferred} and a person reveals $L_t$. If
+$V_t\le\tau_t$, the item is deferred anyway with probability $p_t$ (an \emph{exploratory
+deferral}). Otherwise it is \emph{automated}, and with probability $q_t$ it is \emph{audited} at
+cost $c>0$ so that $L_t$ is observed. Without an audit, $L_t$ is never observed. All coins are
+independent of $(V_t,L_t)$ given the past, so the automated items have the selective risk of
+$\{V\le\tau_t\}$. Write $O_t$ for the indicator that $L_t$ is observed. Its known probability, or
+\emph{propensity}, is $\pi_t(v)=1-(1-p_t)(1-q_t)\1\{v\le\tau_t\}$. Labels bought before
+deployment count as audits. Deferral labels are free, immediate and correct (\cref{app:noise}
+tests noisy ones).
+
+\paragraph{Risk, safety and the target.} The \emph{excess loss mass} compares the loss of the
+accepted region with the loss that the budget $\eps$ allows,
+\begin{equation}\label{eq:phi}
+\Phi(\tau)=\E\big[(L-\eps)\1\{V\le\tau\}\big].
+\end{equation}
+With coverage $F(\tau)=\P(V\le\tau)>0$, the selective risk is
+$R(\tau)=\E[L\mid V\le\tau]=\eps+\Phi(\tau)/F(\tau)$, so $R(\tau)\le\eps$ if and only if
+$\Phi(\tau)\le0$. We call such a $\tau$ \emph{safe}. The threshold $\tau=0$ denotes full deferral, with $F(0)=\Phi(0)=0$. The target is the
+largest safe coverage, $C^\star=\sup\{F(\tau):\Phi(\tau)\le0\}$, and
+$\tau^\star=\sup\{\tau\in[0,1]:\Phi(\tau)\le0\}$. Under A2, $\tau^\star$ is safe and
+$C^\star=F(\tau^\star)$. We call $\tau^\star$ the \emph{safe limit}.
+
+\begin{definition}[$\delta$-safe learner and automation regret]\label{def:regret}
+A learner is \emph{$\delta$-safe} if $\P(\exists t\le T:\Phi(\tau_t)>0)\le\delta$ on every instance that satisfies A1 below.
+Its automation regret over horizon $T$ is
+\begin{align*}
+\Reg_T={}&\E\Big[\textstyle\sum_{t=1}^T\big(C^\star-F(\tau_t)\big)_+\Big]\\
+&+c\,\E[\#\text{audits}]+\E[\#\text{explor.\ deferrals}].
+\end{align*}
+\end{definition}
+\noindent Here $(x)_+=\max\{x,0\}$.
+
+\begin{assumption}[i.i.d.\ stream, bounded loss]\label{as:iid}
+$(V_t,L_t)$ are i.i.d., $L_t\in[0,1]$, and $\eps\in(0,\tfrac12]$.
+\end{assumption}
+\begin{assumption}[score regularity]\label{as:density}
+$V$ has a continuous distribution $F$ with density at most $\fbar$. After the
+coverage transform with random tie-breaking, $\fbar=1$.
+\end{assumption}
+\begin{assumption}[margin]\label{as:margin}
+There are $\kappa>0$ and $\rho\in(0,\tau^\star)$ with
+$\Phi(\tau)\le-\kappa(\tau^\star-\tau)$ for all $\tau\in[\tau^\star-\rho,\tau^\star]$.
+\end{assumption}
+\noindent A3 is a one-sided local inequality: just below the safe limit, excess loss mass
+becomes negative at least linearly. It requires neither a derivative nor monotone conditional
+risk, and a fitted slope on a finite pool does not verify it. Safety needs only A1 and holds for
+any fixed score (\cref{rem:score}).

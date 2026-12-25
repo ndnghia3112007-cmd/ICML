@@ -1,0 +1,47 @@
+{
+ "T": 100000,
+ "rule": "|z| <= 4 and equal label counts",
+ "passed": true,
+ "rows": [
+  {
+   "cell": 101,
+   "method": "ltt_fs_dbl",
+   "run_e3": 17.2764,
+   "engine": 17.725575,
+   "z": -1.8152970972685796,
+   "run_e3_unsafe": 6,
+   "engine_unsafe": 3,
+   "labels_equal": true
+  },
+  {
+   "cell": 101,
+   "method": "ltt_dbl",
+   "run_e3": 26.116875,
+   "engine": 26.663799999999995,
+   "z": -2.045293707893705,
+   "run_e3_unsafe": 0,
+   "engine_unsafe": 0,
+   "labels_equal": true
+  },
+  {
+   "cell": 102,
+   "method": "ltt_fs_dbl",
+   "run_e3": 21.11725,
+   "engine": 20.50135,
+   "z": 1.487811089440925,
+   "run_e3_unsafe": 4,
+   "engine_unsafe": 2,
+   "labels_equal": true
+  },
+  {
+   "cell": 102,
+   "method": "ltt_dbl",
+   "run_e3": 34.688325000000006,
+   "engine": 34.020475,
+   "z": 1.6756527385777236,
+   "run_e3_unsafe": 0,
+   "engine_unsafe": 0,
+   "labels_equal": true
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"start_utc": "2026-12-10T15:02:57Z", "end_utc": "2026-12-10T15:03:12Z", "cells": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], "procs": 6, "wall_seconds": 15.0, "resume": false, "git": {"head": "0234e1c52e5d05f5116c33c8ed2df57641a42934", "experiments_dirty": true}}

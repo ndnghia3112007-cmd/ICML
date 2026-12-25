@@ -1,0 +1,15 @@
+Full feedback (reference) & 4.19 & 3.28 & 3.00 & 1.05 & 4.47 & 3.23 \\ \midrule
+\algname (ours) & 15.68 & 16.11 & 16.57 & 15.04 & 17.24 & 17.37 \\
+\AC-FS (ours) & 14.84 & 15.57\,\textcolor{cBad}{[1]} & 16.31 & 15.50 & 16.30 & 17.28\,\textcolor{cBad}{[1]} \\
+\ACtwo (ours, union) & 9.73 & 8.05 & 7.60 & 3.90 & 10.94 & 7.91 \\
+\ACtwo-FS (ours) & 6.88\,\textcolor{cBad}{[4]} & 5.94\,\textcolor{cBad}{[2]} & 6.11\,\textcolor{cBad}{[2]} & 3.34 & 8.00\,\textcolor{cBad}{[2]} & 6.48\,\textcolor{cBad}{[1]} \\
+\ACtwo-FS, plug-in $\hat\kappa_t$ (ours) & 6.85\,\textcolor{cBad}{[4]} & 5.87\,\textcolor{cBad}{[1]} & 6.00\,\textcolor{cBad}{[1]} & 2.65 & 7.87\,\textcolor{cBad}{[1]} & 6.28\,\textcolor{cBad}{[1]} \\ \midrule
+Pointwise bound, no time corr. & 14.40\,\textcolor{cBad}{[3]} & 15.01\,\textcolor{cBad}{[1]} & 15.54\,\textcolor{cBad}{[2]} & 14.66 & 15.76 & 16.48\,\textcolor{cBad}{[7]} \\ \midrule
+Explore-then-commit & 15.63 & 16.13 & 16.65 & 14.80 & 17.12 & 17.64 \\
+Offline calib.\ (union) & 12.39 & 11.84 & 11.84 & 9.88 & 12.69 & 13.49 \\
+Offline calib.\ (LTT-FS) & 10.91\,\textcolor{cBad}{[5]} & 10.60 & 10.60 & 9.88 & 10.94\,\textcolor{cBad}{[2]} & 12.50\,\textcolor{cBad}{[3]} \\
+Doubling batch (union) & 13.79 & 11.89 & 11.00 & 7.70 & 14.46 & 12.49 \\
+Doubling batch (LTT-FS) & 10.14\,\textcolor{cBad}{[6]} & 9.45\,\textcolor{cBad}{[2]} & 9.36\,\textcolor{cBad}{[2]} & 7.56 & 10.40\,\textcolor{cBad}{[2]} & 10.93\,\textcolor{cBad}{[5]} \\
+Capped batch (union, 5{,}000 labels) & 9.36 & 7.12 & 5.98 & 1.88 & 10.56 & 6.74 \\
+Capped batch (LTT-FS, 5{,}000 labels) & 3.94\,\textcolor{cBad}{[8]} & 3.27\,\textcolor{cBad}{[3]} & 3.25\,\textcolor{cBad}{[5]} & 1.50 & 4.06\,\textcolor{cBad}{[3]} & 3.32\,\textcolor{cBad}{[7]} \\ \midrule
+Plug-in IPW (uncertified) & 12.48\,\textcolor{cBad}{[196]} & 13.57\,\textcolor{cBad}{[183]} & 14.27\,\textcolor{cBad}{[195]} & 14.37 & 13.69\,\textcolor{cBad}{[196]} & 15.10\,\textcolor{cBad}{[196]} \\

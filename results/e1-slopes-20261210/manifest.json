@@ -1,0 +1,21 @@
+{
+ "directory": "results/e1-slopes-20261210",
+ "files": {
+  "README.md": {
+   "sha256": "0a8dca0020ba5357f2d676bed7372c54388418776ecc7016635383f1be4191a8",
+   "bytes": 3290
+  },
+  "environment.txt": {
+   "sha256": "749cf5a966ced7bdf08f58e75027a0a0653b2b5ee022ff3a26ac1c4492d2a7ea",
+   "bytes": 109
+  },
+  "report.md": {
+   "sha256": "bbaa9c7c77dbb284adc5a74f0deac2e4723f29d494ad99890f46f29f4e2d6346",
+   "bytes": 904
+  },
+  "summary.json": {
+   "sha256": "d05db291ecf12aad5e391605fad616dd66a3fc639e960db24f70fba64ad90c55",
+   "bytes": 3475
+  }
+ }
+}

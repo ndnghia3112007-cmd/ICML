@@ -1,0 +1,22 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# LaTeX
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# New runs and reports of the checks
+reproductions/
+reruns/
+data-rebuilt/
+results/input_validation.json
+results/result_validation.json

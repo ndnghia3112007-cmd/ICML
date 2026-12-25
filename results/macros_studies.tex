@@ -1,0 +1,1265 @@
+% Macros for the numbers of the studies. Each prints as a red "??" until
+% experiments/render_macros.py writes this file from frozen results; result numbers are never
+% typed here by hand. The macros of the original experiments are in results/macros.tex.
+% Prefixes: \Ep for E2 (batch sizing), \Sl for E1 (slopes), \Hz for E3 (horizon),
+% \Ks for the sensitivity study. Exploratory analyses after the official runs: \Ph, \Fr, \Fw, \Wr, \Pf.
+% \Lp for the price of hidden labels at four horizons, \Lh for the same with two harder populations.
+\providecommand{\notrendered}{\textcolor{cBad}{??}}
+
+% ---- E2: batch sized by the first-order rule, kappa-hat from a pilot ----
+% Definitions follow the E2 contract (results/e2-batchrule-<date>/README.md).
+% Gap of a cell, in percentage points: cost(ltt_fs_nh) minus the smallest cost among
+% ltt_fs_cap, ltt_fs and ltt_fs_nh_fixed. Union family (suffix U): ltt_nh against ltt_cap,
+% ltt and ltt_nh_fixed.
+\newcommand{\EpCells}{16}   % number of evaluation cells
+\newcommand{\EpTol}{0.5}     % tolerance on the gap, fixed in the contract (percentage points)
+\newcommand{\EpWins}{7}    % cells with gap <= tolerance, FS family
+\newcommand{\EpWinsNeed}{12}   % target fixed in the contract (freeze.json primary.wins_needed)
+\newcommand{\EpFails}{9}   % cells with gap > tolerance, FS family
+\newcommand{\EpGapMax}{55.99}  % largest gap, FS family (percentage points)
+\newcommand{\EpWinsU}{7}   % cells with gap <= tolerance, union family
+\newcommand{\EpFailsU}{9}  % cells with gap > tolerance, union family
+\newcommand{\EpGapMaxU}{52.23} % largest gap, union family (percentage points)
+% Section 7: derived from summary.json by e2_report.py paper (paper_macros.json).
+% Gaps are FS family at m* unless marked U; "True" = rule with the pool's kappa, no pilot.
+% Group A: FS losses that win with the true kappa; group B: FS losses that also lose with it.
+\newcommand{\EpMStar}{1{,}000}       % pilot labels m* chosen on the development pilot
+\newcommand{\EpStreams}{200}     % streams per cell
+\newcommand{\EpWinsTrue}{11}    % FS wins with the true kappa, no pilot
+\newcommand{\EpWinsSmallM}{8}  % FS wins at m = 500
+\newcommand{\EpWinsLargeM}{2}  % FS wins at m = 2000
+\newcommand{\EpPredHeld}{4}    % pre-registered predictions that held
+\newcommand{\EpPredAll}{5}     % pre-registered predictions
+\newcommand{\EpPredFiveHolds}{4} % cells where prediction 5 held
+\newcommand{\EpPredFiveOf}{10}  % cells of prediction 5
+\newcommand{\EpGroupA}{5}      % cells in group A
+\newcommand{\EpGapALo}{0.86}      % smallest gap in group A
+\newcommand{\EpGapAHi}{2.53}      % largest gap in group A
+\newcommand{\EpGapATrueLo}{\ensuremath{-0.14}}  % smallest true-kappa gap in group A
+\newcommand{\EpGapATrueHi}{0.17}  % largest true-kappa gap in group A
+\newcommand{\EpPilotCost}{1.00}   % pilot cost at c = 1 (percentage points)
+\newcommand{\EpGroupB}{4}      % cells in group B
+\newcommand{\EpGapBLo}{4.76}      % smallest gap in group B
+\newcommand{\EpGapBHi}{55.99}      % largest gap in group B
+\newcommand{\EpGapBTrueLo}{4.45}  % smallest true-kappa gap in group B
+\newcommand{\EpGapBTrueHi}{59.23}  % largest true-kappa gap in group B
+\newcommand{\EpKhatBLo}{0.103}     % smallest median kappa-hat in group B
+\newcommand{\EpKhatBHi}{0.149}     % largest median kappa-hat in group B
+\newcommand{\EpKapRouThree}{0.104} % kappa of TicketRouter at eps = 3%
+\newcommand{\EpKapWork}{0.141}     % kappa of TicketWorkflow
+\newcommand{\EpGapWorkLo}{19.16}   % smaller FS gap on TicketWorkflow
+\newcommand{\EpGapWorkHi}{55.99}   % larger FS gap on TicketWorkflow
+\newcommand{\EpGapUWorkLo}{0.13}  % smaller union gap on TicketWorkflow
+\newcommand{\EpGapUWorkHi}{1.84}  % larger union gap on TicketWorkflow
+\newcommand{\EpUnsafeMaxFS}{10} % most unsafe streams of the FS rule in a cell
+\newcommand{\EpUnsafeMaxU}{0}  % most unsafe streams of the union rule in a cell
+\newcommand{\EpUnsafeCPLoMax}{3.1} % largest Clopper-Pearson lower bound on the unsafe rate (%), any method
+% Appendix C.4: how close the count is, and what the development pilot could test.
+% Paired bootstrap 95% intervals of rule minus cheapest control (contract section 7), FS, at m*.
+\newcommand{\EpCiNear}{2}      % cells whose paired interval contains the tolerance
+\newcommand{\EpGapOne}{0.42}      % gap of cell 1
+\newcommand{\EpCiOneLo}{0.33}     % paired interval of cell 1
+\newcommand{\EpCiOneHi}{0.52}     % same, upper end
+\newcommand{\EpGapNine}{0.47}     % gap of cell 9
+\newcommand{\EpCiNineLo}{0.37}    % paired interval of cell 9
+\newcommand{\EpCiNineHi}{0.57}    % same, upper end
+\newcommand{\EpClipFloor}{0.05}   % lower clip of kappa-hat
+\newcommand{\EpClipDevLo}{45.5}   % streams with kappa-hat at the floor, development pilot, smallest over cells and m (%)
+\newcommand{\EpClipDevHi}{78.0}   % same, largest (%)
+\newcommand{\EpKapDevLo}{0.027}    % slope of the development pool, smaller eps
+\newcommand{\EpKapDevHi}{0.045}    % same, larger eps
+\newcommand{\EpClipRegMax}{1.5}  % streams with kappa-hat at the floor, official run at m*, largest over cells 1-12 (%)
+\newcommand{\EpClipHardLo}{4.0}  % same, smallest over cells 13-16 (%)
+\newcommand{\EpClipHardHi}{13.5}  % same, largest over cells 13-16 (%)
+\newcommand{\EpGapSevenAbs}{0.33} % saving of the rule in cell 7, the only FS cell cheaper than every control
+% Exploratory (chosen after the official run): without cells 7 and 8, where every threshold is safe.
+\newcommand{\EpCellsIn}{14}     % cells left
+\newcommand{\EpWinsIn}{5}      % of these, cells that meet the tolerance
+\newcommand{\EpCheaperIn}{0}   % of these, cells where the rule is cheaper than every control
+% Exploratory (after the official run; explore/cells13_16.json): FS at n_H with the true kappa.
+\newcommand{\EpZeroLo}{12.5}      % smallest share of streams certifying nothing, group B (%)
+\newcommand{\EpZeroHi}{99.5}      % largest such share, group B (%)
+\newcommand{\EpZeroRegMax}{2.5}  % largest such share, the other 12 cells (%)
+\newcommand{\EpRFirst}{1.95}      % risk at the first FS gate, TicketRouter eps = 3% (%)
+\newcommand{\EpBestRatioLo}{2} % best fixed n / n_H on the grid of explore/cells13_16.json, group B, smallest
+\newcommand{\EpBestRatioHi}{4} % same, largest
+
+% ---- E1: log-log slopes read from the existing slopes.json (no rerun) ----
+% Source: results/e1-slopes-20261210/summary.json (e1_slopes.py). Point slopes over T in
+% [1e5, 1e6]; one-sided = AC, AC-FS, Decoupled over the three pools; ETC left out.
+\newcommand{\SlOneLo}{0.66}   % one-sided feedback: smallest slope across pools
+\newcommand{\SlOneHi}{0.69}   % one-sided feedback: largest slope across pools
+\newcommand{\SlFullLo}{0.45}  % full feedback: smallest slope across pools
+\newcommand{\SlFullHi}{0.51}  % full feedback: largest slope across pools
+
+% ---- E3: unknown horizon. Source: results/e3-horizon-20261212/summary.json ----
+% W = largest ratio, over the five horizons, of a method's cost to the cheapest usable method; rounded up.
+\newcommand{\HzCells}{4} % evaluation cells
+\newcommand{\HzTol}{2} % a method is robust in a cell if W is at most this
+\newcommand{\HzDblRobust}{0} % cells where doubling with n_H is robust (FS)
+\newcommand{\HzDblBeats}{0} % cells where doubling has a smaller W than the batch for T0 (FS)
+\newcommand{\HzAcRobust}{2} % cells where AC+-FS is robust
+\newcommand{\HzDblW}{16.8} % largest W over the cells: doubling with n_H (FS)
+\newcommand{\HzTzW}{15.0} % same, batch n_H(T0) (FS)
+\newcommand{\HzAcW}{2.5} % same, AC+-FS
+\newcommand{\HzDblUnsafe}{0} % cells where doubling is unusable (FS)
+\newcommand{\HzTzUnsafe}{0} % same, batch n_H(T0) (FS)
+\newcommand{\HzAcUnsafe}{0} % same, AC+-FS
+\newcommand{\HzDblPrice}{16.8} % largest cost ratio of doubling to the batch n_H(T) that knows T (FS)
+\newcommand{\HzKnownW}{5.7} % largest W of the batch n_H(T) that knows T (FS)
+% Same quantities, union family (suffix U).
+\newcommand{\HzDblRobustU}{0} % union
+\newcommand{\HzDblBeatsU}{1} % union
+\newcommand{\HzAcRobustU}{1} % union
+\newcommand{\HzDblWU}{13.9} % union
+\newcommand{\HzTzWU}{26.1} % union
+\newcommand{\HzAcWU}{2.9} % union
+\newcommand{\HzDblUnsafeU}{0} % union
+\newcommand{\HzTzUnsafeU}{0} % union
+\newcommand{\HzAcUnsafeU}{0} % union
+\newcommand{\HzDblPriceU}{7.0} % union
+\newcommand{\HzKnownWU}{5.1} % union
+% Extra macros for section 7 and appendix C: paper_macros.json (e3_report.py paper).
+\newcommand{\HzStreams}{200} % streams per cell
+\newcommand{\HzMethods}{14} % methods compared
+\newcommand{\HzEpochLo}{3} % first epochs whose median stream certifies nothing, doubling FS, smallest over cells
+\newcommand{\HzEpochHi}{9} % same, largest
+\newcommand{\HzRoundLo}{7{,}000} % rounds covered by those epochs, smallest over cells
+\newcommand{\HzRoundHi}{511{,}000} % same, largest
+\newcommand{\HzShortLo}{94} % share of doubling's cost that is shortfall at its worst horizon, smallest (%)
+\newcommand{\HzShortHi}{99} % same, largest (%)
+\newcommand{\HzRestW}{4.6} % smallest worst-case W among the 12 batch methods, rounded down
+\newcommand{\HzDblStarW}{5.8} % largest W, doubling with n* (FS)
+\newcommand{\HzDblStarWU}{4.7} % same, union
+\newcommand{\HzCapW}{16.7} % largest W, capped batch (FS)
+\newcommand{\HzTzRobust}{2} % cells where the batch n_H(T0) is robust (FS)
+\newcommand{\HzCapRobust}{2} % same, capped batch (FS)
+\newcommand{\HzFreeMax}{2} % most cells in which any one method that does not know T is robust
+\newcommand{\HzPredHeld}{2} % predictions that held
+\newcommand{\HzPredAll}{6} % predictions
+\newcommand{\HzGateN}{138} % comparisons with earlier runs in the gate
+\newcommand{\HzGateZ}{3.0} % largest |z| in the gate, rounded up
+\newcommand{\HzUnsafeMax}{13} % most unsafe streams, any method, cell and horizon
+% Exploratory, after the official run (explore/w_bootstrap.json): AC+-FS, TicketRouter eps = 5%, c = 0.3.
+\newcommand{\HzAcBootW}{2.19} % W of AC+-FS in that cell
+\newcommand{\HzAcBootLo}{1.90} % bootstrap 95% interval, lower end
+\newcommand{\HzAcBootHi}{2.46} % same, upper end
+
+% ---- Numbers from formulas or from stored results (experiments/text_numbers.py) ----
+% Bounds at the 14 cells of E2 with a defined pool slope, fbar = 1. Horizons are in units of 10^9.
+\newcommand{\BhUseLo}{3.4} % smallest T with the bound of thm:upper below C* T, rho = .05, smallest over cells
+\newcommand{\BhUseHi}{8} % same, largest
+\newcommand{\BhOneLo}{1.5} % smallest T with the bound of thm:one-run below C* T, right guess, rho = .05: min over the 17 cells of tab:price-main, unit 1e7
+\newcommand{\BhOneHi}{1.1} % same, max over cells, unit 1e9
+\newcommand{\BhOneOffHi}{1.2} % same with a guess off by a factor 10 (worse side), max over cells, unit 1e10
+\newcommand{\BhAdLo}{1.0} % smallest T with the bound of thm:adaptive(b) below C* T, kappa-bar = kappa, rho = .05: min over cells, unit 1e8
+\newcommand{\BhAdHi}{6.0} % same, max over cells, unit 1e9
+\newcommand{\BhBatchLo}{0.4} % smallest T with A <= n* <= T (prop:offline), rho = .05, smallest over cells
+\newcommand{\BhBatchHi}{9} % same, largest
+\newcommand{\BhUseHardLo}{2.3} % as \BhUseLo with rho = eps/(16 kappa)
+\newcommand{\BhUseHardHi}{34} % same, largest
+\newcommand{\BhLowLo}{0.19} % bound of thm:lower at T = 10^5, percent of T, smallest over cells
+\newcommand{\BhLowHi}{0.51} % same, largest
+\newcommand{\BhLeadLo}{41} % leading term of thm:upper at T = 10^5, percent of T, smallest over cells
+\newcommand{\BhLeadHi}{109} % same, largest
+% Table tab:real, capped batch against full feedback.
+\newcommand{\McRatioLo}{1.8} % cost ratio, both with the union certificate, smallest column
+\newcommand{\McRatioHi}{2.4} % same, largest column
+\newcommand{\McCols}{6} % columns of the table
+\newcommand{\McFsCheaper}{3} % columns in which the capped FS batch is cheaper than full feedback (union)
+\newcommand{\McAcLo}{15.04} % cost of AC (union, default scale), smallest column
+\newcommand{\McAcHi}{17.37} % same, largest column
+\newcommand{\McFullLo}{1.05} % cost of full feedback (union), smallest column
+\newcommand{\McFullHi}{4.47} % same, largest column
+\newcommand{\McCapLo}{1.88} % cost of the capped batch (union), smallest column
+\newcommand{\McCapHi}{10.56} % same, largest column
+% Table tab:price, batch of n_H(T) labels over full feedback at T = 10^6, both with the same e-process.
+\newcommand{\McInCols}{5} % columns in which some threshold is unsafe
+\newcommand{\McInLo}{3.1} % ratio in these columns, union and FS together, smallest
+\newcommand{\McInHi}{3.6} % same, largest
+\newcommand{\McInULo}{3.1} % same columns, union: smallest ratio
+\newcommand{\McInUHi}{3.6} % same, largest
+\newcommand{\McInFsLo}{3.2} % same columns, FS: smallest ratio
+\newcommand{\McInFsHi}{3.6} % same, largest
+\newcommand{\McOutU}{9.3} % the column in which every threshold is safe (CLINC150/BGE), union
+\newcommand{\McOutFs}{4.0} % same, FS
+% E3: largest count of unsafe streams over all methods, cells and horizons.
+\newcommand{\UnMaxPct}{6.5} % this count in percent of the streams
+\newcommand{\UnMaxLo}{3.5} % 95% Clopper-Pearson interval, lower end, percent
+\newcommand{\UnMaxHi}{10.9} % same, upper end
+\newcommand{\UnMaxCount}{280} % number of counts it is the largest of
+
+% ---- Exploratory: E2 and E3 read again (experiments/posthoc_e2e3.py) ----
+% E2: paired 95% interval of rule minus cheapest control against the tolerance, 16 cells per family.
+\newcommand{\PhAboveFS}{9} % cells with the interval above the tolerance, FS family
+\newcommand{\PhNearFS}{2} % cells with the tolerance inside the interval, FS family
+\newcommand{\PhBelowFS}{5} % cells with the interval below the tolerance, FS family
+\newcommand{\PhAboveU}{9} % cells with the interval above the tolerance, union family
+\newcommand{\PhNearU}{0} % cells with the tolerance inside the interval, union family
+\newcommand{\PhBelowU}{7} % cells with the interval below the tolerance, union family
+\newcommand{\PhMoved}{0} % of the 32 intervals, how many change class when the control is chosen again in each resample
+% E3: worst ratio W with the minimum taken over the methods that do not know T.
+\newcommand{\PhFreeMethods}{12} % number of these methods
+\newcommand{\PhFreeAcW}{2.4} % largest W of AC+-FS over the four cells, rounded up
+\newcommand{\PhFreeAcWU}{2.7} % same for AC+ (union)
+\newcommand{\PhFreeRestW}{4.6} % smallest, over the other methods, of the largest W over the four cells, rounded down
+\newcommand{\PhFreeAcRobust}{3} % cells with W of AC+-FS at most the tolerance
+\newcommand{\PhFreeAcRobustU}{1} % same for AC+ (union)
+\newcommand{\PhFreeBatchRobust}{2} % most cells with W at most the tolerance, any batch or doubling method
+\newcommand{\PhFreeEntries}{48} % intervals in the table
+\newcommand{\PhFreeOpen}{4} % intervals that contain the tolerance
+\newcommand{\PhFreeAcOneW}{1.92} % W of AC+-FS on TicketRouter, eps = 5%, c = 0.3
+\newcommand{\PhFreeAcOneLo}{1.84} % same, lower end of the 95% interval
+\newcommand{\PhFreeAcOneHi}{2.01} % same, upper end
+% Cheaper batch of n_H(T) labels against the cheapest method that does not know T.
+\newcommand{\PhKnownPairs}{20} % pairs of cell and horizon
+\newcommand{\PhKnownBetter}{3} % pairs with the interval of the ratio below 1
+\newcommand{\PhKnownWorse}{15} % pairs with the interval above 1
+\newcommand{\PhKnownMin}{0.80} % smallest ratio
+% Capped FS batch on TicketRouter, eps = 3%: stored runs with different seeds, in units of c = 0.3, T = 10^5.
+\newcommand{\PhCapRuns}{10} % number of runs
+\newcommand{\PhCapLo}{23.1} % smallest mean cost
+\newcommand{\PhCapHi}{32.2} % largest mean cost
+\newcommand{\PhCapMean}{28.1} % pooled mean
+\newcommand{\PhCapHalf}{1.5} % half-width of the pooled 95% interval
+\newcommand{\PhCapHalfOne}{4.8} % half-width for one run of 200 streams
+\newcommand{\PhCapNoneLo}{40} % fewest streams of 200 that certify nothing
+\newcommand{\PhCapNoneHi}{61} % most streams of 200 that certify nothing
+\newcommand{\PhCapNone}{25.6} % pooled share that certifies nothing, percent
+\newcommand{\PhCapExact}{26.7} % exact binomial probability of failing the first test, percent
+\newcommand{\PhCapP}{0.24} % p-value of the chi-square test for a common share
+
+% ---- Exploratory: batches against full feedback with the same certificate family (experiments/matched_reference.py) ----
+% Ratio = cost of the batch / cost of full feedback, same family. A: T = 10^5. B: T = 10^6. Clear: columns with the 95% interval above 1.
+\newcommand{\FrCols}{6} % columns
+\newcommand{\FrGate}{18} % comparisons with stored costs
+\newcommand{\FrZ}{1.4} % largest |z| among them, rounded up
+\newcommand{\FrUnsafeMax}{10} % most unsafe streams of 200, any row, column and horizon
+\newcommand{\FrCapUALo}{1.8} % 5,000 labels, union, A: smallest ratio
+\newcommand{\FrCapUAHi}{2.3} % same, largest
+\newcommand{\FrCapUAClear}{6} % same, columns that are clear
+\newcommand{\FrCapUBLo}{4.8} % 5,000 labels, union, B: smallest ratio
+\newcommand{\FrCapUBHi}{7.5} % same, largest
+\newcommand{\FrCapUBClear}{6} % same, columns that are clear
+\newcommand{\FrCapFSALo}{0.9} % 5,000 labels, FS with binomial p-values, A: smallest ratio
+\newcommand{\FrCapFSAHi}{1.2} % same, largest
+\newcommand{\FrCapFSAClear}{4} % same, columns that are clear
+\newcommand{\FrCapFSBLo}{0.9} % 5,000 labels, FS with binomial p-values, B: smallest ratio
+\newcommand{\FrCapFSBHi}{3.1} % same, largest
+\newcommand{\FrCapFSBClear}{5} % same, columns that are clear
+\newcommand{\FrCapFSEALo}{0.9} % 5,000 labels, FS with the e-process, A: smallest ratio
+\newcommand{\FrCapFSEAHi}{2.0} % same, largest
+\newcommand{\FrCapFSEAClear}{5} % same, columns that are clear
+\newcommand{\FrCapFSEBLo}{1.1} % 5,000 labels, FS with the e-process, B: smallest ratio
+\newcommand{\FrCapFSEBHi}{6.6} % same, largest
+\newcommand{\FrCapFSEBClear}{5} % same, columns that are clear
+\newcommand{\FrNhUALo}{1.9} % n_H(T) labels, union, A: smallest ratio
+\newcommand{\FrNhUAHi}{2.1} % same, largest
+\newcommand{\FrNhUAClear}{6} % same, columns that are clear
+\newcommand{\FrNhUBLo}{3.1} % n_H(T) labels, union, B: smallest ratio
+\newcommand{\FrNhUBHi}{9.3} % same, largest
+\newcommand{\FrNhUBClear}{6} % same, columns that are clear
+\newcommand{\FrNhFSALo}{0.9} % n_H(T) labels, FS with binomial p-values, A: smallest ratio
+\newcommand{\FrNhFSAHi}{1.2} % same, largest
+\newcommand{\FrNhFSAClear}{5} % same, columns that are clear
+\newcommand{\FrNhFSBLo}{2.0} % n_H(T) labels, FS with binomial p-values, B: smallest ratio
+\newcommand{\FrNhFSBHi}{4.0} % same, largest
+\newcommand{\FrNhFSBClear}{6} % same, columns that are clear
+\newcommand{\FrNhFSEALo}{0.9} % n_H(T) labels, FS with the e-process, A: smallest ratio
+\newcommand{\FrNhFSEAHi}{2.0} % same, largest
+\newcommand{\FrNhFSEAClear}{5} % same, columns that are clear
+\newcommand{\FrNhFSEBLo}{3.2} % n_H(T) labels, FS with the e-process, B: smallest ratio
+\newcommand{\FrNhFSEBHi}{4.0} % same, largest
+\newcommand{\FrNhFSEBClear}{6} % same, columns that are clear
+\newcommand{\FrStartFS}{1{,}728} % rounds of coverage that full feedback with FS loses on CLINC150/BGE, same at both horizons
+\newcommand{\FrStartU}{1{,}048} % same, union
+\newcommand{\FrRefALo}{0.78} % full feedback with FS / with union, A: smallest ratio
+\newcommand{\FrRefAHi}{1.65} % same, largest
+\newcommand{\FrRefBLo}{0.75} % full feedback with FS / with union, B: smallest ratio
+\newcommand{\FrRefBHi}{1.65} % same, largest
+
+% ---- Exploratory: weight of the deferral labels, paired by stream (experiments/full_weight.py) ----
+% P: audit schedule and bets of AC+. B: those of AC. Save: cost saved by averaging in full weight, percent of the cost with IPW alone.
+\newcommand{\FwCells}{12} % cells
+\newcommand{\FwRuns}{24} % pairs of cell and family in one setting
+\newcommand{\FwGate}{60} % comparisons with stored costs
+\newcommand{\FwZ}{2.2} % largest |z| among them, rounded up
+\newcommand{\FwUnsafeMax}{5} % most unsafe streams of 200, any run
+\newcommand{\FwPBetter}{24} % P: pairs with the interval of the cost difference below 0
+\newcommand{\FwPWorse}{0} % same, above 0
+\newcommand{\FwPAloneWorse}{22} % P: pairs in which full weight alone is clearly dearer than the average
+\newcommand{\FwPRateLo}{2} % P: audit rate at the median first certification with IPW alone, percent, smallest
+\newcommand{\FwPRateHi}{21} % same, largest
+\newcommand{\FwBBetter}{9} % B: pairs with the interval of the cost difference below 0
+\newcommand{\FwBWorse}{12} % same, above 0
+\newcommand{\FwBAloneWorse}{22} % B: pairs in which full weight alone is clearly dearer than the average
+\newcommand{\FwBRateLo}{28} % B: audit rate at the median first certification with IPW alone, percent, smallest
+\newcommand{\FwBRateHi}{100} % same, largest
+\newcommand{\FwBDiffLo}{\ensuremath{-1.81}} % B: smallest mean cost difference, points
+\newcommand{\FwBDiffHi}{0.12} % same, largest
+\newcommand{\FwPSaveLo}{16} % P: smallest saving, all pairs
+\newcommand{\FwPSaveHi}{81} % same, largest
+\newcommand{\FwPSaveCheapFSLo}{31} % P: smallest saving, c = 0.3, FS
+\newcommand{\FwPSaveCheapFSHi}{60} % same, largest
+\newcommand{\FwPSaveCheapULo}{16} % P: smallest saving, c = 0.3, union
+\newcommand{\FwPSaveCheapUHi}{27} % same, largest
+\newcommand{\FwPSaveDearFSLo}{35} % P: smallest saving, c = 1, FS
+\newcommand{\FwPSaveDearFSHi}{81} % same, largest
+\newcommand{\FwPSaveDearULo}{21} % P: smallest saving, c = 1, union
+\newcommand{\FwPSaveDearUHi}{63} % same, largest
+\newcommand{\FwPDelayLo}{3} % P: median first certification with IPW / with the average, smallest
+\newcommand{\FwPDelayHi}{16} % same, largest
+\newcommand{\FwPStart}{24} % P: pairs in which the saving before the first certificate exceeds the total saving
+\newcommand{\FwPLate}{8} % P: pairs in which the average reaches 90% of C* later than IPW, interval above 0
+\newcommand{\FwPAloneLater}{23} % P: pairs in which full weight alone loses less coverage than the average before the first certificate and more after it
+
+% ---- Exploratory: is full weight needed for that saving? (experiments/weight_rule.py) ----
+% (i) IPW, w = q. (ii) IPW, w = min_v pi(v), which is 1 while every item is deferred. (iii) AC+. (iv) AC+ with the weight of (ii) in its IPW part.
+\newcommand{\WrRuns}{24} % pairs of cell and family
+\newcommand{\WrMargin}{0.5} % margin X of the decision rule, points
+\newcommand{\WrNeed}{18} % pairs Y that the decision rule needs
+\newcommand{\WrInPlus}{23} % pairs in which (ii) is within the margin of (iii), at gamma_H
+\newcommand{\WrInMix}{22} % same against (iv)
+\newcommand{\WrBestInPlus}{23} % same against (iii), each rule at its cheaper setting
+\newcommand{\WrBestInMix}{22} % same against (iv), each rule at its cheaper setting
+\newcommand{\WrCheaper}{23} % pairs in which the interval of (ii) - (iii) is below 0, at gamma_H
+\newcommand{\WrPointsLo}{0.12} % (iii) - (ii) at gamma_H, points, smallest mean
+\newcommand{\WrPointsHi}{2.32} % same, largest
+\newcommand{\WrRelLo}{2} % the same in percent of (iii), smallest
+\newcommand{\WrRelHi}{16} % same, largest
+\newcommand{\WrSaveLo}{20} % saving of (ii) over (i), each at its cheaper setting, percent, smallest
+\newcommand{\WrSaveHi}{81} % same, largest
+\newcommand{\WrPlusSaveLo}{16} % saving of (iii) over (i), each at its cheaper setting, percent, smallest
+\newcommand{\WrPlusSaveHi}{80} % same, largest
+\newcommand{\WrMixDearer}{22} % pairs in which (iv) is clearly dearer than (ii), at gamma_H
+\newcommand{\WrMixCostHi}{0.48} % largest mean (iv) - (ii) among them, points
+\newcommand{\WrMixCheaper}{1} % pairs in which (iv) is clearly cheaper than (ii): TicketRouter, eps = 3%, c = 1, FS
+\newcommand{\WrOddGain}{2.44} % (ii) - (iv) in this pair, points
+\newcommand{\WrOddLo}{1.20} % same, lower end of the 95% interval
+\newcommand{\WrOddHi}{3.66} % same, upper end
+\newcommand{\WrBaseHi}{0.59} % largest mean difference between (ii) and (iii) at gamma-star, points
+\newcommand{\WrUnsafeMax}{6} % most unsafe streams of 200, any run
+\newcommand{\WrGate}{96} % comparisons with the runs of full_weight.py
+\newcommand{\WrZ}{3.0} % largest |z| among them, rounded up
+
+% ---- Exploratory: E2 batches that need no pilot, counted after the results (experiments/pilot_free.py) ----
+% Cells of 16 in which the mean cost is within the tolerance of the cheapest of the three. FS / U: test family.
+\newcommand{\PfFixedFS}{12} % n_H with the fixed guess 0.2, FS
+\newcommand{\PfFixedU}{11} % same, union
+\newcommand{\PfCapFS}{6} % capped batch, FS
+\newcommand{\PfCapU}{9} % same, union
+\newcommand{\PfNstarFS}{4} % n* batch, FS
+\newcommand{\PfNstarU}{2} % same, union
+\newcommand{\PfMissFS}{4} % cells in which the fixed guess is not within the tolerance, FS
+\newcommand{\PfMissLoFS}{16.3} % smallest gap in these cells, points
+\newcommand{\PfMissHiFS}{58.8} % same, largest
+\newcommand{\PfMissU}{5} % cells in which the fixed guess is not within the tolerance, union
+\newcommand{\PfMissLoU}{1.5} % smallest gap in these cells, points
+\newcommand{\PfMissHiU}{58.4} % same, largest
+\newcommand{\PfOpenFS}{0} % cells whose paired interval of the gap contains the tolerance, FS
+\newcommand{\PfOpenU}{0} % same, union
+
+% ---- The price of hidden labels at four horizons, contract before the run (experiments/label_price.py) ----
+% Lo and Hi: smallest and largest over the 13 cells with an unsafe threshold. A to D: T = 10^5, 3x10^5, 10^6, 3x10^6.
+\newcommand{\LpCells}{13} % cells with an unsafe threshold
+\newcommand{\LpPairs}{26} % cells times the two families, FS and union
+\newcommand{\LpAll}{104} % the same times the four horizons
+\newcommand{\LpBothALo}{1.1} % best batch, same e-process on both sides, FS and union, T = 100,000: ratio to full feedback, smallest
+\newcommand{\LpBothAHi}{3.2} % same, largest
+\newcommand{\LpBothAClear}{26} % same, intervals above 1
+\newcommand{\LpBothBLo}{1.7} % best batch, same e-process on both sides, FS and union, T = 300,000: ratio to full feedback, smallest
+\newcommand{\LpBothBHi}{4.7} % same, largest
+\newcommand{\LpBothBClear}{26} % same, intervals above 1
+\newcommand{\LpBothCLo}{2.2} % best batch, same e-process on both sides, FS and union, T = 1,000,000: ratio to full feedback, smallest
+\newcommand{\LpBothCHi}{7.3} % same, largest
+\newcommand{\LpBothCClear}{26} % same, intervals above 1
+\newcommand{\LpBothDLo}{2.9} % best batch, same e-process on both sides, FS and union, T = 3,000,000: ratio to full feedback, smallest
+\newcommand{\LpBothDHi}{8.9} % same, largest
+\newcommand{\LpBothDClear}{26} % same, intervals above 1
+\newcommand{\LpBothSlopeLo}{0.23} % slope of the log ratio in log T, same comparisons, smallest
+\newcommand{\LpBothSlopeHi}{0.36} % same, largest
+\newcommand{\LpBothRising}{26} % same, intervals above 0
+\newcommand{\LpBestALo}{0.7} % cheapest test on each side, T = 100,000: ratio to full feedback, smallest
+\newcommand{\LpBestAHi}{2.6} % same, largest
+\newcommand{\LpBestAClear}{8} % same, intervals above 1
+\newcommand{\LpBestBLo}{1.1} % cheapest test on each side, T = 300,000: ratio to full feedback, smallest
+\newcommand{\LpBestBHi}{3.4} % same, largest
+\newcommand{\LpBestBClear}{13} % same, intervals above 1
+\newcommand{\LpBestCLo}{1.6} % cheapest test on each side, T = 1,000,000: ratio to full feedback, smallest
+\newcommand{\LpBestCHi}{4.5} % same, largest
+\newcommand{\LpBestCClear}{13} % same, intervals above 1
+\newcommand{\LpBestDLo}{2.1} % cheapest test on each side, T = 3,000,000: ratio to full feedback, smallest
+\newcommand{\LpBestDHi}{5.6} % same, largest
+\newcommand{\LpBestDClear}{13} % same, intervals above 1
+\newcommand{\LpBestBelow}{2} % cheapest test on each side, T = 100,000: intervals below 1
+\newcommand{\LpCoarseALo}{1.1} % same e-process on both sides, grid of 200, T = 100,000: ratio to full feedback, smallest
+\newcommand{\LpCoarseAHi}{3.1} % same, largest
+\newcommand{\LpCoarseDLo}{2.3} % same e-process on both sides, grid of 200, T = 3,000,000: ratio to full feedback, smallest
+\newcommand{\LpCoarseDHi}{6.5} % same, largest
+\newcommand{\LpRateALo}{9.7} % constant audit rate 0.05, T = 100,000: ratio to full feedback, smallest
+\newcommand{\LpRateAHi}{13.9} % same, largest
+\newcommand{\LpRateDLo}{7.3} % constant audit rate 0.05, T = 3,000,000: ratio to full feedback, smallest
+\newcommand{\LpRateDHi}{26.6} % same, largest
+\newcommand{\LpRateBestALo}{2.8} % best constant audit rate, T = 100,000: ratio to full feedback, smallest
+\newcommand{\LpRateBestAHi}{9.6} % same, largest
+\newcommand{\LpRateBestDLo}{6.2} % best constant audit rate, T = 3,000,000: ratio to full feedback, smallest
+\newcommand{\LpRateBestDHi}{22.0} % same, largest
+\newcommand{\LpBetALo}{3.6} % schedule and bets of B-PAC, T = 100,000: ratio to full feedback, smallest
+\newcommand{\LpBetAHi}{5.4} % same, largest
+\newcommand{\LpBetDLo}{7.7} % schedule and bets of B-PAC, T = 3,000,000: ratio to full feedback, smallest
+\newcommand{\LpBetDHi}{26.1} % same, largest
+\newcommand{\LpShareLo}{27} % label fee in percent of the cost of the batch, smallest
+\newcommand{\LpShareHi}{50} % same, largest
+\newcommand{\LpCovAlone}{92} % comparisons in which the lost coverage alone clearly exceeds the cost of full feedback
+\newcommand{\LpDiffALo}{0.2} % batch minus full feedback, points, T = 100,000, smallest
+\newcommand{\LpDiffAHi}{9.8} % same, largest
+\newcommand{\LpDiffAClear}{26} % same, intervals above 0
+\newcommand{\LpDiffDLo}{0.6} % batch minus full feedback, points, T = 3,000,000, smallest
+\newcommand{\LpDiffDHi}{3.3} % same, largest
+\newcommand{\LpDiffDClear}{26} % same, intervals above 0
+\newcommand{\LpDiffFalls}{21} % comparisons with a smaller difference at the largest horizon than at the smallest
+\newcommand{\LpGridHi}{0.04} % largest coverage lost to the grid of 2000, points
+\newcommand{\LpGridCoarseHi}{0.42} % same, grid of 200
+\newcommand{\LpSafeLo}{0.3} % CLINC150/BGE, all horizons: ratio to full feedback, smallest
+\newcommand{\LpSafeHi}{8.0} % same, largest
+\newcommand{\LpSafeDiff}{0.29} % CLINC150/BGE, largest horizon: largest difference, points
+\newcommand{\LpUnsafeMax}{15} % most unsafe streams of 200, any method, grid, cell and horizon
+\newcommand{\LpUnsafePct}{7.5} % the same in percent
+\newcommand{\LpUnsafeLo}{4.3} % same, lower end of the 95 percent interval
+\newcommand{\LpUnsafeHi}{12.1} % same, upper end
+\newcommand{\LpHeld}{8} % predictions that held
+\newcommand{\LpPredictions}{9} % predictions
+\newcommand{\LpSlopeMed}{0.30} % median slope, the prediction that failed
+\newcommand{\LpNear}{83} % ratios between 0.7 and 1.5 times the first-order formula
+\newcommand{\LpRelLo}{0.45} % ratio over the first-order formula, smallest
+\newcommand{\LpRelHi}{1.24} % same, largest
+\newcommand{\LpRelDLo}{0.83} % same, T = 3,000,000, smallest
+\newcommand{\LpRelDHi}{1.24} % same, largest
+\newcommand{\LpCtrlLo}{0.16} % LinearRisk: slope of the log ratio, smallest
+\newcommand{\LpCtrlHi}{0.20} % same, largest
+\newcommand{\LpCtrlRelLo}{1.03} % LinearRisk: ratio over the first-order formula, smallest
+\newcommand{\LpCtrlRelHi}{1.17} % same, largest
+\newcommand{\LpZ}{1.3} % largest |z| in 24 comparisons with matched_reference.py, rounded up
+
+% The sensitivity study (\Ks) adds its macros here only if it is opened.
+
+% ---- The policy that knows neither T nor kappa, contract before the run (experiments/adaptive_policy.py) ----
+% Lo and Hi: smallest and largest over the 13 cells with an unsafe threshold. A and D: T = 10^5 and 3x10^6.
+\newcommand{\ApThmALo}{3.2} % policy of thm:main-upper, T = 100,000: cost over that of the best batch, smallest
+\newcommand{\ApThmAHi}{5.7} % same, largest
+\newcommand{\ApThmAIn}{0} % same, cells within a factor of two
+\newcommand{\ApFoALo}{2.3} % same with first-order constants, T = 100,000: cost over that of the best batch, smallest
+\newcommand{\ApFoAHi}{2.9} % same, largest
+\newcommand{\ApFoAIn}{0} % same, cells within a factor of two
+\newcommand{\ApAcALo}{1.5} % AC, one epoch, T = 100,000: cost over that of the best batch, smallest
+\newcommand{\ApAcAHi}{2.5} % same, largest
+\newcommand{\ApAcAIn}{9} % same, cells within a factor of two
+\newcommand{\ApAwALo}{1.0} % AC, one epoch, weight one before automation, T = 100,000: cost over that of the best batch, smallest
+\newcommand{\ApAwAHi}{1.6} % same, largest
+\newcommand{\ApAwAIn}{13} % same, cells within a factor of two
+\newcommand{\ApNhALo}{1.0} % batch of n_H with kappa-hat 0.2, T = 100,000: cost over that of the best batch, smallest
+\newcommand{\ApNhAHi}{1.2} % same, largest
+\newcommand{\ApNhAIn}{13} % same, cells within a factor of two
+\newcommand{\ApPtsThmALo}{14.9} % policy of thm:main-upper, T = 100,000: cost in points, smallest
+\newcommand{\ApPtsThmAHi}{52.4} % same, largest
+\newcommand{\ApPtsFoALo}{11.0} % same with first-order constants, T = 100,000: cost in points, smallest
+\newcommand{\ApPtsFoAHi}{34.0} % same, largest
+\newcommand{\ApPtsBatchALo}{4.3} % best batch, T = 100,000: cost in points, smallest
+\newcommand{\ApPtsBatchAHi}{14.9} % same, largest
+\newcommand{\ApPtsFullALo}{3.2} % full feedback, T = 100,000: cost in points, smallest
+\newcommand{\ApPtsFullAHi}{4.9} % same, largest
+\newcommand{\ApThmDLo}{5.1} % policy of thm:main-upper, T = 3,000,000: cost over that of the best batch, smallest
+\newcommand{\ApThmDHi}{14.7} % same, largest
+\newcommand{\ApThmDIn}{0} % same, cells within a factor of two
+\newcommand{\ApFoDLo}{1.9} % same with first-order constants, T = 3,000,000: cost over that of the best batch, smallest
+\newcommand{\ApFoDHi}{2.3} % same, largest
+\newcommand{\ApFoDIn}{2} % same, cells within a factor of two
+\newcommand{\ApAcDLo}{1.2} % AC, one epoch, T = 3,000,000: cost over that of the best batch, smallest
+\newcommand{\ApAcDHi}{1.4} % same, largest
+\newcommand{\ApAcDIn}{13} % same, cells within a factor of two
+\newcommand{\ApAwDLo}{1.2} % AC, one epoch, weight one before automation, T = 3,000,000: cost over that of the best batch, smallest
+\newcommand{\ApAwDHi}{1.3} % same, largest
+\newcommand{\ApAwDIn}{13} % same, cells within a factor of two
+\newcommand{\ApNhDLo}{1.0} % batch of n_H with kappa-hat 0.2, T = 3,000,000: cost over that of the best batch, smallest
+\newcommand{\ApNhDHi}{1.1} % same, largest
+\newcommand{\ApNhDIn}{13} % same, cells within a factor of two
+\newcommand{\ApPtsThmDLo}{7.2} % policy of thm:main-upper, T = 3,000,000: cost in points, smallest
+\newcommand{\ApPtsThmDHi}{44.8} % same, largest
+\newcommand{\ApPtsFoDLo}{2.7} % same with first-order constants, T = 3,000,000: cost in points, smallest
+\newcommand{\ApPtsFoDHi}{8.0} % same, largest
+\newcommand{\ApPtsBatchDLo}{1.2} % best batch, T = 3,000,000: cost in points, smallest
+\newcommand{\ApPtsBatchDHi}{3.9} % same, largest
+\newcommand{\ApPtsFullDLo}{0.3} % full feedback, T = 3,000,000: cost in points, smallest
+\newcommand{\ApPtsFullDHi}{0.6} % same, largest
+\newcommand{\ApThmSafeLo}{4.8} % CLINC150/BGE, policy of thm:main-upper, T = 3,000,000: cost in points, smallest
+\newcommand{\ApThmSafeHi}{30.7} % same, largest
+\newcommand{\ApFoSafeLo}{0.9} % CLINC150/BGE, same with first-order constants, T = 3,000,000: cost in points, smallest
+\newcommand{\ApFoSafeHi}{2.2} % same, largest
+\newcommand{\ApUnsafeMax}{0} % most unsafe streams of 200, any method, cell and horizon
+\newcommand{\ApUnsafeLo}{0.0} % same, lower end of the 95 percent interval, percent
+\newcommand{\ApUnsafeHi}{1.8} % same, upper end
+\newcommand{\ApGrowFullA}{0.22} % instances of thm:lower, T from 10^5 to 10^6: log-log slope of the largest cost, full feedback
+\newcommand{\ApGrowBatchALo}{0.26} % same, best batch, smallest over the prices
+\newcommand{\ApGrowBatchAHi}{0.61} % same, largest
+\newcommand{\ApGrowRatioALo}{0.04} % same, ratio, smallest over the prices
+\newcommand{\ApGrowRatioAHi}{0.39} % same, largest
+\newcommand{\ApGrowFullB}{0.37} % instances of thm:lower, T from 10^6 to 10^7: log-log slope of the largest cost, full feedback
+\newcommand{\ApGrowBatchBLo}{0.61} % same, best batch, smallest over the prices
+\newcommand{\ApGrowBatchBHi}{0.66} % same, largest
+\newcommand{\ApGrowRatioBLo}{0.24} % same, ratio, smallest over the prices
+\newcommand{\ApGrowRatioBHi}{0.30} % same, largest
+\newcommand{\ApGrowFullC}{0.45} % instances of thm:lower, T from 10^7 to 10^8: log-log slope of the largest cost, full feedback
+\newcommand{\ApGrowBatchCLo}{0.66} % same, best batch, smallest over the prices
+\newcommand{\ApGrowBatchCHi}{0.67} % same, largest
+\newcommand{\ApGrowRatioCLo}{0.21} % same, ratio, smallest over the prices
+\newcommand{\ApGrowRatioCHi}{0.22} % same, largest
+\newcommand{\ApHeld}{6} % predictions that held
+\newcommand{\ApPredictions}{9} % predictions
+\newcommand{\ApFalls}{13} % cells where the policy costs less per round at the largest horizon than at the smallest
+
+% ---- The price of hidden labels on two harder populations, contract before the run (experiments/hard_pools.py) ----
+% Lo and Hi: smallest and largest over the 17 cells with an unsafe threshold, 13 of the first run and 4 of this one. Hard: the 4 alone.
+% A to D: T = 10^5, 3x10^5, 10^6, 3x10^6. Clear and Below: cells whose 95 percent interval lies above and below 1.
+\newcommand{\LhCells}{17} % cells with an unsafe threshold, both runs
+\newcommand{\LhHardCells}{4} % cells of this run
+\newcommand{\LhUnionALo}{0.7} % union, same e-process on both sides, T = 100,000, 17 cells: best batch over full feedback, smallest
+\newcommand{\LhUnionAHi}{3.1} % same, largest
+\newcommand{\LhUnionAClear}{16} % same, intervals above 1
+\newcommand{\LhHardUnionALo}{0.7} % union, same e-process on both sides, T = 100,000, the 4 new cells: best batch over full feedback, smallest
+\newcommand{\LhHardUnionAHi}{3.0} % same, largest
+\newcommand{\LhHardUnionAClear}{3} % same, intervals above 1
+\newcommand{\LhUnionABelow}{1} % same, 17 cells, intervals below 1
+\newcommand{\LhFsALo}{0.5} % FS, same e-process on both sides, T = 100,000, 17 cells: best batch over full feedback, smallest
+\newcommand{\LhFsAHi}{3.2} % same, largest
+\newcommand{\LhFsAClear}{16} % same, intervals above 1
+\newcommand{\LhHardFsALo}{0.5} % FS, same e-process on both sides, T = 100,000, the 4 new cells: best batch over full feedback, smallest
+\newcommand{\LhHardFsAHi}{3.2} % same, largest
+\newcommand{\LhHardFsAClear}{3} % same, intervals above 1
+\newcommand{\LhFsABelow}{1} % same, 17 cells, intervals below 1
+\newcommand{\LhBestALo}{0.3} % cheapest test on each side, T = 100,000, 17 cells: best batch over full feedback, smallest
+\newcommand{\LhBestAHi}{2.6} % same, largest
+\newcommand{\LhBestAClear}{10} % same, intervals above 1
+\newcommand{\LhHardBestALo}{0.3} % cheapest test on each side, T = 100,000, the 4 new cells: best batch over full feedback, smallest
+\newcommand{\LhHardBestAHi}{2.0} % same, largest
+\newcommand{\LhHardBestAClear}{2} % same, intervals above 1
+\newcommand{\LhBestABelow}{4} % same, 17 cells, intervals below 1
+\newcommand{\LhPtsBatchALo}{4.2} % best batch, union, T = 100,000, 17 cells: cost in points, smallest
+\newcommand{\LhPtsBatchAHi}{22.5} % same, largest
+\newcommand{\LhPtsFullALo}{3.2} % full feedback, union, T = 100,000, 17 cells: cost in points, smallest
+\newcommand{\LhPtsFullAHi}{9.9} % same, largest
+\newcommand{\LhUnionBLo}{1.1} % union, same e-process on both sides, T = 300,000, 17 cells: best batch over full feedback, smallest
+\newcommand{\LhUnionBHi}{4.5} % same, largest
+\newcommand{\LhUnionBClear}{17} % same, intervals above 1
+\newcommand{\LhHardUnionBLo}{1.1} % union, same e-process on both sides, T = 300,000, the 4 new cells: best batch over full feedback, smallest
+\newcommand{\LhHardUnionBHi}{3.7} % same, largest
+\newcommand{\LhHardUnionBClear}{4} % same, intervals above 1
+\newcommand{\LhUnionBBelow}{0} % same, 17 cells, intervals below 1
+\newcommand{\LhFsBLo}{0.8} % FS, same e-process on both sides, T = 300,000, 17 cells: best batch over full feedback, smallest
+\newcommand{\LhFsBHi}{4.7} % same, largest
+\newcommand{\LhFsBClear}{16} % same, intervals above 1
+\newcommand{\LhHardFsBLo}{0.8} % FS, same e-process on both sides, T = 300,000, the 4 new cells: best batch over full feedback, smallest
+\newcommand{\LhHardFsBHi}{4.2} % same, largest
+\newcommand{\LhHardFsBClear}{3} % same, intervals above 1
+\newcommand{\LhFsBBelow}{1} % same, 17 cells, intervals below 1
+\newcommand{\LhBestBLo}{0.5} % cheapest test on each side, T = 300,000, 17 cells: best batch over full feedback, smallest
+\newcommand{\LhBestBHi}{3.4} % same, largest
+\newcommand{\LhBestBClear}{16} % same, intervals above 1
+\newcommand{\LhHardBestBLo}{0.5} % cheapest test on each side, T = 300,000, the 4 new cells: best batch over full feedback, smallest
+\newcommand{\LhHardBestBHi}{2.6} % same, largest
+\newcommand{\LhHardBestBClear}{3} % same, intervals above 1
+\newcommand{\LhBestBBelow}{1} % same, 17 cells, intervals below 1
+\newcommand{\LhPtsBatchBLo}{3.0} % best batch, union, T = 300,000, 17 cells: cost in points, smallest
+\newcommand{\LhPtsBatchBHi}{11.7} % same, largest
+\newcommand{\LhPtsFullBLo}{1.5} % full feedback, union, T = 300,000, 17 cells: cost in points, smallest
+\newcommand{\LhPtsFullBHi}{4.1} % same, largest
+\newcommand{\LhUnionCLo}{1.7} % union, same e-process on both sides, T = 1,000,000, 17 cells: best batch over full feedback, smallest
+\newcommand{\LhUnionCHi}{6.6} % same, largest
+\newcommand{\LhUnionCClear}{17} % same, intervals above 1
+\newcommand{\LhHardUnionCLo}{1.7} % union, same e-process on both sides, T = 1,000,000, the 4 new cells: best batch over full feedback, smallest
+\newcommand{\LhHardUnionCHi}{4.8} % same, largest
+\newcommand{\LhHardUnionCClear}{4} % same, intervals above 1
+\newcommand{\LhUnionCBelow}{0} % same, 17 cells, intervals below 1
+\newcommand{\LhFsCLo}{1.4} % FS, same e-process on both sides, T = 1,000,000, 17 cells: best batch over full feedback, smallest
+\newcommand{\LhFsCHi}{7.3} % same, largest
+\newcommand{\LhFsCClear}{17} % same, intervals above 1
+\newcommand{\LhHardFsCLo}{1.4} % FS, same e-process on both sides, T = 1,000,000, the 4 new cells: best batch over full feedback, smallest
+\newcommand{\LhHardFsCHi}{5.5} % same, largest
+\newcommand{\LhHardFsCClear}{4} % same, intervals above 1
+\newcommand{\LhFsCBelow}{0} % same, 17 cells, intervals below 1
+\newcommand{\LhBestCLo}{0.8} % cheapest test on each side, T = 1,000,000, 17 cells: best batch over full feedback, smallest
+\newcommand{\LhBestCHi}{4.5} % same, largest
+\newcommand{\LhBestCClear}{16} % same, intervals above 1
+\newcommand{\LhHardBestCLo}{0.8} % cheapest test on each side, T = 1,000,000, the 4 new cells: best batch over full feedback, smallest
+\newcommand{\LhHardBestCHi}{3.5} % same, largest
+\newcommand{\LhHardBestCClear}{3} % same, intervals above 1
+\newcommand{\LhBestCBelow}{1} % same, 17 cells, intervals below 1
+\newcommand{\LhPtsBatchCLo}{1.8} % best batch, union, T = 1,000,000, 17 cells: cost in points, smallest
+\newcommand{\LhPtsBatchCHi}{6.9} % same, largest
+\newcommand{\LhPtsFullCLo}{0.7} % full feedback, union, T = 1,000,000, 17 cells: cost in points, smallest
+\newcommand{\LhPtsFullCHi}{1.7} % same, largest
+\newcommand{\LhUnionDLo}{2.3} % union, same e-process on both sides, T = 3,000,000, 17 cells: best batch over full feedback, smallest
+\newcommand{\LhUnionDHi}{8.9} % same, largest
+\newcommand{\LhUnionDClear}{17} % same, intervals above 1
+\newcommand{\LhHardUnionDLo}{2.3} % union, same e-process on both sides, T = 3,000,000, the 4 new cells: best batch over full feedback, smallest
+\newcommand{\LhHardUnionDHi}{5.6} % same, largest
+\newcommand{\LhHardUnionDClear}{4} % same, intervals above 1
+\newcommand{\LhUnionDBelow}{0} % same, 17 cells, intervals below 1
+\newcommand{\LhFsDLo}{2.1} % FS, same e-process on both sides, T = 3,000,000, 17 cells: best batch over full feedback, smallest
+\newcommand{\LhFsDHi}{8.8} % same, largest
+\newcommand{\LhFsDClear}{17} % same, intervals above 1
+\newcommand{\LhHardFsDLo}{2.1} % FS, same e-process on both sides, T = 3,000,000, the 4 new cells: best batch over full feedback, smallest
+\newcommand{\LhHardFsDHi}{6.8} % same, largest
+\newcommand{\LhHardFsDClear}{4} % same, intervals above 1
+\newcommand{\LhFsDBelow}{0} % same, 17 cells, intervals below 1
+\newcommand{\LhBestDLo}{1.3} % cheapest test on each side, T = 3,000,000, 17 cells: best batch over full feedback, smallest
+\newcommand{\LhBestDHi}{5.6} % same, largest
+\newcommand{\LhBestDClear}{17} % same, intervals above 1
+\newcommand{\LhHardBestDLo}{1.3} % cheapest test on each side, T = 3,000,000, the 4 new cells: best batch over full feedback, smallest
+\newcommand{\LhHardBestDHi}{4.4} % same, largest
+\newcommand{\LhHardBestDClear}{4} % same, intervals above 1
+\newcommand{\LhBestDBelow}{0} % same, 17 cells, intervals below 1
+\newcommand{\LhPtsBatchDLo}{1.2} % best batch, union, T = 3,000,000, 17 cells: cost in points, smallest
+\newcommand{\LhPtsBatchDHi}{4.5} % same, largest
+\newcommand{\LhPtsFullDLo}{0.3} % full feedback, union, T = 3,000,000, 17 cells: cost in points, smallest
+\newcommand{\LhPtsFullDHi}{0.8} % same, largest
+\newcommand{\LhUnsafeMax}{11} % most unsafe streams of 200, any method, grid, new cell and horizon
+\newcommand{\LhHeld}{3} % predictions that held
+\newcommand{\LhPredictions}{4} % predictions
+% results/guess-slope-20261223: one run of AC with a wrong guess of kappa, over the 17 cells. A to D: the four horizons.
+\newcommand{\GsOneBALo}{0.8} % cost of one run, right guess, over the cost of the best batch: smallest
+\newcommand{\GsOneBAHi}{2.0} % cost of one run, right guess, over the cost of the best batch: largest
+\newcommand{\GsOneFALo}{1.4} % cost of one run, right guess, over the cost of the full feedback: smallest
+\newcommand{\GsOneFAHi}{3.4} % cost of one run, right guess, over the cost of the full feedback: largest
+\newcommand{\GsOneRALo}{1.0} % cost of one run, right guess, over the cost of the same rule with the right guess: smallest
+\newcommand{\GsOneRAHi}{1.0} % cost of one run, right guess, over the cost of the same rule with the right guess: largest
+\newcommand{\GsFiveBALo}{0.8} % cost of one run, guess off by 5, over the cost of the best batch: smallest
+\newcommand{\GsFiveBAHi}{2.3} % cost of one run, guess off by 5, over the cost of the best batch: largest
+\newcommand{\GsFiveFALo}{1.5} % cost of one run, guess off by 5, over the cost of the full feedback: smallest
+\newcommand{\GsFiveFAHi}{4.8} % cost of one run, guess off by 5, over the cost of the full feedback: largest
+\newcommand{\GsFiveRALo}{1.0} % cost of one run, guess off by 5, over the cost of the same rule with the right guess: smallest
+\newcommand{\GsFiveRAHi}{1.5} % cost of one run, guess off by 5, over the cost of the same rule with the right guess: largest
+\newcommand{\GsTenBALo}{0.8} % cost of one run, guess off by 10, over the cost of the best batch: smallest
+\newcommand{\GsTenBAHi}{2.5} % cost of one run, guess off by 10, over the cost of the best batch: largest
+\newcommand{\GsTenFALo}{1.6} % cost of one run, guess off by 10, over the cost of the full feedback: smallest
+\newcommand{\GsTenFAHi}{6.6} % cost of one run, guess off by 10, over the cost of the full feedback: largest
+\newcommand{\GsTenRALo}{1.0} % cost of one run, guess off by 10, over the cost of the same rule with the right guess: smallest
+\newcommand{\GsTenRAHi}{2.0} % cost of one run, guess off by 10, over the cost of the same rule with the right guess: largest
+\newcommand{\GsAnyBALo}{0.8} % cost of one run, any of the five guesses, over the cost of the best batch: smallest
+\newcommand{\GsAnyBAHi}{2.5} % cost of one run, any of the five guesses, over the cost of the best batch: largest
+\newcommand{\GsAnyFALo}{1.4} % cost of one run, any of the five guesses, over the cost of the full feedback: smallest
+\newcommand{\GsAnyFAHi}{6.6} % cost of one run, any of the five guesses, over the cost of the full feedback: largest
+\newcommand{\GsAnyRALo}{1.0} % cost of one run, any of the five guesses, over the cost of the same rule with the right guess: smallest
+\newcommand{\GsAnyRAHi}{2.0} % cost of one run, any of the five guesses, over the cost of the same rule with the right guess: largest
+\newcommand{\GsOneBBLo}{0.9} % cost of one run, right guess, over the cost of the best batch: smallest
+\newcommand{\GsOneBBHi}{1.6} % cost of one run, right guess, over the cost of the best batch: largest
+\newcommand{\GsOneFBLo}{1.7} % cost of one run, right guess, over the cost of the full feedback: smallest
+\newcommand{\GsOneFBHi}{5.1} % cost of one run, right guess, over the cost of the full feedback: largest
+\newcommand{\GsOneRBLo}{1.0} % cost of one run, right guess, over the cost of the same rule with the right guess: smallest
+\newcommand{\GsOneRBHi}{1.0} % cost of one run, right guess, over the cost of the same rule with the right guess: largest
+\newcommand{\GsFiveBBLo}{0.9} % cost of one run, guess off by 5, over the cost of the best batch: smallest
+\newcommand{\GsFiveBBHi}{2.1} % cost of one run, guess off by 5, over the cost of the best batch: largest
+\newcommand{\GsFiveFBLo}{2.0} % cost of one run, guess off by 5, over the cost of the full feedback: smallest
+\newcommand{\GsFiveFBHi}{7.3} % cost of one run, guess off by 5, over the cost of the full feedback: largest
+\newcommand{\GsFiveRBLo}{1.0} % cost of one run, guess off by 5, over the cost of the same rule with the right guess: smallest
+\newcommand{\GsFiveRBHi}{1.5} % cost of one run, guess off by 5, over the cost of the same rule with the right guess: largest
+\newcommand{\GsTenBBLo}{1.0} % cost of one run, guess off by 10, over the cost of the best batch: smallest
+\newcommand{\GsTenBBHi}{2.5} % cost of one run, guess off by 10, over the cost of the best batch: largest
+\newcommand{\GsTenFBLo}{2.2} % cost of one run, guess off by 10, over the cost of the full feedback: smallest
+\newcommand{\GsTenFBHi}{10.0} % cost of one run, guess off by 10, over the cost of the full feedback: largest
+\newcommand{\GsTenRBLo}{1.1} % cost of one run, guess off by 10, over the cost of the same rule with the right guess: smallest
+\newcommand{\GsTenRBHi}{2.0} % cost of one run, guess off by 10, over the cost of the same rule with the right guess: largest
+\newcommand{\GsAnyBBLo}{0.9} % cost of one run, any of the five guesses, over the cost of the best batch: smallest
+\newcommand{\GsAnyBBHi}{2.5} % cost of one run, any of the five guesses, over the cost of the best batch: largest
+\newcommand{\GsAnyFBLo}{1.7} % cost of one run, any of the five guesses, over the cost of the full feedback: smallest
+\newcommand{\GsAnyFBHi}{10.0} % cost of one run, any of the five guesses, over the cost of the full feedback: largest
+\newcommand{\GsAnyRBLo}{1.0} % cost of one run, any of the five guesses, over the cost of the same rule with the right guess: smallest
+\newcommand{\GsAnyRBHi}{2.0} % cost of one run, any of the five guesses, over the cost of the same rule with the right guess: largest
+\newcommand{\GsOneBCLo}{1.1} % cost of one run, right guess, over the cost of the best batch: smallest
+\newcommand{\GsOneBCHi}{1.4} % cost of one run, right guess, over the cost of the best batch: largest
+\newcommand{\GsOneFCLo}{2.3} % cost of one run, right guess, over the cost of the full feedback: smallest
+\newcommand{\GsOneFCHi}{7.8} % cost of one run, right guess, over the cost of the full feedback: largest
+\newcommand{\GsOneRCLo}{1.0} % cost of one run, right guess, over the cost of the same rule with the right guess: smallest
+\newcommand{\GsOneRCHi}{1.0} % cost of one run, right guess, over the cost of the same rule with the right guess: largest
+\newcommand{\GsFiveBCLo}{1.2} % cost of one run, guess off by 5, over the cost of the best batch: smallest
+\newcommand{\GsFiveBCHi}{1.9} % cost of one run, guess off by 5, over the cost of the best batch: largest
+\newcommand{\GsFiveFCLo}{2.8} % cost of one run, guess off by 5, over the cost of the full feedback: smallest
+\newcommand{\GsFiveFCHi}{11.2} % cost of one run, guess off by 5, over the cost of the full feedback: largest
+\newcommand{\GsFiveRCLo}{1.1} % cost of one run, guess off by 5, over the cost of the same rule with the right guess: smallest
+\newcommand{\GsFiveRCHi}{1.5} % cost of one run, guess off by 5, over the cost of the same rule with the right guess: largest
+\newcommand{\GsTenBCLo}{1.4} % cost of one run, guess off by 10, over the cost of the best batch: smallest
+\newcommand{\GsTenBCHi}{2.6} % cost of one run, guess off by 10, over the cost of the best batch: largest
+\newcommand{\GsTenFCLo}{3.2} % cost of one run, guess off by 10, over the cost of the full feedback: smallest
+\newcommand{\GsTenFCHi}{15.5} % cost of one run, guess off by 10, over the cost of the full feedback: largest
+\newcommand{\GsTenRCLo}{1.2} % cost of one run, guess off by 10, over the cost of the same rule with the right guess: smallest
+\newcommand{\GsTenRCHi}{2.0} % cost of one run, guess off by 10, over the cost of the same rule with the right guess: largest
+\newcommand{\GsAnyBCLo}{1.1} % cost of one run, any of the five guesses, over the cost of the best batch: smallest
+\newcommand{\GsAnyBCHi}{2.6} % cost of one run, any of the five guesses, over the cost of the best batch: largest
+\newcommand{\GsAnyFCLo}{2.3} % cost of one run, any of the five guesses, over the cost of the full feedback: smallest
+\newcommand{\GsAnyFCHi}{15.5} % cost of one run, any of the five guesses, over the cost of the full feedback: largest
+\newcommand{\GsAnyRCLo}{1.0} % cost of one run, any of the five guesses, over the cost of the same rule with the right guess: smallest
+\newcommand{\GsAnyRCHi}{2.0} % cost of one run, any of the five guesses, over the cost of the same rule with the right guess: largest
+\newcommand{\GsOneBDLo}{1.1} % cost of one run, right guess, over the cost of the best batch: smallest
+\newcommand{\GsOneBDHi}{1.3} % cost of one run, right guess, over the cost of the best batch: largest
+\newcommand{\GsOneFDLo}{3.0} % cost of one run, right guess, over the cost of the full feedback: smallest
+\newcommand{\GsOneFDHi}{10.5} % cost of one run, right guess, over the cost of the full feedback: largest
+\newcommand{\GsOneRDLo}{1.0} % cost of one run, right guess, over the cost of the same rule with the right guess: smallest
+\newcommand{\GsOneRDHi}{1.0} % cost of one run, right guess, over the cost of the same rule with the right guess: largest
+\newcommand{\GsFiveBDLo}{1.3} % cost of one run, guess off by 5, over the cost of the best batch: smallest
+\newcommand{\GsFiveBDHi}{1.9} % cost of one run, guess off by 5, over the cost of the best batch: largest
+\newcommand{\GsFiveFDLo}{3.6} % cost of one run, guess off by 5, over the cost of the full feedback: smallest
+\newcommand{\GsFiveFDHi}{15.0} % cost of one run, guess off by 5, over the cost of the full feedback: largest
+\newcommand{\GsFiveRDLo}{1.1} % cost of one run, guess off by 5, over the cost of the same rule with the right guess: smallest
+\newcommand{\GsFiveRDHi}{1.5} % cost of one run, guess off by 5, over the cost of the same rule with the right guess: largest
+\newcommand{\GsTenBDLo}{1.5} % cost of one run, guess off by 10, over the cost of the best batch: smallest
+\newcommand{\GsTenBDHi}{2.7} % cost of one run, guess off by 10, over the cost of the best batch: largest
+\newcommand{\GsTenFDLo}{4.3} % cost of one run, guess off by 10, over the cost of the full feedback: smallest
+\newcommand{\GsTenFDHi}{20.9} % cost of one run, guess off by 10, over the cost of the full feedback: largest
+\newcommand{\GsTenRDLo}{1.2} % cost of one run, guess off by 10, over the cost of the same rule with the right guess: smallest
+\newcommand{\GsTenRDHi}{2.1} % cost of one run, guess off by 10, over the cost of the same rule with the right guess: largest
+\newcommand{\GsAnyBDLo}{1.1} % cost of one run, any of the five guesses, over the cost of the best batch: smallest
+\newcommand{\GsAnyBDHi}{2.7} % cost of one run, any of the five guesses, over the cost of the best batch: largest
+\newcommand{\GsAnyFDLo}{3.0} % cost of one run, any of the five guesses, over the cost of the full feedback: smallest
+\newcommand{\GsAnyFDHi}{20.9} % cost of one run, any of the five guesses, over the cost of the full feedback: largest
+\newcommand{\GsAnyRDLo}{1.0} % cost of one run, any of the five guesses, over the cost of the same rule with the right guess: smallest
+\newcommand{\GsAnyRDHi}{2.1} % cost of one run, any of the five guesses, over the cost of the same rule with the right guess: largest
+\newcommand{\GsCells}{17} % cells
+\newcommand{\GsUnsafeMax}{0} % largest number of unsafe streams of 200
+\newcommand{\GsHeld}{4} % predictions that held
+\newcommand{\GsPredictions}{5} % predictions
+\newcommand{\GsKappaLo}{0.10} % smallest pool slope
+\newcommand{\GsKappaHi}{0.27} % largest pool slope
+\newcommand{\GsLowTenLo}{1.80} % cost with a guess a tenth of kappa over the cost with the right guess, T = 3e6: smallest
+\newcommand{\GsLowTenHi}{2.08} % cost with a guess a tenth of kappa over the cost with the right guess, T = 3e6: largest
+\newcommand{\GsLowFiveLo}{1.35} % cost with a guess a fifth of kappa over the cost with the right guess, T = 3e6: smallest
+\newcommand{\GsLowFiveHi}{1.48} % cost with a guess a fifth of kappa over the cost with the right guess, T = 3e6: largest
+\newcommand{\GsHighFiveLo}{1.10} % cost with a guess 5 times kappa over the cost with the right guess, T = 3e6: smallest
+\newcommand{\GsHighFiveHi}{1.30} % cost with a guess 5 times kappa over the cost with the right guess, T = 3e6: largest
+\newcommand{\GsHighTenLo}{1.25} % cost with a guess 10 times kappa over the cost with the right guess, T = 3e6: smallest
+\newcommand{\GsHighTenHi}{1.58} % cost with a guess 10 times kappa over the cost with the right guess, T = 3e6: largest
+\newcommand{\GsMiss}{3} % cells where a guess off by 10 costs more than twice the right one, T = 3e6
+\newcommand{\GsLowDearer}{17} % cells where kappa/10 is dearer than 10 kappa, T = 3e6
+\newcommand{\GsCheaper}{1} % pairs of cell and horizon where one run with the right guess is clearly cheaper than the best batch
+% One run of alg:ac against the cheapest batch (other streams), and unsafe counts of tab:price-main: experiments/text_numbers.py
+\newcommand{\XbRightALo}{1.2} % cost of one run over the cheapest batch, right guess, T = 1e5: smallest over the 17 cells
+\newcommand{\XbRightAHi}{4.0} % cost of one run over the cheapest batch, right guess, T = 1e5: largest over the 17 cells
+\newcommand{\XbRightBLo}{1.7} % cost of one run over the cheapest batch, right guess, T = 3e5: smallest over the 17 cells
+\newcommand{\XbRightBHi}{3.8} % cost of one run over the cheapest batch, right guess, T = 3e5: largest over the 17 cells
+\newcommand{\XbRightCLo}{2.2} % cost of one run over the cheapest batch, right guess, T = 1e6: smallest over the 17 cells
+\newcommand{\XbRightCHi}{3.1} % cost of one run over the cheapest batch, right guess, T = 1e6: largest over the 17 cells
+\newcommand{\XbRightDLo}{2.3} % cost of one run over the cheapest batch, right guess, T = 3e6: smallest over the 17 cells
+\newcommand{\XbRightDHi}{3.0} % cost of one run over the cheapest batch, right guess, T = 3e6: largest over the 17 cells
+\newcommand{\XbAnyALo}{2.0} % cost of one run over the cheapest batch, worst of the five guesses, T = 1e5: smallest over the 17 cells
+\newcommand{\XbAnyAHi}{5.6} % cost of one run over the cheapest batch, worst of the five guesses, T = 1e5: largest over the 17 cells
+\newcommand{\XbAnyBLo}{3.0} % cost of one run over the cheapest batch, worst of the five guesses, T = 3e5: smallest over the 17 cells
+\newcommand{\XbAnyBHi}{5.9} % cost of one run over the cheapest batch, worst of the five guesses, T = 3e5: largest over the 17 cells
+\newcommand{\XbAnyCLo}{4.2} % cost of one run over the cheapest batch, worst of the five guesses, T = 1e6: smallest over the 17 cells
+\newcommand{\XbAnyCHi}{6.0} % cost of one run over the cheapest batch, worst of the five guesses, T = 1e6: largest over the 17 cells
+\newcommand{\XbAnyDLo}{4.3} % cost of one run over the cheapest batch, worst of the five guesses, T = 3e6: smallest over the 17 cells
+\newcommand{\XbAnyDHi}{6.2} % cost of one run over the cheapest batch, worst of the five guesses, T = 3e6: largest over the 17 cells
+\newcommand{\XbUnsafeBin}{15} % most unsafe streams of 200, binomial batches of tab:price-main
+\newcommand{\XbUnsafeOther}{7} % same, every other method of tab:price-main
+\newcommand{\XbScale}{6} % audit scale of thm:body-upper(a) over gamma_H at K = 2000, J = 20, N = 4e6
+\newcommand{\XbBpacDLo}{1.9} % schedule and bets of B-PAC over the best FS batch, same streams, T = 3e6: smallest over the 17 cells
+\newcommand{\XbBpacDHi}{3.0} % same, largest
+% Rules that a deployed learner can run, bought labels paid: experiments/runnable_rules.py, results/runnable-rules-20261223
+\newcommand{\RrFixMALo}{1.0} % batch of 5000 labels, over the best batch, T = 1e5: smallest
+\newcommand{\RrFixMAHi}{10.2} % batch of 5000 labels, over the best batch, T = 1e5: largest
+\newcommand{\RrFixMBLo}{1.0} % batch of 5000 labels, over the best batch, T = 3e5: smallest
+\newcommand{\RrFixMBHi}{17.9} % batch of 5000 labels, over the best batch, T = 3e5: largest
+\newcommand{\RrFixMCLo}{1.0} % batch of 5000 labels, over the best batch, T = 1e6: smallest
+\newcommand{\RrFixMCHi}{26.5} % batch of 5000 labels, over the best batch, T = 1e6: largest
+\newcommand{\RrFixMDLo}{1.2} % batch of 5000 labels, over the best batch, T = 3e6: smallest
+\newcommand{\RrFixMDHi}{39.7} % batch of 5000 labels, over the best batch, T = 3e6: largest
+\newcommand{\RrRunMALo}{1.4} % one run (union), slope from a paid pilot, over the best batch, T = 1e5: smallest
+\newcommand{\RrRunMAHi}{4.1} % one run (union), slope from a paid pilot, over the best batch, T = 1e5: largest
+\newcommand{\RrRunMBLo}{1.8} % one run (union), slope from a paid pilot, over the best batch, T = 3e5: smallest
+\newcommand{\RrRunMBHi}{3.9} % one run (union), slope from a paid pilot, over the best batch, T = 3e5: largest
+\newcommand{\RrRunMCLo}{2.3} % one run (union), slope from a paid pilot, over the best batch, T = 1e6: smallest
+\newcommand{\RrRunMCHi}{3.3} % one run (union), slope from a paid pilot, over the best batch, T = 1e6: largest
+\newcommand{\RrRunMDLo}{2.5} % one run (union), slope from a paid pilot, over the best batch, T = 3e6: smallest
+\newcommand{\RrRunMDHi}{3.1} % one run (union), slope from a paid pilot, over the best batch, T = 3e6: largest
+\newcommand{\RrStartMALo}{1.4} % batch first, then one run with FS, over the best batch, T = 1e5: smallest
+\newcommand{\RrStartMAHi}{2.7} % batch first, then one run with FS, over the best batch, T = 1e5: largest
+\newcommand{\RrStartMBLo}{1.5} % batch first, then one run with FS, over the best batch, T = 3e5: smallest
+\newcommand{\RrStartMBHi}{2.5} % batch first, then one run with FS, over the best batch, T = 3e5: largest
+\newcommand{\RrStartMCLo}{1.6} % batch first, then one run with FS, over the best batch, T = 1e6: smallest
+\newcommand{\RrStartMCHi}{2.1} % batch first, then one run with FS, over the best batch, T = 1e6: largest
+\newcommand{\RrStartMDLo}{1.7} % batch first, then one run with FS, over the best batch, T = 3e6: smallest
+\newcommand{\RrStartMDHi}{2.0} % batch first, then one run with FS, over the best batch, T = 3e6: largest
+\newcommand{\RrBpacMDLo}{3.1} % schedule and bets of B-PAC, over the best batch, T = 3e6: smallest
+\newcommand{\RrBpacMDHi}{5.0} % schedule and bets of B-PAC, over the best batch, T = 3e6: largest
+\newcommand{\RrNhMCLo}{1.0} % batch of n_H labels, slope .2, over the best batch, T = 1e6: smallest
+\newcommand{\RrNhMCHi}{1.5} % batch of n_H labels, slope .2, over the best batch, T = 1e6: largest
+\newcommand{\RrNhMDLo}{1.0} % batch of n_H labels, slope .2, over the best batch, T = 3e6: smallest
+\newcommand{\RrNhMDHi}{1.2} % batch of n_H labels, slope .2, over the best batch, T = 3e6: largest
+\newcommand{\RrFixNALo}{1.0} % batch of 5000 labels, budget 4%, over the best batch, T = 1e5: smallest
+\newcommand{\RrFixNAHi}{1.6} % batch of 5000 labels, budget 4%, over the best batch, T = 1e5: largest
+\newcommand{\RrFixNDLo}{1.1} % batch of 5000 labels, budget 4%, over the best batch, T = 3e6: smallest
+\newcommand{\RrFixNDHi}{2.9} % batch of 5000 labels, budget 4%, over the best batch, T = 3e6: largest
+\newcommand{\RrRunNALo}{2.1} % one run (union), slope from a paid pilot, budget 4%, over the best batch, T = 1e5: smallest
+\newcommand{\RrRunNAHi}{3.6} % one run (union), slope from a paid pilot, budget 4%, over the best batch, T = 1e5: largest
+\newcommand{\RrRunNDLo}{2.5} % one run (union), slope from a paid pilot, budget 4%, over the best batch, T = 3e6: smallest
+\newcommand{\RrRunNDHi}{2.9} % one run (union), slope from a paid pilot, budget 4%, over the best batch, T = 3e6: largest
+\newcommand{\RrStartNALo}{1.6} % batch first, then one run with FS, budget 4%, over the best batch, T = 1e5: smallest
+\newcommand{\RrStartNAHi}{2.4} % batch first, then one run with FS, budget 4%, over the best batch, T = 1e5: largest
+\newcommand{\RrStartNDLo}{1.6} % batch first, then one run with FS, budget 4%, over the best batch, T = 3e6: smallest
+\newcommand{\RrStartNDHi}{1.9} % batch first, then one run with FS, budget 4%, over the best batch, T = 3e6: largest
+\newcommand{\RrFixBothA}{15} % cells of the 17 where the batch of 5000 labels is cheaper than the four audit rules and the B-PAC schedule, T = 1e5
+\newcommand{\RrFixBothB}{15} % cells of the 17 where the batch of 5000 labels is cheaper than the four audit rules and the B-PAC schedule, T = 3e5
+\newcommand{\RrFixBothC}{11} % cells of the 17 where the batch of 5000 labels is cheaper than the four audit rules and the B-PAC schedule, T = 1e6
+\newcommand{\RrFixBothD}{6} % cells of the 17 where the batch of 5000 labels is cheaper than the four audit rules and the B-PAC schedule, T = 3e6
+\newcommand{\RrStartWonD}{11} % cells of the 17 where batch first with FS is cheaper than the batch of 5000 labels, T = 3e6
+\newcommand{\RrCells}{17} % cells of tab:price-main
+\newcommand{\RrNew}{10} % cells at a budget of 4%
+\newcommand{\RrHeld}{8} % predictions that held
+\newcommand{\RrPredictions}{8} % predictions fixed before the run
+\newcommand{\RrUnsafeOwn}{9} % most unsafe streams of 200, the four audit rules
+\newcommand{\RrUnsafeBpac}{12} % same, schedule and bets of B-PAC
+\newcommand{\RrUnsafeBatch}{16} % same, all batches
+\newcommand{\RrNhMBLo}{1.0} % batch of n_H labels, slope .2, over the best batch, T = 3e5: smallest
+\newcommand{\RrNhMBHi}{5.2} % batch of n_H labels, slope .2, over the best batch, T = 3e5: largest
+\newcommand{\RrNhNCLo}{1.0} % batch of n_H labels, slope .2, budget 4%, over the best batch, T = 1e6: smallest
+\newcommand{\RrNhNCHi}{1.3} % same, largest
+\newcommand{\RrNhNDLo}{1.0} % batch of n_H labels, slope .2, budget 4%, over the best batch, T = 3e6: smallest
+\newcommand{\RrNhNDHi}{1.3} % same, largest
+\newcommand{\RrLaterALo}{0.9} % batch of 19000 labels (size chosen after the run), over the best batch, all 27 cells, T = 1e5: smallest
+\newcommand{\RrLaterAHi}{5.5} % same, largest
+\newcommand{\RrLaterCLo}{0.9} % batch of 19000 labels, over the best batch, all 27 cells, T = 1e6: smallest
+\newcommand{\RrLaterCHi}{1.6} % same, largest
+\newcommand{\RrLaterDLo}{1.0} % batch of 19000 labels, over the best batch, all 27 cells, T = 3e6: smallest
+\newcommand{\RrLaterDHi}{1.6} % same, largest
+\newcommand{\RrLaterSize}{19{,}000} % labels in that batch, a size chosen after the run
+\newcommand{\RrLaterWonC}{27} % cells of the 27 where that batch is cheaper than the four audit rules and the B-PAC schedule, T = 1e6
+\newcommand{\RrLaterWonD}{27} % same, T = 3e6
+\newcommand{\RrAll}{27} % cells in the run, 17 and 10
+\newcommand{\RrStartWonLow}{10} % cells of the 17 with c < 1 where batch first with FS is cheaper than the batch of 5000 labels, T = 3e6
+\newcommand{\RrLow}{11} % cells of the 17 with c < 1
+\newcommand{\RrStartWonOne}{1} % cells of the 17 with c = 1 where batch first with FS is cheaper than the batch of 5000 labels, T = 3e6
+\newcommand{\RrOne}{6} % cells of the 17 with c = 1
+\newcommand{\RrStartWonNew}{5} % cells of the 10 at 4% where batch first with FS is cheaper than the batch of 5000 labels, T = 3e6
+\newcommand{\RrStartUWonD}{6} % cells of the 17 where batch first with union is cheaper than the batch of 5000 labels, T = 3e6
+\newcommand{\RrStartFixM}{1.8} % batch first with FS over the batch of 5000 labels, largest over the 17 cells and four horizons
+\newcommand{\RrFixNone}{59} % streams of 200 on TicketRouter 3% where the batch of 5000 labels certifies nothing at delta
+\newcommand{\RrAllStart}{2.7} % batch first with FS over the best batch: largest over the 27 cells and the four horizons (exploratory)
+\newcommand{\RrAllSize}{4.0} % same for the single batch size that does best by this measure, picked with hindsight
+\newcommand{\RrAllForm}{3.4} % same for a batch of n_H(T_0) labels, slope .2, with the best T_0, picked with hindsight
+\newcommand{\RrAllMedLo}{1.8} % median over cells of the largest factor over the horizons, smallest of these three rules
+\newcommand{\RrAllMedHi}{2.4} % same, largest of the three
+\newcommand{\RrSizes}{47} % batch sizes in the records at T = 3e6
+\newcommand{\RrNhWonA}{16} % cells of the 17 where the batch of n_H labels, slope .2, T known, is cheaper than the four audit rules and the B-PAC schedule, T = 1e5
+\newcommand{\RrNhWonB}{16} % same, T = 3e5
+\newcommand{\RrNhWonC}{17} % same, T = 1e6
+\newcommand{\RrNhWonD}{17} % same, T = 3e6
+\newcommand{\RrPilotWonA}{16} % cells of the 17 where a batch of n_H labels, slope from a paid pilot, T known, is cheaper than the four audit rules and the B-PAC schedule, T = 1e5
+\newcommand{\RrPilotWonB}{16} % same, T = 3e5
+\newcommand{\RrPilotWonC}{17} % same, T = 1e6
+\newcommand{\RrPilotWonD}{17} % same, T = 3e6
+\newcommand{\RrPilotShort}{2.8} % cost of that batch over the best batch, T = 1e5 and 3e5: largest
+\newcommand{\RrPilotLate}{1.2} % same, T = 1e6 and 3e6: largest
+\newcommand{\RrPilotLo}{1.6} % cost of one run after the same pilot, union or FS, over that batch, T = 1e6 and 3e6: smallest
+\newcommand{\RrPilotHi}{2.9} % same, largest
+\newcommand{\RrLaterWonA}{12} % cells of the 27 where the batch of 19000 labels is cheaper than the four audit rules and the B-PAC schedule, T = 1e5
+\newcommand{\RrLaterWonB}{17} % same, T = 3e5
+\newcommand{\RrNoFirst}{75} % streams of 200 on TicketRouter 3% where 5000 labels certify nothing at delta/2
+\newcommand{\RrFsLater}{1{,}071} % streams where FS leaves full deferral later than union, one count per pool
+\newcommand{\RrFsStreams}{2{,}400} % streams in that count
+\newcommand{\RrFsLower}{171} % runs where FS ends below union at 3e6
+\newcommand{\RrFsRuns}{5{,}400} % runs in that count
+\newcommand{\RrBeganLo}{1{,}000} % median round where one run leaves full deferral, FS or union: smallest over the pools
+\newcommand{\RrBeganHi}{9{,}800} % same, largest
+\newcommand{\RrFeeStartLo}{33} % share of label fees in the cost of batch first with FS, T = 3e6, percent: smallest over the 17 cells
+\newcommand{\RrFeeStartHi}{48} % same, largest
+\newcommand{\RrFeeFixHi}{11} % same, batch of 5000 labels: largest
+% A controlled study of links on populations built for it: experiments/link_control.py, results/link-control-20261223
+\newcommand{\LkGainALo}{1.2} % cost of alg:ac over Link(0), c = 1, risk on a line, T = 1e5: smallest over three families
+\newcommand{\LkGainAHi}{1.4} % same, largest
+\newcommand{\LkGainDLo}{1.9} % same, T = 1e8: smallest
+\newcommand{\LkGainDHi}{2.8} % same, largest
+\newcommand{\LkCheapALo}{0.9} % same at c = .3, T = 1e5: smallest
+\newcommand{\LkCheapAHi}{1.1} % same, largest
+\newcommand{\LkCheapDLo}{1.3} % same at c = .3, T = 1e8: smallest
+\newcommand{\LkCheapDHi}{1.9} % same, largest
+\newcommand{\LkBatchALo}{0.7} % cost of alg:ac over the best union batch, c = 1, risk on a line, T = 1e5: smallest
+\newcommand{\LkBatchAHi}{0.8} % same, largest
+\newcommand{\LkBatchDLo}{0.9} % same, T = 1e8: smallest
+\newcommand{\LkBatchDHi}{1.0} % same, largest
+\newcommand{\LkOneAcBLo}{0.7} % cost of Link(.001) over alg:ac, c = 1, risk on a line, T = 1e6: smallest
+\newcommand{\LkOneAcBHi}{0.9} % same, largest
+\newcommand{\LkCentAcBLo}{1.4} % cost of Link(.01) over alg:ac, c = 1, risk on a line, T = 1e6: smallest
+\newcommand{\LkCentAcBHi}{1.8} % same, largest
+\newcommand{\LkCentAcDLo}{3.9} % same, T = 1e8: smallest
+\newcommand{\LkCentAcDHi}{5.9} % same, largest
+\newcommand{\LkSlopeLine}{.56} % log-log slope of total cost from 1e7 to 1e8, mean of three families, risk on a line: Link(0)
+\newcommand{\LkSlopeAc}{.68} % same, alg:ac at c = 1
+\newcommand{\LkSlopeBatch}{.66} % same, best batch at c = 1
+\newcommand{\LkSlopeFull}{.53} % same, full feedback
+\newcommand{\LkBadOneC}{220} % streams of Link(0) with an unsafe threshold by 1e7, bump .01, three families
+\newcommand{\LkBadTwoC}{597} % same, bump .02
+\newcommand{\LkBadThreeC}{600} % same, bump .03, by 1e7
+\newcommand{\LkStreams}{600} % streams per rule and bump, three families
+\newcommand{\LkSafeHi}{1.8} % 95 percent upper limit for a cell with no unsafe stream, percent
+\newcommand{\LkHeld}{5} % predictions that held
+\newcommand{\LkPredictions}{6} % predictions in the contract
+\newcommand{\LkLineFullALo}{1.5} % cost of Link(0) over full feedback, risk on a line, T = 1e5: smallest over three families
+\newcommand{\LkLineFullAHi}{2.1} % same, largest
+\newcommand{\LkLineFullDLo}{2.9} % same, T = 1e8: smallest
+\newcommand{\LkLineFullDHi}{4.3} % same, largest
+\newcommand{\LkSmallOneD}{335} % streams of Link(.001) with an unsafe threshold by 1e8, bump .01, three families
+\newcommand{\LkSmallTwoD}{191} % streams of Link(.003) with an unsafe threshold by 1e8, bump .02, three families
+% Computed policy, results/plan-policy-20261224
+\newcommand{\PlTrackLo}{1.1} % cost of Plan over the cheaper of Link(xi) and alg:ac, risk on a line, T = 1e8, five xi, three families: smallest
+\newcommand{\PlTrackHi}{1.6} % same, largest
+\newcommand{\PlTrackAllLo}{1.1} % same over all four horizons: smallest
+\newcommand{\PlTrackAllHi}{1.7} % same, largest
+\newcommand{\PlSaveLo}{3.4} % cost of Link(xi) over Plan, xi = .01 and .03, T = 1e8: smallest
+\newcommand{\PlSaveHi}{9.9} % same, largest
+\newcommand{\PlLineAcLo}{1.4} % cost of alg:ac over Plan, xi = 0, T = 1e8: smallest
+\newcommand{\PlLineAcHi}{1.9} % same, largest
+\newcommand{\PlLineLinkLo}{1.3} % cost of Plan over Link(0), xi = 0, T = 1e8: smallest
+\newcommand{\PlLineLinkHi}{1.5} % same, largest
+\newcommand{\PlWideLo}{1.1} % cost of Plan over alg:ac, T = 1e8, the four xi > 0 and slope at most 1: smallest
+\newcommand{\PlWideHi}{1.2} % same, largest
+\newcommand{\PlOverOneLo}{0.15} % risk above the budget at T = 1e8 under Link(0), points, mean over unsafe streams, bump .01: smallest
+\newcommand{\PlOverOneHi}{0.26} % same, largest
+\newcommand{\PlOverTwoLo}{0.46} % same, bump .02: smallest
+\newcommand{\PlOverTwoHi}{0.64} % same, largest
+\newcommand{\PlOverThreeLo}{0.75} % same, bump .03: smallest
+\newcommand{\PlOverThreeHi}{1.02} % same, largest
+\newcommand{\PlWideCells}{15} % cells at T = 1e8 with xi > 0 or slope at most 1 where alg:ac is cheaper than Plan
+\newcommand{\PlWideOf}{15} % number of those cells
+\newcommand{\PlBadC}{300} % streams of Plan with xi = 0 and an unsafe threshold by 1e7, bump .03, three families
+\newcommand{\PlBadD}{300} % same, by 1e8
+\newcommand{\PlStreams}{300} % streams per set and bump, three families
+\newcommand{\PlCellStreams}{100} % streams per cell
+\newcommand{\PlSafeHi}{3.6} % 95 percent upper limit for that cell, percent
+\newcommand{\PlOverMax}{1.1} % largest risk above the budget at T = 1e8 under Link(0), points
+\newcommand{\PlSetSlopeLo}{.66} % log-log slope of the cost of the set from 1e7 to 1e8, mean of three families, six sets: smallest
+\newcommand{\PlSetSlopeHi}{.68} % same, largest
+\newcommand{\PlLimZero}{.50} % log-log slope of the cost of the set from 1e7 to 1e8, mean of three families, xi = 0, every safe limit at most .8 (after the run)
+\newcommand{\PlLimLo}{.66} % same, the other five sets: smallest
+\newcommand{\PlLimHi}{.68} % same, largest
+\newcommand{\PlSixZero}{.50} % same, xi = 0, every safe limit at most .6 (after the run)
+\newcommand{\PlSixLo}{.66} % same, the other five sets: smallest
+\newcommand{\PlSixHi}{.72} % same, largest
+\newcommand{\PlLimNine}{.63} % same, xi = 0, every safe limit at most .9 (after the run)
+\newcommand{\PlGrowZero}{.57} % log-log slope of the total cost of Plan from 1e7 to 1e8, mean of three families, risk on a line, xi = 0
+\newcommand{\PlGrowLo}{.68} % same, the other five sets: smallest
+\newcommand{\PlGrowHi}{.69} % same, largest
+\newcommand{\PlOverSetLo}{3.9} % total cost of Plan over the cost of the set, T = 1e8, six sets, three families: smallest
+\newcommand{\PlOverSetHi}{8.1} % same, largest
+\newcommand{\PlHeld}{6} % predictions that held
+\newcommand{\PlPredictions}{6} % predictions in the contract
+\newcommand{\PsBALo}{1.5} % one run with the scale of thm:body-upper(a), right guess, over the cost of the best batch, same e-process and union, T = 1e5: smallest
+\newcommand{\PsBAHi}{2.8} % same, largest
+\newcommand{\PsHALo}{1.2} % one run with the scale of thm:body-upper(a), right guess, over the cost with the scale gamma_H, T = 1e5: smallest
+\newcommand{\PsHAHi}{2.4} % same, largest
+\newcommand{\PsDeferWorseA}{0} % cells of the 17 where that run costs at least as much as deferring every item, T = 1e5
+\newcommand{\PsBBLo}{2.1} % one run with the scale of thm:body-upper(a), right guess, over the cost of the best batch, same e-process and union, T = 3e5: smallest
+\newcommand{\PsBBHi}{2.9} % same, largest
+\newcommand{\PsHBLo}{1.6} % one run with the scale of thm:body-upper(a), right guess, over the cost with the scale gamma_H, T = 3e5: smallest
+\newcommand{\PsHBHi}{2.5} % same, largest
+\newcommand{\PsDeferWorseB}{0} % cells of the 17 where that run costs at least as much as deferring every item, T = 3e5
+\newcommand{\PsBCLo}{2.3} % one run with the scale of thm:body-upper(a), right guess, over the cost of the best batch, same e-process and union, T = 1e6: smallest
+\newcommand{\PsBCHi}{3.1} % same, largest
+\newcommand{\PsHCLo}{2.0} % one run with the scale of thm:body-upper(a), right guess, over the cost with the scale gamma_H, T = 1e6: smallest
+\newcommand{\PsHCHi}{2.4} % same, largest
+\newcommand{\PsDeferWorseC}{0} % cells of the 17 where that run costs at least as much as deferring every item, T = 1e6
+\newcommand{\PsBDLo}{2.5} % one run with the scale of thm:body-upper(a), right guess, over the cost of the best batch, same e-process and union, T = 3e6: smallest
+\newcommand{\PsBDHi}{3.3} % same, largest
+\newcommand{\PsHDLo}{2.1} % one run with the scale of thm:body-upper(a), right guess, over the cost with the scale gamma_H, T = 3e6: smallest
+\newcommand{\PsHDHi}{2.5} % same, largest
+\newcommand{\PsDeferWorseD}{0} % cells of the 17 where that run costs at least as much as deferring every item, T = 3e6
+\newcommand{\PsScaleLo}{5.9} % audit scale of the theorem over gamma_H, right guess: smallest over the cells
+\newcommand{\PsScaleHi}{5.9} % same, largest
+\newcommand{\PsFeeLo}{83} % share of audit fees in the cost of that run, T = 3e6, percent: smallest
+\newcommand{\PsFeeHi}{91} % same, largest
+\newcommand{\PsUnsafeMax}{0} % most unsafe streams of 200, any scale and guess of this study
+\newcommand{\PsHeld}{4} % predictions that held
+\newcommand{\PsPredictions}{4} % predictions in the contract
+\newcommand{\PxStreams}{300} % streams per set and bump, three families, sets that miss the population
+\newcommand{\PxNearOne}{0} % unsafe streams of Plan by 1e8, bump .01, xi = .003 (misses by .0005)
+\newcommand{\PxNearThree}{0} % same, bump .03, xi = .01
+\newcommand{\PxFarLo}{0} % same, the seven sets that miss by .0025 or more: smallest
+\newcommand{\PxFarHi}{300} % same, largest
+\newcommand{\PxHeld}{2} % predictions that held
+\newcommand{\PxPredictions}{3} % predictions in the contract
+\newcommand{\PeSlack}{7.2} % slack at .45 of the line .04 + .64 v with eps = .2, per 1000 items
+\newcommand{\PeOpenFree}{23} % largest slack at .45 that 1e6 rounds of free labels above .4 leave open, xi = .01, per 1000 items, rounded up
+\newcommand{\PeOpenPaid}{3.6} % same with 10,000 bought labels, rounded up
+\newcommand{\PeNear}{100} % percent of those labels within .015 of 0, .1, .2 or .3
+\newcommand{\PsLowDeferWorseA}{2} % cells of the 17 where the scale of the theorem with kappa/10 costs at least as much as deferring every item, T = 1e5
+\newcommand{\PsLowDeferWorseB}{0} % cells of the 17 where the scale of the theorem with kappa/10 costs at least as much as deferring every item, T = 3e5
+\newcommand{\PsLowDeferWorseC}{0} % cells of the 17 where the scale of the theorem with kappa/10 costs at least as much as deferring every item, T = 1e6
+\newcommand{\PsLowDeferWorseD}{0} % cells of the 17 where the scale of the theorem with kappa/10 costs at least as much as deferring every item, T = 3e6
+\newcommand{\PsLowDLo}{4.2} % scale of the theorem with kappa/10, cost over the best batch (union), T = 3e6: smallest
+\newcommand{\PsLowDHi}{12.0} % same, largest
+\newcommand{\PsHighDLo}{1.1} % same with 10 kappa, smallest
+\newcommand{\PsHighDHi}{1.3} % same, largest
+\newcommand{\PsSafeHi}{1.8} % 95 percent upper limit of the share of unsafe streams, percent, largest over the cells and rules of this study
+\newcommand{\PxZeroOne}{292} % unsafe streams of Plan by 1e8, bump .01, xi = 0
+\newcommand{\PxZeroTwo}{300} % same, bump .02, xi = 0
+\newcommand{\PxOneTwo}{1} % same, bump .02, xi = .001
+\newcommand{\PxOneThree}{94} % same, bump .03, xi = .001
+\newcommand{\PxFarMet}{5} % cells (set and family) that miss by .0025 or more with at least 95 of 100 unsafe streams by 1e8
+\newcommand{\PxFarCells}{21} % number of such cells
+\newcommand{\PxClean}{5} % sets of the nine without an unsafe stream by 1e8
+\newcommand{\PxFreeHi}{294} % labels that Plan buys by 1e8 with xi = 0, mean over streams, largest over families and bumps, rounded up
+\newcommand{\PxPaidLo}{379} % same with xi > 0, in thousands: smallest
+\newcommand{\PxPaidHi}{877} % same, largest
+\newcommand{\MpUALo}{0.3} % audits (alg:ac, gamma_H) over the batch of n_H labels, same paid pilot, e-process and union on both sides, T = 1e5: smallest of the 17 cells
+\newcommand{\MpUAHi}{1.7} % audits (alg:ac, gamma_H) over the batch of n_H labels, same paid pilot, e-process and union on both sides, T = 1e5: largest
+\newcommand{\MpUAMed}{1.3} % audits (alg:ac, gamma_H) over the batch of n_H labels, same paid pilot, e-process and union on both sides, T = 1e5: median
+\newcommand{\MpUAWon}{13} % audits (alg:ac, gamma_H) over the batch of n_H labels, same paid pilot, e-process and union on both sides, T = 1e5: cells whose 95 percent interval lies above 1
+\newcommand{\MpFALo}{0.3} % same with a fixed sequence on both sides, T = 1e5: smallest of the 17 cells
+\newcommand{\MpFAHi}{1.6} % same with a fixed sequence on both sides, T = 1e5: largest
+\newcommand{\MpFAMed}{1.2} % same with a fixed sequence on both sides, T = 1e5: median
+\newcommand{\MpFAWon}{10} % same with a fixed sequence on both sides, T = 1e5: cells whose 95 percent interval lies above 1
+\newcommand{\MpBALo}{1.6} % batch of n_H labels with e-process and union over the same rule with a binomial fixed sequence, T = 1e5: smallest of the 17 cells
+\newcommand{\MpBAHi}{2.6} % batch of n_H labels with e-process and union over the same rule with a binomial fixed sequence, T = 1e5: largest
+\newcommand{\MpBAMed}{2.1} % batch of n_H labels with e-process and union over the same rule with a binomial fixed sequence, T = 1e5: median
+\newcommand{\MpBAWon}{17} % batch of n_H labels with e-process and union over the same rule with a binomial fixed sequence, T = 1e5: cells whose 95 percent interval lies above 1
+\newcommand{\MpUBLo}{0.3} % audits (alg:ac, gamma_H) over the batch of n_H labels, same paid pilot, e-process and union on both sides, T = 3e5: smallest of the 17 cells
+\newcommand{\MpUBHi}{1.5} % audits (alg:ac, gamma_H) over the batch of n_H labels, same paid pilot, e-process and union on both sides, T = 3e5: largest
+\newcommand{\MpUBMed}{1.2} % audits (alg:ac, gamma_H) over the batch of n_H labels, same paid pilot, e-process and union on both sides, T = 3e5: median
+\newcommand{\MpUBWon}{16} % audits (alg:ac, gamma_H) over the batch of n_H labels, same paid pilot, e-process and union on both sides, T = 3e5: cells whose 95 percent interval lies above 1
+\newcommand{\MpFBLo}{0.2} % same with a fixed sequence on both sides, T = 3e5: smallest of the 17 cells
+\newcommand{\MpFBHi}{1.4} % same with a fixed sequence on both sides, T = 3e5: largest
+\newcommand{\MpFBMed}{1.2} % same with a fixed sequence on both sides, T = 3e5: median
+\newcommand{\MpFBWon}{12} % same with a fixed sequence on both sides, T = 3e5: cells whose 95 percent interval lies above 1
+\newcommand{\MpBBLo}{1.9} % batch of n_H labels with e-process and union over the same rule with a binomial fixed sequence, T = 3e5: smallest of the 17 cells
+\newcommand{\MpBBHi}{2.3} % batch of n_H labels with e-process and union over the same rule with a binomial fixed sequence, T = 3e5: largest
+\newcommand{\MpBBMed}{2.1} % batch of n_H labels with e-process and union over the same rule with a binomial fixed sequence, T = 3e5: median
+\newcommand{\MpBBWon}{17} % batch of n_H labels with e-process and union over the same rule with a binomial fixed sequence, T = 3e5: cells whose 95 percent interval lies above 1
+\newcommand{\MpUCLo}{1.0} % audits (alg:ac, gamma_H) over the batch of n_H labels, same paid pilot, e-process and union on both sides, T = 1e6: smallest of the 17 cells
+\newcommand{\MpUCHi}{1.4} % audits (alg:ac, gamma_H) over the batch of n_H labels, same paid pilot, e-process and union on both sides, T = 1e6: largest
+\newcommand{\MpUCMed}{1.2} % audits (alg:ac, gamma_H) over the batch of n_H labels, same paid pilot, e-process and union on both sides, T = 1e6: median
+\newcommand{\MpUCWon}{16} % audits (alg:ac, gamma_H) over the batch of n_H labels, same paid pilot, e-process and union on both sides, T = 1e6: cells whose 95 percent interval lies above 1
+\newcommand{\MpFCLo}{0.2} % same with a fixed sequence on both sides, T = 1e6: smallest of the 17 cells
+\newcommand{\MpFCHi}{1.4} % same with a fixed sequence on both sides, T = 1e6: largest
+\newcommand{\MpFCMed}{1.2} % same with a fixed sequence on both sides, T = 1e6: median
+\newcommand{\MpFCWon}{16} % same with a fixed sequence on both sides, T = 1e6: cells whose 95 percent interval lies above 1
+\newcommand{\MpBCLo}{1.8} % batch of n_H labels with e-process and union over the same rule with a binomial fixed sequence, T = 1e6: smallest of the 17 cells
+\newcommand{\MpBCHi}{2.3} % batch of n_H labels with e-process and union over the same rule with a binomial fixed sequence, T = 1e6: largest
+\newcommand{\MpBCMed}{2.1} % batch of n_H labels with e-process and union over the same rule with a binomial fixed sequence, T = 1e6: median
+\newcommand{\MpBCWon}{17} % batch of n_H labels with e-process and union over the same rule with a binomial fixed sequence, T = 1e6: cells whose 95 percent interval lies above 1
+\newcommand{\MpUDLo}{1.0} % audits (alg:ac, gamma_H) over the batch of n_H labels, same paid pilot, e-process and union on both sides, T = 3e6: smallest of the 17 cells
+\newcommand{\MpUDHi}{1.3} % audits (alg:ac, gamma_H) over the batch of n_H labels, same paid pilot, e-process and union on both sides, T = 3e6: largest
+\newcommand{\MpUDMed}{1.2} % audits (alg:ac, gamma_H) over the batch of n_H labels, same paid pilot, e-process and union on both sides, T = 3e6: median
+\newcommand{\MpUDWon}{16} % audits (alg:ac, gamma_H) over the batch of n_H labels, same paid pilot, e-process and union on both sides, T = 3e6: cells whose 95 percent interval lies above 1
+\newcommand{\MpFDLo}{0.7} % same with a fixed sequence on both sides, T = 3e6: smallest of the 17 cells
+\newcommand{\MpFDHi}{1.3} % same with a fixed sequence on both sides, T = 3e6: largest
+\newcommand{\MpFDMed}{1.2} % same with a fixed sequence on both sides, T = 3e6: median
+\newcommand{\MpFDWon}{16} % same with a fixed sequence on both sides, T = 3e6: cells whose 95 percent interval lies above 1
+\newcommand{\MpBDLo}{2.0} % batch of n_H labels with e-process and union over the same rule with a binomial fixed sequence, T = 3e6: smallest of the 17 cells
+\newcommand{\MpBDHi}{2.3} % batch of n_H labels with e-process and union over the same rule with a binomial fixed sequence, T = 3e6: largest
+\newcommand{\MpBDMed}{2.1} % batch of n_H labels with e-process and union over the same rule with a binomial fixed sequence, T = 3e6: median
+\newcommand{\MpBDWon}{17} % batch of n_H labels with e-process and union over the same rule with a binomial fixed sequence, T = 3e6: cells whose 95 percent interval lies above 1
+\newcommand{\MpHeld}{5} % predictions that held
+\newcommand{\MpPredictions}{5} % predictions in the contract
+\newcommand{\MpNoneU}{330} % streams of 400 in which the batch with e-process and union certifies nothing, largest over cells and horizons
+\newcommand{\MpNoneF}{376} % same, batch with e-process and FS
+\newcommand{\MpNoneB}{180} % same, batch with binomial FS
+\newcommand{\MpNoneAudit}{0} % same, both audit rules
+\newcommand{\MpUnsafeAudit}{8} % unsafe streams of 400, largest over cells and horizons, both audit rules
+\newcommand{\MpUnsafeSame}{1} % same, both e-process batches
+\newcommand{\MpUnsafeB}{23} % same, binomial batch
+\newcommand{\MpOddA}{0.3} % TicketRouter at 3 percent, c = 1: audits over batch, e-process and union, T = 1e5
+\newcommand{\MpOddB}{0.3} % TicketRouter at 3 percent, c = 1: audits over batch, e-process and union, T = 3e5
+\newcommand{\MpOddC}{1.0} % TicketRouter at 3 percent, c = 1: audits over batch, e-process and union, T = 1e6
+\newcommand{\MpOddD}{1.0} % TicketRouter at 3 percent, c = 1: audits over batch, e-process and union, T = 3e6
+\newcommand{\MpUABelow}{3} % audits over batch, e-process and union, T = 1e5: cells whose 95 percent interval lies below 1
+\newcommand{\MpFABelow}{7} % same with a fixed sequence, T = 1e5
+\newcommand{\MpFCBelow}{1} % same with a fixed sequence, T = 1e6
+\newcommand{\MpFDBelow}{1} % same with a fixed sequence, T = 3e6
+\newcommand{\MpSCMed}{1.55} % batch with e-process over binomial batch, both fixed sequence and the same size, T = 1e6: median
+\newcommand{\MpBestC}{1.3} % binomial batch of n_H labels after the pilot over the best batch, T = 1e6: largest
+\newcommand{\MpOddNone}{114} % TicketRouter at 3 percent, c = 1, T = 1e6: streams of 400 in which the batch with e-process and FS certifies nothing
+% bets, starts of the fixed sequence, ties, and a first batch from deferred rounds (bet_and_start.py)
+\newcommand{\BtBetUALo}{0.94} % audits with one plug-in bet over audits with the mixture, union, T = 1e5: smallest of the 17 cells
+\newcommand{\BtBetUAHi}{0.98} % audits with one plug-in bet over audits with the mixture, union, T = 1e5: largest
+\newcommand{\BtBetUAMed}{0.96} % audits with one plug-in bet over audits with the mixture, union, T = 1e5: median
+\newcommand{\BtBetUAAbove}{0} % audits with one plug-in bet over audits with the mixture, union, T = 1e5: cells whose 95 percent interval lies above 1
+\newcommand{\BtBetUABelow}{17} % audits with one plug-in bet over audits with the mixture, union, T = 1e5: cells whose 95 percent interval lies below 1
+\newcommand{\BtBetUBLo}{0.96} % audits with one plug-in bet over audits with the mixture, union, T = 3e5: smallest of the 17 cells
+\newcommand{\BtBetUBHi}{1.02} % audits with one plug-in bet over audits with the mixture, union, T = 3e5: largest
+\newcommand{\BtBetUBMed}{0.99} % audits with one plug-in bet over audits with the mixture, union, T = 3e5: median
+\newcommand{\BtBetUBAbove}{1} % audits with one plug-in bet over audits with the mixture, union, T = 3e5: cells whose 95 percent interval lies above 1
+\newcommand{\BtBetUBBelow}{11} % audits with one plug-in bet over audits with the mixture, union, T = 3e5: cells whose 95 percent interval lies below 1
+\newcommand{\BtBetUCLo}{1.00} % audits with one plug-in bet over audits with the mixture, union, T = 1e6: smallest of the 17 cells
+\newcommand{\BtBetUCHi}{1.04} % audits with one plug-in bet over audits with the mixture, union, T = 1e6: largest
+\newcommand{\BtBetUCMed}{1.01} % audits with one plug-in bet over audits with the mixture, union, T = 1e6: median
+\newcommand{\BtBetUCAbove}{14} % audits with one plug-in bet over audits with the mixture, union, T = 1e6: cells whose 95 percent interval lies above 1
+\newcommand{\BtBetUCBelow}{0} % audits with one plug-in bet over audits with the mixture, union, T = 1e6: cells whose 95 percent interval lies below 1
+\newcommand{\BtBetUDLo}{1.01} % audits with one plug-in bet over audits with the mixture, union, T = 3e6: smallest of the 17 cells
+\newcommand{\BtBetUDHi}{1.04} % audits with one plug-in bet over audits with the mixture, union, T = 3e6: largest
+\newcommand{\BtBetUDMed}{1.02} % audits with one plug-in bet over audits with the mixture, union, T = 3e6: median
+\newcommand{\BtBetUDAbove}{17} % audits with one plug-in bet over audits with the mixture, union, T = 3e6: cells whose 95 percent interval lies above 1
+\newcommand{\BtBetUDBelow}{0} % audits with one plug-in bet over audits with the mixture, union, T = 3e6: cells whose 95 percent interval lies below 1
+\newcommand{\BtBetFALo}{0.85} % audits with one plug-in bet over audits with the mixture, FS, T = 1e5: smallest of the 17 cells
+\newcommand{\BtBetFAHi}{0.92} % audits with one plug-in bet over audits with the mixture, FS, T = 1e5: largest
+\newcommand{\BtBetFAMed}{0.89} % audits with one plug-in bet over audits with the mixture, FS, T = 1e5: median
+\newcommand{\BtBetFAAbove}{0} % audits with one plug-in bet over audits with the mixture, FS, T = 1e5: cells whose 95 percent interval lies above 1
+\newcommand{\BtBetFABelow}{17} % audits with one plug-in bet over audits with the mixture, FS, T = 1e5: cells whose 95 percent interval lies below 1
+\newcommand{\BtBetFBLo}{0.90} % audits with one plug-in bet over audits with the mixture, FS, T = 3e5: smallest of the 17 cells
+\newcommand{\BtBetFBHi}{1.03} % audits with one plug-in bet over audits with the mixture, FS, T = 3e5: largest
+\newcommand{\BtBetFBMed}{0.92} % audits with one plug-in bet over audits with the mixture, FS, T = 3e5: median
+\newcommand{\BtBetFBAbove}{0} % audits with one plug-in bet over audits with the mixture, FS, T = 3e5: cells whose 95 percent interval lies above 1
+\newcommand{\BtBetFBBelow}{16} % audits with one plug-in bet over audits with the mixture, FS, T = 3e5: cells whose 95 percent interval lies below 1
+\newcommand{\BtBetFCLo}{0.94} % audits with one plug-in bet over audits with the mixture, FS, T = 1e6: smallest of the 17 cells
+\newcommand{\BtBetFCHi}{1.07} % audits with one plug-in bet over audits with the mixture, FS, T = 1e6: largest
+\newcommand{\BtBetFCMed}{0.95} % audits with one plug-in bet over audits with the mixture, FS, T = 1e6: median
+\newcommand{\BtBetFCAbove}{1} % audits with one plug-in bet over audits with the mixture, FS, T = 1e6: cells whose 95 percent interval lies above 1
+\newcommand{\BtBetFCBelow}{16} % audits with one plug-in bet over audits with the mixture, FS, T = 1e6: cells whose 95 percent interval lies below 1
+\newcommand{\BtBetFDLo}{0.96} % audits with one plug-in bet over audits with the mixture, FS, T = 3e6: smallest of the 17 cells
+\newcommand{\BtBetFDHi}{1.05} % audits with one plug-in bet over audits with the mixture, FS, T = 3e6: largest
+\newcommand{\BtBetFDMed}{0.98} % audits with one plug-in bet over audits with the mixture, FS, T = 3e6: median
+\newcommand{\BtBetFDAbove}{1} % audits with one plug-in bet over audits with the mixture, FS, T = 3e6: cells whose 95 percent interval lies above 1
+\newcommand{\BtBetFDBelow}{13} % audits with one plug-in bet over audits with the mixture, FS, T = 3e6: cells whose 95 percent interval lies below 1
+\newcommand{\BtSameUALo}{0.29} % audits over the batch of n_H labels, plug-in bet and union on both sides, T = 1e5: smallest of the 17 cells
+\newcommand{\BtSameUAHi}{1.35} % audits over the batch of n_H labels, plug-in bet and union on both sides, T = 1e5: largest
+\newcommand{\BtSameUAMed}{1.21} % audits over the batch of n_H labels, plug-in bet and union on both sides, T = 1e5: median
+\newcommand{\BtSameUAAbove}{13} % audits over the batch of n_H labels, plug-in bet and union on both sides, T = 1e5: cells whose 95 percent interval lies above 1
+\newcommand{\BtSameUABelow}{2} % audits over the batch of n_H labels, plug-in bet and union on both sides, T = 1e5: cells whose 95 percent interval lies below 1
+\newcommand{\BtSameUBLo}{0.37} % audits over the batch of n_H labels, plug-in bet and union on both sides, T = 3e5: smallest of the 17 cells
+\newcommand{\BtSameUBHi}{1.46} % audits over the batch of n_H labels, plug-in bet and union on both sides, T = 3e5: largest
+\newcommand{\BtSameUBMed}{1.14} % audits over the batch of n_H labels, plug-in bet and union on both sides, T = 3e5: median
+\newcommand{\BtSameUBAbove}{14} % audits over the batch of n_H labels, plug-in bet and union on both sides, T = 3e5: cells whose 95 percent interval lies above 1
+\newcommand{\BtSameUBBelow}{2} % audits over the batch of n_H labels, plug-in bet and union on both sides, T = 3e5: cells whose 95 percent interval lies below 1
+\newcommand{\BtSameUCLo}{0.77} % audits over the batch of n_H labels, plug-in bet and union on both sides, T = 1e6: smallest of the 17 cells
+\newcommand{\BtSameUCHi}{1.34} % audits over the batch of n_H labels, plug-in bet and union on both sides, T = 1e6: largest
+\newcommand{\BtSameUCMed}{1.18} % audits over the batch of n_H labels, plug-in bet and union on both sides, T = 1e6: median
+\newcommand{\BtSameUCAbove}{16} % audits over the batch of n_H labels, plug-in bet and union on both sides, T = 1e6: cells whose 95 percent interval lies above 1
+\newcommand{\BtSameUCBelow}{1} % audits over the batch of n_H labels, plug-in bet and union on both sides, T = 1e6: cells whose 95 percent interval lies below 1
+\newcommand{\BtSameUDLo}{1.08} % audits over the batch of n_H labels, plug-in bet and union on both sides, T = 3e6: smallest of the 17 cells
+\newcommand{\BtSameUDHi}{1.29} % audits over the batch of n_H labels, plug-in bet and union on both sides, T = 3e6: largest
+\newcommand{\BtSameUDMed}{1.20} % audits over the batch of n_H labels, plug-in bet and union on both sides, T = 3e6: median
+\newcommand{\BtSameUDAbove}{17} % audits over the batch of n_H labels, plug-in bet and union on both sides, T = 3e6: cells whose 95 percent interval lies above 1
+\newcommand{\BtSameUDBelow}{0} % audits over the batch of n_H labels, plug-in bet and union on both sides, T = 3e6: cells whose 95 percent interval lies below 1
+\newcommand{\BtSameFALo}{0.30} % audits over the batch of n_H labels, plug-in bet and FS on both sides, T = 1e5: smallest of the 17 cells
+\newcommand{\BtSameFAHi}{1.33} % audits over the batch of n_H labels, plug-in bet and FS on both sides, T = 1e5: largest
+\newcommand{\BtSameFAMed}{1.03} % audits over the batch of n_H labels, plug-in bet and FS on both sides, T = 1e5: median
+\newcommand{\BtSameFAAbove}{9} % audits over the batch of n_H labels, plug-in bet and FS on both sides, T = 1e5: cells whose 95 percent interval lies above 1
+\newcommand{\BtSameFABelow}{5} % audits over the batch of n_H labels, plug-in bet and FS on both sides, T = 1e5: cells whose 95 percent interval lies below 1
+\newcommand{\BtSameFBLo}{0.22} % audits over the batch of n_H labels, plug-in bet and FS on both sides, T = 3e5: smallest of the 17 cells
+\newcommand{\BtSameFBHi}{1.17} % audits over the batch of n_H labels, plug-in bet and FS on both sides, T = 3e5: largest
+\newcommand{\BtSameFBMed}{0.99} % audits over the batch of n_H labels, plug-in bet and FS on both sides, T = 3e5: median
+\newcommand{\BtSameFBAbove}{6} % audits over the batch of n_H labels, plug-in bet and FS on both sides, T = 3e5: cells whose 95 percent interval lies above 1
+\newcommand{\BtSameFBBelow}{7} % audits over the batch of n_H labels, plug-in bet and FS on both sides, T = 3e5: cells whose 95 percent interval lies below 1
+\newcommand{\BtSameFCLo}{0.22} % audits over the batch of n_H labels, plug-in bet and FS on both sides, T = 1e6: smallest of the 17 cells
+\newcommand{\BtSameFCHi}{1.36} % audits over the batch of n_H labels, plug-in bet and FS on both sides, T = 1e6: largest
+\newcommand{\BtSameFCMed}{1.01} % audits over the batch of n_H labels, plug-in bet and FS on both sides, T = 1e6: median
+\newcommand{\BtSameFCAbove}{7} % audits over the batch of n_H labels, plug-in bet and FS on both sides, T = 1e6: cells whose 95 percent interval lies above 1
+\newcommand{\BtSameFCBelow}{6} % audits over the batch of n_H labels, plug-in bet and FS on both sides, T = 1e6: cells whose 95 percent interval lies below 1
+\newcommand{\BtSameFDLo}{0.49} % audits over the batch of n_H labels, plug-in bet and FS on both sides, T = 3e6: smallest of the 17 cells
+\newcommand{\BtSameFDHi}{1.22} % audits over the batch of n_H labels, plug-in bet and FS on both sides, T = 3e6: largest
+\newcommand{\BtSameFDMed}{1.05} % audits over the batch of n_H labels, plug-in bet and FS on both sides, T = 3e6: median
+\newcommand{\BtSameFDAbove}{10} % audits over the batch of n_H labels, plug-in bet and FS on both sides, T = 3e6: cells whose 95 percent interval lies above 1
+\newcommand{\BtSameFDBelow}{4} % audits over the batch of n_H labels, plug-in bet and FS on both sides, T = 3e6: cells whose 95 percent interval lies below 1
+\newcommand{\BtBinUALo}{0.44} % audits with plug-in bet and union over the binomial batch of n_H labels, T = 1e5: smallest of the 17 cells
+\newcommand{\BtBinUAHi}{3.11} % audits with plug-in bet and union over the binomial batch of n_H labels, T = 1e5: largest
+\newcommand{\BtBinUAMed}{2.55} % audits with plug-in bet and union over the binomial batch of n_H labels, T = 1e5: median
+\newcommand{\BtBinUAAbove}{16} % audits with plug-in bet and union over the binomial batch of n_H labels, T = 1e5: cells whose 95 percent interval lies above 1
+\newcommand{\BtBinUABelow}{1} % audits with plug-in bet and union over the binomial batch of n_H labels, T = 1e5: cells whose 95 percent interval lies below 1
+\newcommand{\BtBinUBLo}{0.72} % audits with plug-in bet and union over the binomial batch of n_H labels, T = 3e5: smallest of the 17 cells
+\newcommand{\BtBinUBHi}{3.36} % audits with plug-in bet and union over the binomial batch of n_H labels, T = 3e5: largest
+\newcommand{\BtBinUBMed}{2.60} % audits with plug-in bet and union over the binomial batch of n_H labels, T = 3e5: median
+\newcommand{\BtBinUBAbove}{16} % audits with plug-in bet and union over the binomial batch of n_H labels, T = 3e5: cells whose 95 percent interval lies above 1
+\newcommand{\BtBinUBBelow}{1} % audits with plug-in bet and union over the binomial batch of n_H labels, T = 3e5: cells whose 95 percent interval lies below 1
+\newcommand{\BtBinUCLo}{1.68} % audits with plug-in bet and union over the binomial batch of n_H labels, T = 1e6: smallest of the 17 cells
+\newcommand{\BtBinUCHi}{2.88} % audits with plug-in bet and union over the binomial batch of n_H labels, T = 1e6: largest
+\newcommand{\BtBinUCMed}{2.52} % audits with plug-in bet and union over the binomial batch of n_H labels, T = 1e6: median
+\newcommand{\BtBinUCAbove}{17} % audits with plug-in bet and union over the binomial batch of n_H labels, T = 1e6: cells whose 95 percent interval lies above 1
+\newcommand{\BtBinUCBelow}{0} % audits with plug-in bet and union over the binomial batch of n_H labels, T = 1e6: cells whose 95 percent interval lies below 1
+\newcommand{\BtBinUDLo}{2.31} % audits with plug-in bet and union over the binomial batch of n_H labels, T = 3e6: smallest of the 17 cells
+\newcommand{\BtBinUDHi}{2.75} % audits with plug-in bet and union over the binomial batch of n_H labels, T = 3e6: largest
+\newcommand{\BtBinUDMed}{2.62} % audits with plug-in bet and union over the binomial batch of n_H labels, T = 3e6: median
+\newcommand{\BtBinUDAbove}{17} % audits with plug-in bet and union over the binomial batch of n_H labels, T = 3e6: cells whose 95 percent interval lies above 1
+\newcommand{\BtBinUDBelow}{0} % audits with plug-in bet and union over the binomial batch of n_H labels, T = 3e6: cells whose 95 percent interval lies below 1
+\newcommand{\BtBinFALo}{0.48} % audits with plug-in bet and FS over the binomial batch of n_H labels, T = 1e5: smallest of the 17 cells
+\newcommand{\BtBinFAHi}{2.68} % audits with plug-in bet and FS over the binomial batch of n_H labels, T = 1e5: largest
+\newcommand{\BtBinFAMed}{1.76} % audits with plug-in bet and FS over the binomial batch of n_H labels, T = 1e5: median
+\newcommand{\BtBinFAAbove}{16} % audits with plug-in bet and FS over the binomial batch of n_H labels, T = 1e5: cells whose 95 percent interval lies above 1
+\newcommand{\BtBinFABelow}{1} % audits with plug-in bet and FS over the binomial batch of n_H labels, T = 1e5: cells whose 95 percent interval lies below 1
+\newcommand{\BtBinFBLo}{0.70} % audits with plug-in bet and FS over the binomial batch of n_H labels, T = 3e5: smallest of the 17 cells
+\newcommand{\BtBinFBHi}{2.79} % audits with plug-in bet and FS over the binomial batch of n_H labels, T = 3e5: largest
+\newcommand{\BtBinFBMed}{1.72} % audits with plug-in bet and FS over the binomial batch of n_H labels, T = 3e5: median
+\newcommand{\BtBinFBAbove}{16} % audits with plug-in bet and FS over the binomial batch of n_H labels, T = 3e5: cells whose 95 percent interval lies above 1
+\newcommand{\BtBinFBBelow}{1} % audits with plug-in bet and FS over the binomial batch of n_H labels, T = 3e5: cells whose 95 percent interval lies below 1
+\newcommand{\BtBinFCLo}{1.38} % audits with plug-in bet and FS over the binomial batch of n_H labels, T = 1e6: smallest of the 17 cells
+\newcommand{\BtBinFCHi}{2.17} % audits with plug-in bet and FS over the binomial batch of n_H labels, T = 1e6: largest
+\newcommand{\BtBinFCMed}{1.72} % audits with plug-in bet and FS over the binomial batch of n_H labels, T = 1e6: median
+\newcommand{\BtBinFCAbove}{17} % audits with plug-in bet and FS over the binomial batch of n_H labels, T = 1e6: cells whose 95 percent interval lies above 1
+\newcommand{\BtBinFCBelow}{0} % audits with plug-in bet and FS over the binomial batch of n_H labels, T = 1e6: cells whose 95 percent interval lies below 1
+\newcommand{\BtBinFDLo}{1.56} % audits with plug-in bet and FS over the binomial batch of n_H labels, T = 3e6: smallest of the 17 cells
+\newcommand{\BtBinFDHi}{1.89} % audits with plug-in bet and FS over the binomial batch of n_H labels, T = 3e6: largest
+\newcommand{\BtBinFDMed}{1.77} % audits with plug-in bet and FS over the binomial batch of n_H labels, T = 3e6: median
+\newcommand{\BtBinFDAbove}{17} % audits with plug-in bet and FS over the binomial batch of n_H labels, T = 3e6: cells whose 95 percent interval lies above 1
+\newcommand{\BtBinFDBelow}{0} % audits with plug-in bet and FS over the binomial batch of n_H labels, T = 3e6: cells whose 95 percent interval lies below 1
+\newcommand{\BtFirstOneLo}{0.84} % best batch from deferred rounds over the best bought batch, c = 1: smallest over cells and horizons
+\newcommand{\BtFirstOneHi}{0.99} % best batch from deferred rounds over the best bought batch, c = 1: largest over cells and horizons
+\newcommand{\BtFirstLowLo}{1.41} % best batch from deferred rounds over the best bought batch, c at most .3: smallest over cells and horizons
+\newcommand{\BtFirstLowHi}{3.44} % best batch from deferred rounds over the best bought batch, c at most .3: largest over cells and horizons
+\newcommand{\BtFirstFormLo}{0.88} % binomial batch of n_H labels and its pilot, from deferred rounds over bought, c = 1: smallest over cells and horizons
+\newcommand{\BtFirstFormHi}{0.98} % binomial batch of n_H labels and its pilot, from deferred rounds over bought, c = 1: largest over cells and horizons
+\newcommand{\BtFirstMixLo}{0.29} % audits over the batch of n_H labels, e-process and union, first labels of both from deferred rounds, c = 1: smallest over cells and horizons
+\newcommand{\BtFirstMixHi}{1.24} % audits over the batch of n_H labels, e-process and union, first labels of both from deferred rounds, c = 1: largest over cells and horizons
+\newcommand{\BtOwnFCLo}{0.24} % audits with plug-in bet and FS over the batch of n_H labels with the mixture and FS (each side with its better bet, added after the run), T = 1e6: smallest of the 17 cells
+\newcommand{\BtOwnFCHi}{1.45} % audits with plug-in bet and FS over the batch of n_H labels with the mixture and FS (each side with its better bet, added after the run), T = 1e6: largest
+\newcommand{\BtOwnFCMed}{1.12} % audits with plug-in bet and FS over the batch of n_H labels with the mixture and FS (each side with its better bet, added after the run), T = 1e6: median
+\newcommand{\BtOwnFCAbove}{11} % audits with plug-in bet and FS over the batch of n_H labels with the mixture and FS (each side with its better bet, added after the run), T = 1e6: cells whose 95 percent interval lies above 1
+\newcommand{\BtOwnFCBelow}{1} % audits with plug-in bet and FS over the batch of n_H labels with the mixture and FS (each side with its better bet, added after the run), T = 1e6: cells whose 95 percent interval lies below 1
+\newcommand{\BtOwnFDLo}{0.86} % audits with plug-in bet and FS over the batch of n_H labels with the mixture and FS (each side with its better bet, added after the run), T = 3e6: smallest of the 17 cells
+\newcommand{\BtOwnFDHi}{1.30} % audits with plug-in bet and FS over the batch of n_H labels with the mixture and FS (each side with its better bet, added after the run), T = 3e6: largest
+\newcommand{\BtOwnFDMed}{1.13} % audits with plug-in bet and FS over the batch of n_H labels with the mixture and FS (each side with its better bet, added after the run), T = 3e6: median
+\newcommand{\BtOwnFDAbove}{16} % audits with plug-in bet and FS over the batch of n_H labels with the mixture and FS (each side with its better bet, added after the run), T = 3e6: cells whose 95 percent interval lies above 1
+\newcommand{\BtOwnFDBelow}{0} % audits with plug-in bet and FS over the batch of n_H labels with the mixture and FS (each side with its better bet, added after the run), T = 3e6: cells whose 95 percent interval lies below 1
+\newcommand{\BtMixUCMed}{1.21} % audits over the batch of n_H labels, mixture and union on both sides, on the streams of bet_and_start.py, T = 1e6: median
+\newcommand{\BtMixFCMed}{1.16} % same, mixture and FS, T = 1e6: median
+\newcommand{\BtMixFDMed}{1.16} % same, mixture and FS, T = 3e6: median
+\newcommand{\BtMedLo}{1.0} % audits over the batch of n_H labels with the same e-process test, T = 1e6: smallest of the four medians (mixture or plug-in bet, union or FS)
+\newcommand{\BtMedHi}{1.2} % same, largest of the four medians
+\newcommand{\BtBinWonC}{17} % cells, of 17, in which the binomial batch of n_H labels is clearly cheaper than all four audit rules (mixture or plug-in bet, union or FS), T = 1e6
+\newcommand{\BtStartOther}{11} % largest change in percent of the binomial batch of n_H labels and of the audits when FS starts at K/8 or K/2 and not K/4, T at least 1e6, without TicketRouter at 3 percent
+\newcommand{\BtFixOther}{2.2} % 5000 labels, binomial FS from K/8 over from K/4, T at least 1e6, without TicketRouter at 3 percent: largest
+\newcommand{\BtFixTwoLo}{0.22} % 5000 labels, binomial FS from K/2 over from K/4, TicketRouter at 3 percent: smallest over prices and horizons
+\newcommand{\BtFixTwoHi}{0.34} % same, largest
+\newcommand{\BtFirstTestsLo}{0.86} % batch from deferred rounds over the same batch bought, c = 1, four tests and sizes: smallest over cells and horizons
+\newcommand{\BtFirstTestsHi}{1.00} % same, largest
+\newcommand{\BtFirstMixFLo}{0.18} % audits over the batch of n_H labels, mixture and FS, first labels of both from deferred rounds, c = 1: smallest over cells and horizons
+\newcommand{\BtFirstMixFHi}{1.16} % same, largest
+\newcommand{\BtFirstBinLo}{0.47} % audits with union over the binomial batch of n_H labels, first labels of both from deferred rounds, c = 1: smallest over cells and horizons
+\newcommand{\BtFirstBinHi}{2.72} % same, largest
+\newcommand{\BtTiesNoneLo}{7} % streams of 50 in which 5000 labels with a binomial FS certify nothing, ten orders of ties: smallest
+\newcommand{\BtTiesNoneHi}{17} % same, largest
+\newcommand{\BtStarLo}{0.80} % best safe coverage of the pools of the 17 cells: smallest
+\newcommand{\BtStarHi}{0.97} % best safe coverage of the pools of the 17 cells: largest
+\newcommand{\BtLinkSe}{2.6} % largest standard error of a mean cost in the link study, in percent of the mean, rounded up
+\newcommand{\BtNoneFour}{98} % TicketRouter at 3 percent, T = 3e6: streams of 400 in which 5000 labels with a binomial FS from K/4 certify nothing
+\newcommand{\BtNoneEight}{266} % TicketRouter at 3 percent, T = 3e6: streams of 400 in which 5000 labels with a binomial FS from K/8 certify nothing
+\newcommand{\BtNoneTwo}{12} % TicketRouter at 3 percent, T = 3e6: streams of 400 in which 5000 labels with a binomial FS from K/2 certify nothing
+\newcommand{\BtSlackEight}{1.1} % slack of TicketRouter at 3 percent at threshold 1/8, per 1000 items
+\newcommand{\BtSlackFour}{2.6} % slack of TicketRouter at 3 percent at threshold 1/4, per 1000 items
+\newcommand{\BtSlackTwo}{5.4} % slack of TicketRouter at 3 percent at threshold 1/2, per 1000 items
+\newcommand{\BtTiesLow}{10} % orders of ties, of 10, that rank the 5000-label batch, audits with union and the binomial batch as the first order does, T = 1e6, c = .1
+\newcommand{\BtTiesOne}{10} % same, c = 1
+\newcommand{\BtUnsafeAudit}{11} % unsafe streams of 400, largest over cells and horizons, all audit rules
+\newcommand{\BtUnsafeBatch}{27} % same, all batches
+\newcommand{\BtHeld}{5} % predictions that held
+\newcommand{\BtPredictions}{6} % predictions in the contract
+% Parts of the cost, counted after the run from the records of runnable-rules-20261223 (cost_parts.py). Shares are fees over the whole cost, in percent, over the 17 cells.
+\newcommand{\CpFeeULo}{29} % share of fees (pilot and audits), pilot then alg:ac with union, T = 1e6 and 3e6, smallest
+\newcommand{\CpFeeUHi}{38} % same, largest
+\newcommand{\CpFeeFLo}{24} % same with FS, smallest
+\newcommand{\CpFeeFHi}{37} % same with FS, largest
+\newcommand{\CpFeeShort}{10} % share of fees at T = 1e5, union and FS, smallest
+\newcommand{\CpStartLo}{11} % coverage lost before the first certificate, in percent of the whole cost, union and FS, T = 1e5, smallest
+\newcommand{\CpStartHi}{60} % same, largest
+\newcommand{\CpStartLate}{16} % same, T = 3e6, largest, rounded up
+\newcommand{\CpBpacGrowLo}{1.04} % fee per round at 3e6 over fee per round at 3e5, B-PAC schedule, smallest
+\newcommand{\CpBpacGrowHi}{1.10} % same, largest
+\newcommand{\CpAcGrowLo}{0.44} % same, pilot then alg:ac with union, smallest
+\newcommand{\CpAcGrowHi}{0.51} % same, largest
+\newcommand{\CpBpacDearA}{14} % cells of 17 in which the B-PAC schedule has a higher mean cost than pilot then alg:ac with union, T = 1e5
+\newcommand{\CpBpacDearB}{14} % same, T = 3e5
+\newcommand{\CpBpacDearC}{17} % same, T = 1e6
+\newcommand{\CpBpacDearD}{17} % same, T = 3e6

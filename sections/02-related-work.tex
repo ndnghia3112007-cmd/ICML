@@ -1,0 +1,51 @@
+\section{Related Work}
+\label{sec:related}
+\paragraph{Selective prediction and risk control.} Most guarantees calibrate a
+threshold on a labelled sample from the population being
+certified~\citep{geifman2017selective,bates2021rcps,jin2023selection,angelopoulos2024crc,angelopoulos2021ltt,jung2025trust}
+or see the loss every round~\citep{gibbs2021aci,feldman2023risk}. We use betting e-processes, which
+stay valid under repeated inspection
+\citep{howard2021timeuniform,podkopaev2022tracking,waudbysmith2024betting}.
+\citet{xu2024active} combine them with a labelling policy that is separate from
+the prediction, and \citet{khosravi2026csa} do not charge for labels. \Cref{app:related} covers more work.
+
+\paragraph{Certificates under our observation rule.} Two methods already certify a threshold
+when labels are certain on one side of it and random on the other.
+\citet{vishwakarma2024taming} keep a false positive rate below a target at all times after a
+start-up period, with a constant label probability on the automated side.
+B-PAC~\citep{yu2026bpac} sees the loss of a cheap model, relative to an expensive one, only when
+the expensive one runs, and keeps its average within a budget at every time on i.i.d.\ data, with
+inverse-propensity betting processes like ours (\cref{sec:certificates}). Neither work prices a label or proves a lower
+bound. B-PAC allows a changing label rate but recommends one that is constant after a warm-up, which can cost order $T$ under our prices (\cref{cor:fixed}).
+
+\paragraph{Labels revealed by the decision.} In selective-label
+problems~\citep{lakkaraju2017selective} an outcome is seen only for cases that a decision
+let through. Apple tasting is the online version with labels on acceptance, and finite
+classes have regret at most of order $\sqrt T$ up to
+logarithms~\citep{helmbold2000apple,raman2024apple}. The order $\sqrt T$ also suffices against
+an error-free comparator~\citep{gangrade2021online}, and in parametric models where the
+revealed labels determine the risk of the other items~\citep{jiang2020learning}. \citet{baharav2026good} add
+a safety guarantee under a logistic model.
+Learning to defer with labels only for reviewed items and no constraint on risk has worst-case regret of order $\sqrt T$ in one
+protocol~\citep{saketos2026defer} and $T^{2/3}$ in another~\citep{lykouris2024learning}, so the feedback alone does not fix the rate.
+Here a safe threshold may err, and the cost is
+that of learning how much of the budget it uses. \Cref{thm:main-link} uses a modulus of continuity as in the
+estimation of a linear functional over a convex set~\citep{donoho1991geometrizing}. Here the learner also chooses which labels to buy.
+
+\paragraph{The closest result.} \citet{gibbs2026selective} also threshold a confidence
+score and see an error only when they audit the item, which takes it out of automation.
+They bound the expected number of missed errors, as a share of all expected errors, over
+the whole horizon. On i.i.d.\ data they prove that, in the worst case, the excess error
+share or the loss of efficiency per round is at least of order $T^{-1/3}$, and they attain
+this rate up to logarithms. Their hard pair, like ours, changes only the most confident items, so the
+exponent $T^{2/3}$ for hidden labels is shared. Our constraint is different:
+with probability at least $1-\delta$, every threshold in use has selective risk at most
+$\eps$. Under it we give the dependence on the budget and the margin, charge also for audits
+that leave the item automated and for labels bought in advance, and prove the $\sqrt T$
+rate when no label is hidden. Neither lower bound follows directly from the other (\cref{app:related}).
+
+\paragraph{Where the exponent comes from.} Buying $n$ labels at price $c$ and then losing
+$a/\sqrt n$ in every round costs $cn+aT/\sqrt n$, at best of order $c^{1/3}(aT)^{2/3}$. \citet{tucker2023bandits} size a batch of paid rewards in this
+way. The exponent also appears in bandits with paid observations~\citep{seldin2014prediction},
+label-efficient prediction~\citep{cesabianchi2005label}, hard partial-monitoring
+games~\citep{bartok2014partial} and, as an upper bound, safe linear bandits~\citep{amani2019safe}. In our problem only \cref{thm:lower} rules out a better policy.

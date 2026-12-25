@@ -1,0 +1,14 @@
+\begin{abstract}
+When a classifier automates confident decisions and defers the rest to people, a
+deferred item reveals whether the classifier would have been wrong, but an automated
+item only through a paid audit. We ask what this adds to the
+cost of keeping population risk within a budget at every step. For
+policies that select items by score on an i.i.d.\ stream with a linear margin, the minimax cost in
+audits, exploratory deferrals and lost coverage grows as $T^{2/3}$ over $T$ decisions, up to
+logarithms, against $\sqrt T$ if every decision also revealed its label for free. The price comes from the \emph{slack}, the part of the risk budget that the
+automated region leaves unused, which free deferral labels reveal only at the cost of coverage. We characterize when this price can fall. If the population is known to lie in a suitable convex set, with binary losses and non-decreasing risk, a modulus of continuity
+gives the best rate of threshold rules up to logarithms, between $\sqrt T$ and $T^{2/3}$, and linear programs attain it on polytopes, up to a cap on $T$. The rate $\sqrt T$ needs a \emph{link}: the free labels above a threshold must fix the slack below it. If risk increases strictly, no rule that selects by score avoids this need. A learner that
+must be safe on all populations with binary losses and smooth, non-decreasing risk pays at least order $T^{2/3}$ if the largest safe threshold is in $(0,1)$ and risk below it varies. On synthetic populations at $T=10^8$, with audits as dear as deferrals, one policy trusting a line about halves the cost if risk is linear, but breaks the budget in every run if the risk of easy items peaks one to three points higher.
+In $\LhCells$ settings on real and simulated pools, the best bought batch of labels at $T=10^6$, sized by search, costs $\LhBestCLo$ to $\LhBestCHi$ times as much as
+a learner shown every label, each with its cheapest test.
+\end{abstract}
